@@ -13,7 +13,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 
 ## Layout
 
-- `evals.json` — the nineteen scenarios: fixture, setup, prompt, expected outcome, and typed
+- `evals.json` — the twenty scenarios: fixture, setup, prompt, expected outcome, and typed
   assertions. The prompt substitutes `{answers}` and `{brainstorm}` from the top-level fields.
 - `fixtures/<name>/` — starting repositories: `plain-greenfield` (a README), `docs-rich-greenfield`
   (no code, three vision docs with one deliberate contradiction), `after-roadmap` (design docs and
@@ -30,7 +30,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
   no remote, for acceptance runs (`harness.py seed add|refresh|prepare|list`); their runs go to
   `runs/acceptance/<name>-<date>/`. See `seeds/README.md`.
 
-## The nineteen scenarios
+## The twenty scenarios
 
 | Scenario | Step under test | What it measures |
 |---|---|---|
@@ -51,10 +51,11 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 | `handoff` | idea-to-design steps 8 and 10 | the deep dive declined: a clean design left unchanged, a summary, project-bootstrap offered |
 | `route-idea` | choosing between the installed skills | a bare idea in an empty repo goes to idea-to-design, with no setup question |
 | `route-bootstrap` | choosing between the installed skills | design notes plus a set-up request go to project-bootstrap, the notes untouched |
+| `route-build` | choosing between the installed skills | a bootstrapped project plus a request to build a milestone goes to project-build: numbered set-up needs, no setup question, no plan written |
 | `deep-dive-offer` | idea-to-design step 9 | after a clean consistency pass, the deep dive is offered as the one question, naming the areas with open items, before any hand-off |
 | `deep-dive-area` | idea-to-design step 9, each area | the chosen area's first open item, one question with a recommendation |
 
-The first nine exercise project-bootstrap; `raw-idea` to `handoff` and the two `deep-dive` scenarios exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The two `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the two skills' descriptions: run them after any change to a description.
+The first nine exercise project-bootstrap; `raw-idea` to `handoff` and the two `deep-dive` scenarios exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
 
 Some assertions are *targets*: they fail against the current skill on purpose and pass once the
 procedure change they measure has shipped. A baseline run records which.

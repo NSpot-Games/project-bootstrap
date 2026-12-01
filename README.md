@@ -6,11 +6,11 @@ one workflow, and one source of truth for progress. It fits new projects and exi
 codebases, solo weekend builds and multi-agent, multi-phase efforts, by picking a profile and a
 tier instead of assuming one fixed shape of project.
 
-The kit ships as two Agent Skills that follow the [Agent Skills](https://agentskills.io) layout:
-`skills/idea-to-design/` turns a raw idea into a design, and `skills/project-bootstrap/` turns a
-design into a project; project-bootstrap keeps its procedure in `SKILL.md`, its rules in
-`references/`, its templates in `assets/` and its linter in `scripts/`. Install both into your
-agent or just read them.
+The kit ships as three Agent Skills that follow the [Agent Skills](https://agentskills.io) layout:
+`skills/idea-to-design/` turns a raw idea into a design, `skills/project-bootstrap/` turns a
+design into a project, and `skills/project-build/` builds that project a milestone at a time;
+project-bootstrap keeps its procedure in `SKILL.md`, its rules in `references/`, its templates in
+`assets/` and its linter in `scripts/`. Install all three into your agent or just read them.
 
 ## Install
 
@@ -35,8 +35,8 @@ start a new session, before asking for the skill.
 or `/plugin marketplace add NSpot-Games/project-bootstrap` and
 `/plugin install project-bootstrap@project-bootstrap` inside a session.
 
-**By hand:** clone this repo and copy `skills/idea-to-design/` and
-`skills/project-bootstrap/` into your agent's skills directory (`.claude/skills/`,
+**By hand:** clone this repo and copy `skills/idea-to-design/`,
+`skills/project-bootstrap/` and `skills/project-build/` into your agent's skills directory (`.claude/skills/`,
 `.agents/skills/`, `~/.codex/skills/`, or wherever it reads them). Or skip installing and hand your agent `BOOTSTRAP.md`.
 
 ## Use
@@ -55,6 +55,19 @@ classifies the repo as greenfield or brownfield, asks five setup questions, writ
 gate after each, generates the process files for the chosen tier, copies the linter into the
 project, and opens the first session. Without a skill-aware agent, read `BOOTSTRAP.md` for the
 idea in one page and follow `skills/project-bootstrap/references/core/adoption.md` by hand.
+
+**Building a bootstrapped project.** Tell your agent to build the project, or its next
+milestone. `project-build` runs one milestone per run as three sittings in separate contexts, so
+that nobody marks their own work: a fresh agent grounds the milestone and writes every feature's
+plan, which other agents review; your session leads workflow runs in which other agents write
+the tests, check them, write the code and review each feature's diff; a fresh agent that
+implemented nothing closes the milestone against its exit. Questions come as numbered needs with a recommendation each, batched into one message at set-up
+and one at each gate (one message a milestone is the aim, and is not yet measured), and anything that spends money or leaves the
+repository waits for a yes of its own. Every answer and every run's measured tokens and minutes
+are committed under `<project>/docs/evidence/runs/`. It is built for Claude Code's Workflow
+tool. In the one build measured so far, the one milestone taken through all three sittings (four
+features, 21 tasks) took about three and a half hours of machine time, and nearly six with the
+owner's answers (`skills/project-build/references/budget.md §1`).
 
 Projects built on the kit run the linter and generator as
 `python tools/check_docs.py --root . --fix` at the end of every session. It is Python 3.11+,
@@ -75,6 +88,7 @@ built-in workflow, so no CI or stored token is needed. It needs the GitHub CLI l
 
 - `BOOTSTRAP.md` — the idea and the machinery, one page each, with pointers into the skills.
 - `skills/idea-to-design/` — the idea-to-design skill: `SKILL.md`, the question method and the consistency pass in `references/`, the `docs/vision/` file shapes in `assets/templates/`.
+- `skills/project-build/` — the project-build skill: `SKILL.md`, the sittings, the owner's needs, parallel work and the budget in `references/`, the run records and the project's workflow section in `assets/templates/`, the three workflow scripts in `assets/workflows/`.
 - `skills/project-bootstrap/SKILL.md` — the guided procedure.
 - `skills/project-bootstrap/references/core/` — document kinds, layers, lifecycle,
   long-horizon rules, parallel agents, tiers, economy, adoption, lessons.

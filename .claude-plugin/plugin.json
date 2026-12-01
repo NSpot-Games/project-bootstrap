@@ -1,11 +1,11 @@
 {
   "name": "project-bootstrap",
   "displayName": "Project Bootstrap",
-  "version": "2.12.0",
-  "description": "Two skills for agent-driven projects: idea-to-design turns a raw idea into a design in docs/vision; project-bootstrap turns a design into docs-as-contract — design docs, milestones, plans, ADRs, and a linter that keeps them true.",
+  "version": "2.13.0",
+  "description": "Three skills for agent-driven projects: idea-to-design turns a raw idea into a design in docs/vision; project-bootstrap turns a design into docs-as-contract — design docs, milestones, plans, ADRs, and a linter that keeps them true; project-build builds the project a milestone at a time with multi-agent workflow runs.",
   "author": { "name": "NSpotGames", "url": "https://github.com/NSpot-Games" },
   "homepage": "https://github.com/NSpot-Games/project-bootstrap",
   "repository": "https://github.com/NSpot-Games/project-bootstrap",
   "license": "MIT",
-  "keywords": ["skills", "bootstrap", "documentation", "planning", "adr", "milestones", "workflow", "ideation", "product-design"]
+  "keywords": ["skills", "bootstrap", "documentation", "planning", "adr", "milestones", "workflow", "ideation", "product-design", "multi-agent", "build"]
 }

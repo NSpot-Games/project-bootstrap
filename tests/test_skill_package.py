@@ -369,3 +369,169 @@ def test_stop_hook_exits_zero_when_project_has_no_linter(tmp_path, script):
     r = subprocess.run([SH, str(script)], input="{}", capture_output=True, text=True, cwd=tmp_path, env=env)
     assert r.returncode == 0, r.stderr
     assert not (r.stdout + r.stderr).strip(), "a repo without the kit's linter is never linted"
+
+
+# --------------------------------------------------------------------------- project-build
+
+BUILD_DIR = ROOT / "skills" / "project-build"
+WORKFLOWS = sorted((BUILD_DIR / "assets" / "workflows").glob("*.js"))
+
+
+def test_project_build_ships_its_three_workflow_scripts():
+    assert [p.name for p in WORKFLOWS] == ["close.js", "feature.js", "ground.js"]
+
+
+@pytest.mark.parametrize("script", WORKFLOWS, ids=[p.name for p in WORKFLOWS])
+def test_workflow_script_is_resumable_and_names_no_project(script):
+    """The Workflow tool needs a literal meta block first, and refuses a clock or a random number
+    (they break resume). A script takes the project from its arguments, so it names none."""
+    text = _text(script)
+    assert text.startswith("export const meta = {\n")
+    head = text.split("\n}\n", 1)[0]
+    assert "name: 'project-build-" in head and "description: '" in head
+    assert "${" not in head and "`" not in head, "meta must be a pure literal"
+    for banned in ("Date.now(", "Math.random(", "new Date(", "require(", "import "):
+        assert banned not in text, banned
+    titles = re.findall(r"\{ title: '([^']+)' \}", head)
+    assert titles and all(f"'{t}'" in text.split("\n}\n", 1)[1] for t in titles), "every phase is used"
+    assert not re.search(r"\b[A-Za-z]:\\\\|/home/|/Users/", text), "no machine path"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="no node on PATH")
+@pytest.mark.parametrize("script", WORKFLOWS, ids=[p.name for p in WORKFLOWS])
+def test_workflow_script_parses_as_an_async_body(script):
+    """The Workflow tool runs a script as the body of an async function, with these globals."""
+    body = _text(script).replace("export const meta", "const meta", 1)
+    probe = ("const s=require('fs').readFileSync(0,'utf8');"
+             "new (Object.getPrototypeOf(async function(){}).constructor)"
+             "('args','agent','parallel','pipeline','phase','log','budget',s)")
+    r = subprocess.run(["node", "-e", probe], input=body, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+
+
+def test_project_build_references_cite_only_files_the_skill_has():
+    for md in sorted(BUILD_DIR.rglob("*.md")):
+        for m in SKILL_PATH_RE.finditer(_text(md)):
+            p = m.group(1)
+            if "<" not in p:
+                assert (BUILD_DIR / p.rstrip("/")).exists(), f"{md.name}: {p}"
+
+
+def test_project_build_carries_no_double_brace_placeholders():
+    files = sorted(BUILD_DIR.rglob("*.md"))
+    assert files
+    assert [p.name for p in files if "{{" in _text(p)] == []
+
+
+@pytest.mark.parametrize("name", ["workflow-section.md", "method-adr.md", "build-record.md", "milestone-record.md",
+                                  "briefs.md"])
+def test_what_project_build_writes_into_a_project_never_cites_the_kit(name):
+    """These land in a project, where a path into the skill resolves nowhere."""
+    text = _text(BUILD_DIR / "assets" / "templates" / name)
+    for kit_path in ("references/", "assets/", "skills/", "SKILL.md", "the skill"):
+        assert kit_path not in text, kit_path
+
+
+def test_project_build_keeps_the_owners_gates_in_every_script():
+    """Every script carries the no-push and no-spend rule in the brief all its agents get, has a
+    stopped outcome, refuses missing arguments, and never reads a silent agent as a pass."""
+    for script in WORKFLOWS:
+        text = _text(script)
+        assert "Never push" in text or "never push" in text, script.name
+        assert "spends money" in text, script.name
+        assert "'stopped'" in text, script.name
+        assert "stoppedAt: 'arguments'" in text or "stop('arguments'" in text, script.name
+    feature = _text(BUILD_DIR / "assets" / "workflows" / "feature.js")
+    assert "the reviewer returned nothing" in feature
+    assert "no review came back for" in _text(BUILD_DIR / "assets" / "workflows" / "ground.js")
+
+
+def test_bootstrap_offers_the_build_and_agents_md_counts_five_version_places():
+    assert "project-build skill is installed" in _text(SKILL_MD)
+    agents = _text(ROOT / "AGENTS.md")
+    assert "bump all five together" in agents
+    assert f"`{frontmatter(BUILD_DIR / 'SKILL.md')['metadata.version']}`" in agents
+
+
+# --------------------------------------------------------------------------- project-build: the scripts, run against stub agents
+
+MOCK = ROOT / "tests" / "workflow_mock.js"
+needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="no node on PATH")
+FEATURE_ARGS = {"root": "/p", "branch": "build/M0", "feature": "M0-01", "plan": "docs/plans/M0/M0-01-x.md",
+                "scratch": "/s", "stages": [{"id": "T1", "role": "write", "check": True, "task": "do it"}],
+                "review": {"base": "abc1234", "focus": ""}, "maxAgents": 9}
+GROUND_ARGS = {"root": "/p", "branch": "build/M0", "milestone": "M0", "milestoneFile": "docs/milestones/M0.md",
+               "estimates": "0.4M a task", "features": [{"id": "M0-01", "title": "One", "plan": "a.md"},
+                                                        {"id": "M0-02", "title": "Two", "plan": "b.md"}]}
+
+
+def _mock(script: str, scenario: str, args) -> dict:
+    r = subprocess.run(["node", str(MOCK), str(BUILD_DIR / "assets" / "workflows" / script), scenario],
+                       input=json.dumps(args), capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout)
+
+
+@needs_node
+def test_feature_run_passes_when_every_stage_and_the_review_pass():
+    out = _mock("feature.js", "plain", FEATURE_ARGS)
+    assert out["result"]["stoppedAt"] is None
+    assert out["result"]["results"][0]["passed"] is True
+    assert out["calls"] == ["M0-01 T1 write", "M0-01 T1 check", "M0-01 review"]
+
+
+@needs_node
+def test_feature_run_never_reads_a_silent_reviewer_as_a_pass():
+    out = _mock("feature.js", "silent-review", FEATURE_ARGS)
+    assert out["result"]["stoppedAt"] == "review"
+    assert "returned nothing" in out["result"]["reason"]
+
+
+@needs_node
+def test_feature_run_allows_two_send_backs_and_stops_on_a_third_failed_check():
+    passed = _mock("feature.js", "two-send-backs", FEATURE_ARGS)
+    assert passed["result"]["stoppedAt"] is None
+    assert passed["result"]["results"][0]["sendBacks"] == 2
+    assert passed["result"]["agents"] == 7, "a writer, three checks, two fixers and the review fit the documented cap"
+    failed = _mock("feature.js", "never-passes", FEATURE_ARGS)
+    assert failed["result"]["stoppedAt"] == "T1"
+    assert failed["result"]["results"][0]["passed"] is False
+    assert not any(c.endswith("review") for c in failed["calls"]), "no review of a task that never passed"
+
+
+@needs_node
+def test_feature_run_sends_a_blocking_review_to_a_fixer_and_back_once():
+    out = _mock("feature.js", "blocking-review", FEATURE_ARGS)
+    assert out["calls"][-3:] == ["M0-01 review", "M0-01 review fix", "M0-01 review 2"]
+    assert out["result"]["stoppedAt"] is None
+    assert out["result"]["agents"] <= FEATURE_ARGS["maxAgents"]
+
+
+@needs_node
+def test_feature_run_stops_at_its_agent_cap_and_refuses_bad_arguments():
+    capped = _mock("feature.js", "plain", {**FEATURE_ARGS, "maxAgents": 2})
+    assert capped["result"]["stoppedAt"] == "review" and capped["result"]["reason"] == "agent cap reached"
+    assert _mock("feature.js", "plain", None)["result"]["stoppedAt"] == "arguments"
+    typo = {**FEATURE_ARGS, "stages": [{"id": "T1", "role": "test-check", "task": "x"}]}
+    bad = _mock("feature.js", "plain", typo)
+    assert bad["result"]["stoppedAt"] == "arguments" and bad["calls"] == []
+
+
+@needs_node
+def test_ground_run_reviews_every_plan_and_stops_when_a_reviewer_is_silent():
+    out = _mock("ground.js", "plain", GROUND_ARGS)
+    assert out["result"]["stoppedAt"] is None
+    assert out["result"]["reviewed"] == 3, "a reviewer for each plan and one across them"
+    assert len(out["result"]["findings"]) == 3, "one from each reviewer"
+    assert out["calls"][0] == "M0 ground" and out["calls"][-1] == "M0 correct"
+    silent = _mock("ground.js", "silent-plan-reviewer", GROUND_ARGS)
+    assert silent["result"]["stoppedAt"] == "review"
+    assert "M0-01" in silent["result"]["reason"]
+    assert "M0 correct" not in silent["calls"], "unreviewed plans are not set planned"
+    assert _mock("ground.js", "plain", {"root": "/p"})["result"]["stoppedAt"] == "arguments"
+
+
+@needs_node
+def test_close_run_refuses_missing_arguments():
+    out = _mock("close.js", "plain", {"root": "/p", "branch": "b", "milestone": "M0"})
+    assert out["result"]["stoppedAt"] == "arguments" and out["calls"] == []

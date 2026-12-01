@@ -79,9 +79,9 @@ def test_routing_prompt_lists_every_installed_skill_by_description(evals):
     assert json.loads((rd / "eval_metadata.json").read_text(encoding="utf-8"))["skill"] == "route"
 
 
-def test_installed_skills_reads_both_kit_skills():
+def test_installed_skills_reads_every_kit_skill():
     skills = harness.installed_skills()
-    assert [name for name, _, _ in skills] == ["idea-to-design", "project-bootstrap"]
+    assert [name for name, _, _ in skills] == ["idea-to-design", "project-bootstrap", "project-build"]
     assert all(description for _, description, _ in skills)
 
 
