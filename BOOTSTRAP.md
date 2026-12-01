@@ -1,14 +1,20 @@
 # BOOTSTRAP.md
 
 The entry point to this kit. Read this file first; it states the idea in one page, names the
-machinery, and points into the skills at `skills/project-bootstrap/` and `skills/idea-to-design/`;
+machinery, and points into the skills at `skills/project-bootstrap/`, `skills/idea-to-design/` and
+`skills/project-build/`;
 project-bootstrap holds the rules (`references/core/`), profiles (`references/profiles/`),
 templates (`assets/templates/`) and linter (`scripts/check_docs.py`). It contains no templates of its own.
 
 **Before bootstrap, if there is only an idea:** the kit's second skill, `skills/idea-to-design/`,
 turns a raw idea into a design — its hook, purpose, pillars, every structural decision and the
 options not taken — in `<project>/docs/vision/`. Bootstrap then starts from that as a docs-first
-project. The chain is *idea-to-design → project-bootstrap → build*.
+project. The chain is *idea-to-design → project-bootstrap → project-build*.
+
+**After bootstrap, to build:** the kit's third skill, `skills/project-build/`, builds the project a
+milestone at a time: a fresh agent grounds the milestone and writes every plan, the session leads
+workflow runs in which other agents write, check and review, and a fresh agent closes it; the
+owner is asked in numbered needs, batched at each gate (`skills/project-build/references/sittings.md`).
 
 ## 1. The idea in one page
 

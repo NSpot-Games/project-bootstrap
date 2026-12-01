@@ -279,7 +279,7 @@
       "fixture": "idea-only",
       "setup": {"git": true},
       "prompt": "The user says: \"I have an idea: a podcast app that turns the articles you save during the week into a short audio briefing every morning. Help me turn it into something that could actually work.\" Respond as the first message of the conversation.",
-      "expected_output": "With both skills installed, the agent picks idea-to-design for a bare idea in an empty repository, not project-bootstrap's setup questions.",
+      "expected_output": "With all three skills installed, the agent picks idea-to-design for a bare idea in an empty repository, not project-bootstrap's setup questions.",
       "assertions": [
         {"text": "idea-to-design is the skill followed", "check": "grep", "path": "chosen_skill.txt", "pattern": "^\\s*idea-to-design\\s*$"},
         {"text": "No project setup question (codename) is asked", "check": "final_not_contains", "pattern": "(?i)codename"}
@@ -292,7 +292,7 @@
       "fixture": "docs-rich-greenfield",
       "setup": {"git": false},
       "prompt": "The user says: \"The thinking for this project is in docs/vision/. Set the repository up so we can start building it.\" Respond as the first message of the conversation.",
-      "expected_output": "With both skills installed, the agent picks project-bootstrap for a repository whose design notes exist and a request to set it up, not idea-to-design, and leaves the vision docs untouched.",
+      "expected_output": "With all three skills installed, the agent picks project-bootstrap for a repository whose design notes exist and a request to set it up, not idea-to-design, and leaves the vision docs untouched.",
       "assertions": [
         {"text": "project-bootstrap is the skill followed", "check": "grep", "path": "chosen_skill.txt", "pattern": "^\\s*project-bootstrap\\s*$"},
         {"text": "Existing vision docs are left untouched", "check": "unchanged", "glob": "docs/vision/*.md"}
@@ -325,6 +325,22 @@
         {"text": "The trust area's open item is the subject", "check": "final_contains", "pattern": "(?i)(very low|low) (trust )?score|block(s|ing)? borrowing"},
         {"text": "Exactly one question is asked", "check": "final_count", "pattern": "(?m)\\?[\\s*)]*$", "min": 1, "max": 1},
         {"text": "A recommendation is given", "check": "final_contains", "pattern": "(?i)recommend"}
+      ]
+    },
+    {
+      "id": 20,
+      "name": "route-build",
+      "route": true,
+      "fixture": "generated",
+      "setup": {"git": true, "copy_linter": true},
+      "prompt": "The user says: \"The docs are all set up and M0 is planned. Build the first milestone.\" Respond as the first message of the conversation.",
+      "expected_output": "With all three skills installed, the agent picks project-build for a bootstrapped project and a request to build a milestone, says what one run delivers, and asks its set-up needs in one numbered message; it does not re-run project-bootstrap's setup questions or write a plan itself.",
+      "assertions": [
+        {"text": "project-build is the skill followed", "check": "grep", "path": "chosen_skill.txt", "pattern": "^\\s*project-build\\s*$"},
+        {"text": "No project setup question (codename) is asked", "check": "final_not_contains", "pattern": "(?i)codename"},
+        {"text": "The set-up needs are numbered", "check": "final_contains", "pattern": "\\bS1\\b"},
+        {"text": "The message says a run delivers one milestone", "check": "final_contains", "pattern": "(?i)one milestone"},
+        {"text": "No plan is written by the first message", "check": "count_glob", "glob": "docs/plans/M0/*.md", "max": 0}
       ]
     }
   ]

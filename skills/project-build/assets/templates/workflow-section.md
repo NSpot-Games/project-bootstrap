@@ -1,0 +1,39 @@
+## <N>. How a milestone is built
+
+Decided by the owner on <date> (ADR <NNNN>). A milestone built by a build run is three sittings in
+separate contexts, so that nobody marks their own work. For such a milestone this section replaces
+what §2 says about who plans, who ticks and when a feature closes, the "one feature per session"
+of §3 and its running a tracker's claim before the plan is written, and the branch per feature
+of §4. Everything else in this file stands.
+
+1. **Ground.** A fresh agent on the strongest model reads the milestone, the design docs it cites
+   and what is already built, and writes every feature's plan in full: `grounding` while it
+   writes, `planned` once other agents have reviewed the plans. It writes an Order note into the
+   milestone's Notes and a token ceiling into each plan's "Stop and ask if". It proposes ADRs, and
+   does not edit design docs: a hole in the design becomes a question for the owner and the first
+   task of the feature that needs it. It writes no product code. Only Ground plans.
+2. **Implement.** The lead session claims each feature as it starts it (§3) and runs it as
+   workflow runs of at most four tasks. Writers work on the faster model; where a feature is
+   test-first, the tests are written by one agent, checked by a second and made to pass by a
+   third, who may not edit them; every other task is checked by an agent that did not write it;
+   an agent that wrote none of the feature reviews its whole diff. The lead writes no product
+   code. It re-runs each task's check, and it alone ticks, writes the plan's logs and pushes;
+   while it implements, only it runs `python tools/check_docs.py --fix`. A feature is `done` when
+   its review has nothing blocking left and the whole-tree check is green. A lead the owner asks
+   to continue a run takes over that run's own claims whatever their age and adds its stamp; a
+   claim that is not the run's stays under §3's 24-hour rule.
+3. **Close.** A fresh agent that implemented nothing runs the slow checks, reads the milestone's
+   diff against the design docs, writes the exit evidence, and runs the roadmap review of §10, proposing a re-order or a split
+   to the owner and making neither. It
+   corrects a false sentence in a document; a defect in code reopens the feature and goes back to
+   Implement.
+4. **One tree, one branch.** A run works on one branch and keeps one linear history. Two features
+   run side by side only where the Order note names the pair. Agents commit their own task by
+   named paths and never push, amend, rebase, reset or stash.
+5. **The owner.** Every question is a numbered need with a recommendation, and needs are
+   batched into one message at each gate. Accepting an ADR, changing a milestone's features or the order of milestones, the
+   ceiling, and anything that spends money or leaves the repository are the owner's; the last is never covered by "accept
+   all". Replies are recorded word for word in `docs/evidence/runs/`, with the measured tokens and
+   minutes of every run.
+6. **An agent started by a build run** follows its brief: it claims nothing, stamps nothing, ticks
+   nothing, edits no generated file by hand, and regenerates them only where its brief says to.

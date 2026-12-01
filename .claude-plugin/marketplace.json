@@ -1,13 +1,13 @@
 {
   "name": "project-bootstrap",
-  "description": "Idea-to-design and docs-as-contract bootstrap skills for agent-driven projects.",
+  "description": "Idea-to-design, docs-as-contract bootstrap and milestone-by-milestone build skills for agent-driven projects.",
   "owner": { "name": "NSpotGames", "url": "https://github.com/NSpot-Games" },
   "plugins": [
     {
       "name": "project-bootstrap",
       "source": "./",
-      "description": "Idea-to-design and docs-as-contract bootstrap skills for agent-driven projects.",
-      "version": "2.12.0"
+      "description": "Idea-to-design, docs-as-contract bootstrap and milestone-by-milestone build skills for agent-driven projects.",
+      "version": "2.13.0"
     }
   ]
 }

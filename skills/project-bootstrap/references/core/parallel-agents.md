@@ -22,7 +22,7 @@ A `proposed` ADR does not block a feature's Close unless it is explicitly marked
 
 ## 5. Branches and commits
 
-Each feature works on its own branch, `feat/M<n>-<nn>-<slug>`. Commit messages start with the feature ID. `main` is always green: a branch merges only once its feature has closed (`references/core/lifecycle.md §5`), never partway through, so any session that branches from `main` at any time starts from working code (`assets/templates/WORKFLOW.md §4`). The bootstrap itself is the one exception to feature branches: it runs on `bootstrap/<codename>`, one commit per step, merged as one pull request, and no rule about that branch is written into the project's own files, because the branch expires at merge (`SKILL.md §1a`).
+Each feature works on its own branch, `feat/M<n>-<nn>-<slug>`. Commit messages start with the feature ID. `main` is always green: a branch merges only once its feature has closed (`references/core/lifecycle.md §5`), never partway through, so any session that branches from `main` at any time starts from working code (`assets/templates/WORKFLOW.md §4`). The bootstrap itself is one exception to feature branches: it runs on `bootstrap/<codename>`, one commit per step, merged as one pull request, and no rule about that branch is written into the project's own files, because the branch expires at merge (`SKILL.md §1a`). A milestone built by the project-build skill is the other: one branch carries the whole run, the bootstrap branch itself when that is still unmerged, and the project's workflow file says so in the section that skill appends.
 
 ## 6. Conflict recovery
 

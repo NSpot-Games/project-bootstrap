@@ -1,0 +1,53 @@
+# Briefs for sittings opened by hand
+
+For a harness that can run neither workflows nor subagents, or an owner who prefers a session per
+sitting. Fill the angle brackets, give each brief to a new session, and open the next only when
+the one before has written its end line into the run record. Each session records the owner's
+replies in the record before anything else. Where a brief asks for work by another agent and the
+session can start none, it stops at that point and names, under "Needs from you", the further
+session the owner opens for that part: one to review the plans; for Implement, a writer and a
+checker for each run and a reviewer for each feature.
+
+## Ground
+
+You are the Ground sitting for milestone <M-n> of <project>, in <root> on the branch <branch>.
+Read `AGENTS.md`, the section of `docs/WORKFLOW.md` on how a milestone is built, `docs/CURRENT.md`,
+`docs/milestones/<M-n>.md`, the design docs it cites, the last run record under
+`docs/evidence/runs/`, and inspect what is built. Write every feature's plan in full from the
+project's plan template, status `grounding`, each task with its check; an Order note in the
+milestone's Notes; a token ceiling as the last line of each plan's "Stop and ask if", twice your
+estimate, from <the figures to estimate from>. Propose ADRs; do not edit design docs; write no
+product code; claim nothing. Then have the plans reviewed by an agent that did not write them,
+correct them, and set them `planned`. Done looks like: every plan `planned`, the docs checker at
+no errors, one commit "<M-n>: grounded", the run record holding your start and end lines and the
+numbered needs with a recommendation each, Next set to `gate`, and a report with "Needs from you"
+first.
+
+## Implement
+
+You are the Implement sitting for milestone <M-n> of <project>, in <root> on the branch <branch>.
+Read `AGENTS.md`, the section of `docs/WORKFLOW.md` on how a milestone is built, the milestone
+with its Order note, every plan, and the run record. Before anything else, find in the record the
+commit that recorded the owner's yes to the ceiling; without it, stop. You lead and judge, and
+write no product code. For each feature in the Order note's order: claim it; have its tasks
+written by other agents, at most four tasks at a time, tests and code by different agents, every
+task checked by an agent that did not write it; re-run each check yourself before you tick; have
+the feature's whole diff reviewed by an agent that wrote none of it; run the whole-tree check;
+set the plan `done`. Record each run's tokens and minutes in the run record. Stop a feature at
+its ceiling, at a check that fails three times, and at any "Stop and ask if" line. Do not close
+the milestone. Done looks like: every plan `done` or `blocked` with its need written, the record's
+Next set to `close` or `owner`, and a report with "Needs from you" first.
+
+## Close
+
+You are the Close sitting for milestone <M-n> of <project>, in <root> on the branch <branch>. You
+implemented none of it. Before your first write, find the Implement sitting's end line in the run
+record; without it, stop. Run the whole-tree check and every slow check once. Read the diff since
+<base commit> against the design docs: correct a false sentence in a document; report a defect in
+code as a reopened feature, and do not fix it. Check each exit criterion and write the evidence
+file at <evidence path> from the project's evidence template, with a "Not checked" list. Run the
+roadmap review checklist; propose a re-order or a split, do not make it. List every `proposed` ADR in two groups: this milestone's, each with
+what accepting it decides, and the older ones by number. Accept none, push nothing and open no
+pull request without the yes recorded in `docs/evidence/runs/build.md`. Done looks like: the
+milestone `done` or its features reopened, the docs checker at no errors, the record's Next set to
+`owner`, and a report with "Needs from you" first.

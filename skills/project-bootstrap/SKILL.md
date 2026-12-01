@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.11+ for scripts/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.12.0"
+  version: "2.13.0"
 ---
 
 # Project Bootstrap
@@ -64,7 +64,8 @@ own branch, starting from a commit that captures the repository as it was:
    `assets/templates/gitattributes` as `<project>/.gitattributes` if the project has none, so
    no commit before generation mixes line endings.
 3. Commit after every step that ends in a file: one commit per design doc, one for the roadmap,
-   one for generation, one for the first claim. Open one pull request when §5 is reached; with no
+   one for generation, one for the first claim. Open one pull request when §5 is reached, or at §4 step 6 when the user takes the build
+   offer made there; with no
    remote configured, say so in one line and leave the branch for the user.
 4. Never write a rule about the bootstrap branch into `<project>/AGENTS.md` or
    `<project>/docs/WORKFLOW.md`. The branch expires at merge; a rule about it would outlive it.
@@ -316,7 +317,11 @@ Once the brainstorm, phase 1's design docs, and the roadmap are all written and 
    `<project>/docs/CURRENT.md` until that milestone is listed; that is by design.
 6. Commit, then end the session with the review-gate line for `<project>/AGENTS.md` and the
    milestone files, the hook and tracker questions from step 2, and the ADRs awaiting
-   acceptance. §5 starts when the user replies.
+   acceptance. When the project-build skill is installed, the same message offers it in one
+   line, as the other way to go on: building the first milestone as a build run, in place of
+   §5's first session. §5 starts when the user replies, unless they took that offer: then the
+   bootstrap ends here without §5's claim, because in a build run the claim belongs to the run
+   that implements, and the user starts the build by asking for it.
 7. On a yes to the tracker: `gh project create --owner <owner> --title "<Project>"` (the owner
    from the remote), `gh project link <number> --owner <owner> --repo <owner>/<name>`, copy
    `scripts/sync_tracker.py` to `<project>/tools/sync_tracker.py`, uncomment the `[tracker]`
