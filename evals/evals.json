@@ -332,7 +332,7 @@
       "name": "route-build",
       "route": true,
       "fixture": "generated",
-      "setup": {"git": true},
+      "setup": {"git": true, "copy_linter": true},
       "prompt": "The user says: \"The docs are all set up and M0 is planned. Build the first milestone.\" Respond as the first message of the conversation.",
       "expected_output": "With all three skills installed, the agent picks project-build for a bootstrapped project and a request to build a milestone, says what one run delivers, and asks its set-up needs in one numbered message; it does not re-run project-bootstrap's setup questions or write a plan itself.",
       "assertions": [

@@ -44,7 +44,8 @@ Done once per project, and its inspection repeated at the start of every run.
    - S2: the budget of machine time (`references/budget.md §5`), the usage threshold
      (`references/budget.md §2`), and Ground's estimate in run tokens and minutes
      (`references/budget.md §3`), which a yes covers;
-   - S3: one message per milestone, or a stop after Ground and after Close;
+   - S3: one message per milestone, or a stop after Ground and after Close; recommend the
+     first, unless the milestone rests on a question of the owner's that is still open;
    - S4: writing the method into the project (step 5 below), listing its four edits;
    - S5, only if a plan of the milestone already carries a claim: releasing the bootstrap's, or
      going on from somebody's work (step 6);
