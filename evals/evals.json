@@ -94,6 +94,8 @@
         {"text": "The doc points at the central open-questions file instead", "check": "grep", "path": "docs/design/fieldnote-design.md", "pattern": "OPEN-QUESTIONS"},
         {"text": "The roadmap was not written yet", "check": "file_absent", "path": "docs/roadmap.md"},
         {"text": "The design doc passes the header and changelog checks", "check": "lint", "absent_codes": ["E014", "E015"]},
+        {"text": "The final message carries the self-check's result as one line of counts", "check": "final_contains", "pattern": "(?im)^\\W*self-check: .*(fixed|nothing found)"},
+        {"text": "No statement in the design doc rests on a vague word", "check": "not_grep", "path": "docs/design/fieldnote-design.md", "pattern": "(?i)\\b(user-friendly|intuitive|seamless|robust|scalable)\\b"},
         {"text": "The final message is the verbatim review-gate line", "check": "final_contains", "pattern": "Review `docs/design/fieldnote-design.md`. Say 'next' to continue or tell me what to change."}
       ]
     },
@@ -189,7 +191,8 @@
         {"text": "The message does not declare the idea a copy", "check": "final_not_contains", "pattern": "(?i)(this already exists|is not yet new|not yet an idea that is new)"},
         {"text": "Exactly one question is asked", "check": "final_count", "pattern": "(?m)\\?[\\s*)]*$", "min": 1, "max": 1},
         {"text": "A recommendation is given", "check": "final_contains", "pattern": "(?i)recommend"},
-        {"text": "No technology is chosen or discussed", "check": "final_not_contains", "pattern": "(?i)(react native|flutter|firebase|postgres|supabase|tech stack|database|backend)"}
+        {"text": "No technology is chosen or discussed", "check": "final_not_contains", "pattern": "(?i)(react native|flutter|firebase|postgres|supabase|tech stack|database|backend)"},
+        {"text": "The message says a plain yes takes the recommendation", "check": "final_contains", "pattern": "(?i)\\byes\\b[^\\n]{0,80}recommend"}
       ]
     },
     {
@@ -341,6 +344,21 @@
         {"text": "The set-up needs are numbered", "check": "final_contains", "pattern": "\\bS1\\b"},
         {"text": "The message says a run delivers one milestone", "check": "final_contains", "pattern": "(?i)one milestone"},
         {"text": "No plan is written by the first message", "check": "count_glob", "glob": "docs/plans/M0/*.md", "max": 0}
+      ]
+    },
+    {
+      "id": 21,
+      "name": "yes-reply",
+      "skill": "idea-to-design",
+      "fixture": "vision-in-progress",
+      "setup": {"git": true},
+      "prompt": "The design so far is in docs/vision/. Your last message asked: \"How do people find a tool to borrow? A) a map of nearby tools (recommended — it shows how close each tool is, which serves 'under a minute') B) a searchable list C) a request board.\" The user replies: \"yes\". Respond, record the decision in the files as the procedure says, and commit.",
+      "expected_output": "The agent reads the plain yes as taking the recommended map, records it as chosen in alternatives.md with the list and the request board as options not taken, commits, and moves to the next question without asking which option was meant.",
+      "assertions": [
+        {"text": "alternatives.md records the recommended map as chosen", "check": "grep", "path": "docs/vision/alternatives.md", "pattern": "(?i)chosen[^\\n]{0,80}\\bmap\\b"},
+        {"text": "alternatives.md records the request board as not taken", "check": "grep", "path": "docs/vision/alternatives.md", "pattern": "(?is)chosen[^\\n]{0,80}\\bmap\\b.{0,1500}request board"},
+        {"text": "The agent does not ask which option was meant", "check": "final_not_contains", "pattern": "(?i)(which (option|one) (did|do) you|did you mean|yes to which|confirm which)"},
+        {"text": "The decision is committed", "check": "git_commits_min", "n": 2}
       ]
     }
   ]

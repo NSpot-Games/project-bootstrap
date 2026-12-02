@@ -5,7 +5,7 @@ license: MIT
 compatibility: Built for Claude Code with the Workflow tool; without it the same stages run as subagents, or by hand (references/sittings.md §6). Requires Python 3.11+ for the project's tools/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.13.0"
+  version: "2.14.0"
 ---
 
 # Project build

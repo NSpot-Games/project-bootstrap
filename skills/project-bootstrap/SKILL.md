@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.11+ for scripts/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.13.0"
+  version: "2.14.0"
 ---
 
 # Project Bootstrap
@@ -194,15 +194,23 @@ first deployment") when no doc depends on it; a decided row keeps its question a
 *decided: <answer>* in *Needed by*. §4 step 4 rewrites every row to milestone and feature IDs
 once they exist.
 
-After finishing each doc, stop and post exactly:
+After finishing each doc, run the self-check of `references/core/doc-quality.md §1` on it: fix
+what the brainstorm or an earlier doc already settles, write a conventional default as a
+decision marked *recommended, not confirmed*, and send what is the owner's to
+`<project>/docs/OPEN-QUESTIONS.md` (`references/core/doc-quality.md §4`). Commit, then stop and
+post two lines and nothing after them: the self-check's result as one line of counts
+(`references/core/doc-quality.md §5`: "Self-check: 3 fixed, 1 recommended (§7.2), 1 open
+question.", or "Self-check: nothing found."), then exactly:
 
 > Review `<path>`. Say 'next' to continue or tell me what to change.
 
-Do not start the next doc, or move on to the roadmap, until the user replies.
+The self-check asks the user nothing and never stands in for their review. Do not start the next
+doc, or move on to the roadmap, until the user replies.
 
 **(c) Roadmap (C8), its own session.** Decide phase 1's exit, then the current and next
-milestones' goals and measurable exits; everything beyond those two is `sketch` — a goal
-sentence and nothing more. Write `<project>/docs/roadmap.md` from
+milestones' goals and measurable exits, each written so that someone who did not build the
+milestone can decide it in one session (`references/core/doc-quality.md §3` gives the test and
+examples); everything beyond those two is `sketch` — a goal sentence and nothing more. Write `<project>/docs/roadmap.md` from
 `assets/templates/roadmap.md`. At the standard tier the roadmap still carries `P1` as its one
 phase and sketches anything after it; a single non-sketch phase is how the linter tells
 standard from full. Decide the current and next milestones' feature lines here — ID and title —
@@ -216,8 +224,9 @@ the first phase's sketches — the template's `M2` and `M3` are placeholders, an
 restart. When the source names more — a build order, later phases from the history — add a
 sketch per named milestone or phase, one goal sentence each, IDs in order; a sketch costs a
 line and holds the name until its phase is active. The current and next milestones' feature
-lines are written into the milestone files at generation. Then apply the same review gate as (b): stop and post the message
-above. Do not move on to generation (§4) until the user replies.
+lines are written into the milestone files at generation. Then apply the same self-check and review gate as (b), the
+self-check reading the roadmap and the exits in the gate message against
+`references/core/doc-quality.md §2` and `§3`: stop and post the two lines above. Do not move on to generation (§4) until the user replies.
 
 ## 3a. Compressed bootstrap
 
@@ -230,6 +239,8 @@ must be recorded rather than lost. In compressed mode:
    the roadmap last.
 2. Post one review gate per group instead of per doc — one after the design docs, one after the
    roadmap — unless the user has also waived the gates, in which case post none and carry on.
+   The self-check (§3(b)) still runs on every doc, gates or none; its counts go into the group's
+   gate message, or into the message that ends the run.
 3. Before generation, add one row to `<project>/docs/OPEN-QUESTIONS.md`: *Question* "Revisit
    `<the docs written last>`: written in a compressed bootstrap with the least review";
    *Blocks* the first milestone that depends on them; *Needed by* before that milestone starts.

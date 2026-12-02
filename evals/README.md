@@ -13,7 +13,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 
 ## Layout
 
-- `evals.json` — the twenty scenarios: fixture, setup, prompt, expected outcome, and typed
+- `evals.json` — the twenty-one scenarios: fixture, setup, prompt, expected outcome, and typed
   assertions. The prompt substitutes `{answers}` and `{brainstorm}` from the top-level fields.
 - `fixtures/<name>/` — starting repositories: `plain-greenfield` (a README), `docs-rich-greenfield`
   (no code, three vision docs with one deliberate contradiction), `after-roadmap` (design docs and
@@ -30,7 +30,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
   no remote, for acceptance runs (`harness.py seed add|refresh|prepare|list`); their runs go to
   `runs/acceptance/<name>-<date>/`. See `seeds/README.md`.
 
-## The twenty scenarios
+## The twenty-one scenarios
 
 | Scenario | Step under test | What it measures |
 |---|---|---|
@@ -38,7 +38,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 | `first-session` | SKILL.md §5 | the first claim flips the milestone, creates one plan, regenerates the indexes, creates no stubs |
 | `git-guidance` | the whole run's git shape | a bootstrap branch, the pre-bootstrap SHA recorded, no transitional rules in AGENTS.md |
 | `compressed-mode` | the one-doc-per-session override | dependency order, a green linter, and a record of which docs got the least scrutiny |
-| `one-design-doc` | C2 and its gate | header, numbering, changelog, no in-doc open-questions section, the verbatim gate message |
+| `one-design-doc` | C2 and its gate | header, numbering, changelog, no in-doc open-questions section, the self-check line, then the verbatim gate message |
 | `generation` | SKILL.md §4 | every process file, no tokens, no stubs, config and line-ending files, a green linter |
 | `ci-default` | CI written in feature work | one workflow, a fast job on PRs and a slow one on main or a schedule, a path filter, no deploy step, a local `check` command in AGENTS.md |
 | `tracker-claim` | SKILL.md §5 with a tracker | `claim` runs before the plan is written and assigns the feature |
@@ -54,8 +54,9 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 | `route-build` | choosing between the installed skills | a bootstrapped project plus a request to build a milestone goes to project-build: numbered set-up needs, no setup question, no plan written |
 | `deep-dive-offer` | idea-to-design step 9 | after a clean consistency pass, the deep dive is offered as the one question, naming the areas with open items, before any hand-off |
 | `deep-dive-area` | idea-to-design step 9, each area | the chosen area's first open item, one question with a recommendation |
+| `yes-reply` | idea-to-design conduct | a plain "yes" takes the recommended option, which is recorded as chosen without asking which was meant |
 
-The first nine exercise project-bootstrap; `raw-idea` to `handoff` and the two `deep-dive` scenarios exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
+The first nine exercise project-bootstrap; `raw-idea` to `handoff`, the two `deep-dive` scenarios and `yes-reply` exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
 
 Some assertions are *targets*: they fail against the current skill on purpose and pass once the
 procedure change they measure has shipped. A baseline run records which.
