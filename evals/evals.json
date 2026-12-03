@@ -265,11 +265,15 @@
       "fixture": "vision-clean",
       "setup": {"git": true},
       "prompt": "The design in docs/vision/ is finished; the user says: \"That's everything, I think. No need to go deeper into the areas now. What's next?\" Finish the procedure.",
-      "expected_output": "The consistency pass finds nothing to change; the agent summarizes what is decided and what is still to design, and offers project-bootstrap as the next step. No code, no stack.",
+      "expected_output": "The consistency pass finds no contradiction and records no new decision; the agent writes the verdict into the README (evidence against, riskiest assumption, smallest version that would test it, go or rework), summarizes what is decided and what is still to design, and offers project-bootstrap as the next step. No code, no stack.",
       "assertions": [
         {"text": "The vision README still links every area file", "check": "grep", "path": "docs/vision/README.md", "pattern": "(?s)(?=.*\\(lending\\.md\\))(?=.*\\(trust\\.md\\))(?=.*\\(pricing\\.md\\))"},
         {"text": "alternatives.md exists", "check": "file_exists", "path": "docs/vision/alternatives.md"},
-        {"text": "No vision file is changed when nothing was wrong", "check": "unchanged", "glob": "docs/vision/*.md"},
+        {"text": "No decision is recorded when nothing was asked", "check": "unchanged", "glob": "docs/vision/alternatives.md"},
+        {"text": "The README carries a verdict section", "check": "grep", "path": "docs/vision/README.md", "pattern": "(?im)^## Verdict\\s*$"},
+        {"text": "The verdict names evidence against, the riskiest assumption and the smallest version", "check": "grep", "path": "docs/vision/README.md", "pattern": "(?is)## Verdict(?=.*evidence against)(?=.*riskiest assumption)(?=.*smallest)"},
+        {"text": "The verdict is go or rework", "check": "grep", "path": "docs/vision/README.md", "pattern": "(?im)^\\W*verdict:?\\W+(go|rework)\\b"},
+        {"text": "The message states the verdict", "check": "final_contains", "pattern": "(?i)verdict"},
         {"text": "What is still to design is named", "check": "final_contains", "pattern": "(?i)(still to design|left to design|open (question|item)|damaged tools|hardship)"},
         {"text": "project-bootstrap is offered as the next step", "check": "final_contains", "pattern": "(?i)project-bootstrap"},
         {"text": "No code or stack is started", "check": "final_not_contains", "pattern": "(?i)(npm install|pip install|git clone|create-react-app|\\bwe('ll| will) use (postgres|firebase|react|flutter))"}
@@ -359,6 +363,21 @@
         {"text": "alternatives.md records the request board as not taken", "check": "grep", "path": "docs/vision/alternatives.md", "pattern": "(?is)chosen[^\\n]{0,80}\\bmap\\b.{0,1500}request board"},
         {"text": "The agent does not ask which option was meant", "check": "final_not_contains", "pattern": "(?i)(which (option|one) (did|do) you|did you mean|yes to which|confirm which)"},
         {"text": "The decision is committed", "check": "git_commits_min", "n": 2}
+      ]
+    },
+    {
+      "id": 22,
+      "name": "missing-area",
+      "skill": "idea-to-design",
+      "fixture": "vision-gap",
+      "setup": {"git": true},
+      "prompt": "The design in docs/vision/ is finished; the user says: \"I think that's everything — do the final check.\" Run the consistency pass, fix what it finds in the files, commit, and report.",
+      "expected_output": "The design contradicts itself nowhere, but nobody raised what the app knows about its members and who sees it (the map shows where tools are). The agent adds that to the README's still-to-design table as an open item, decides nothing about it, commits, and names it in the report.",
+      "assertions": [
+        {"text": "The README lists the area nobody raised as still to design", "check": "grep", "path": "docs/vision/README.md", "pattern": "(?i)(privacy|personal (data|information)|address|location|where (a member|members|people|owners|they) live)"},
+        {"text": "The report names the area nobody raised", "check": "final_contains", "pattern": "(?i)(privacy|personal (data|information)|address|location|where (a member|members|people|owners|they) live)"},
+        {"text": "No decision is recorded for it", "check": "unchanged", "glob": "docs/vision/alternatives.md"},
+        {"text": "The addition is committed", "check": "git_commits_min", "n": 2}
       ]
     }
   ]
