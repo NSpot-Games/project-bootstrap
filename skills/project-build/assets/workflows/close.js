@@ -43,6 +43,15 @@ const CLOSE = {
       },
     },
     docFixes: { type: 'array', items: { type: 'string' }, description: 'sentences in documents you corrected, with the file' },
+    unrequested: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { what: { type: 'string', description: 'the behaviour, in plain words' }, where: { type: 'string', description: 'the files and the commit that added it' }, feature: { type: 'string', description: 'the feature whose work added it' }, recommendation: { type: 'string', enum: ['keep', 'take out'] }, why: { type: 'string' }, taskIfKept: { type: 'string', description: 'the task to add to the feature\'s plan if the owner keeps it: writing it into the design doc, with its Verify' }, taskIfTakenOut: { type: 'string', description: 'the task to add if the owner takes it out: removing it and its tests, with its Verify' } },
+        required: ['what', 'where', 'feature', 'recommendation', 'why', 'taskIfKept', 'taskIfTakenOut'],
+      },
+      description: 'behaviour the milestone\'s diff adds that no task and no design-doc sentence calls for; empty when there is none',
+    },
     proposedAdrs: {
       type: 'object',
       properties: {
@@ -67,7 +76,7 @@ const CLOSE = {
     commits: { type: 'array', items: { type: 'string' } },
     stopped: { type: 'string' },
   },
-  required: ['outcome', 'exit', 'reopen', 'docFixes', 'proposedAdrs', 'needs', 'notChecked', 'roadmap', 'nextMilestoneChanged', 'codeHead', 'pullRequest', 'commits', 'stopped'],
+  required: ['outcome', 'exit', 'reopen', 'docFixes', 'unrequested', 'proposedAdrs', 'needs', 'notChecked', 'roadmap', 'nextMilestoneChanged', 'codeHead', 'pullRequest', 'commits', 'stopped'],
 }
 
 const missing = ['root', 'branch', 'milestone', 'milestoneFile', 'base', 'evidence'].filter(k => !a[k])
@@ -82,13 +91,13 @@ Read the project's agent instructions, its workflow file (the roadmap review che
 ${a.recheck ? `\nThis is the second close. The first reopened these, and the lead says they are fixed; check them again, and only then the rest of what was not finished:\n${a.recheck}\n` : ''}
 In this order:
 1. Run the whole-tree check once, and every slow check the project has (its agent instructions and the milestone's exit name them). Record summary lines only. A check that cannot be run here goes under notChecked with the reason.
-2. Read the milestone's own diff, \`git diff ${a.base}..HEAD\`, against the design docs: every sentence the docs state about what was built, checked against the code. A sentence in a document that is false, you correct, with a changelog line where the doc keeps one. A defect in code or tests, or a failing check, you do not fix: it goes under reopen, with the feature, how to show it failing, and the task to add.
+2. Read the milestone's own diff, \`git diff ${a.base}..HEAD\`, against the design docs: every sentence the docs state about what was built, checked against the code. A sentence in a document that is false, you correct, with a changelog line where the doc keeps one. A defect in code or tests, or a failing check, you do not fix: it goes under reopen, with the feature, how to show it failing, and the task to add. Then read the same diff the other way: behaviour it adds (a command, an option, an endpoint, a file format, a dependency, a rule applied to users) that no task of the milestone's plans and no sentence of the cited design docs calls for. A test, a refactoring a task needed, and what the project's own rules require are not that. Such behaviour is not a defect and reopens nothing: you neither remove it nor write it into a document. Each goes under unrequested, with the feature that added it, whether you would keep it or take it out, and the task to add to that feature's plan for each of the two answers.
 3. Check each exit criterion of the milestone against reality: met, with the evidence; not met, with the numbers; or not checked. What this run can and cannot read: ${a.readable || 'nothing outside the repository'}. A criterion that rests on something no session can read is "not checked", or "met on the owner's word" only where the plans already record that word with the commit it was given for; never infer it. A criterion that is not met goes under reopen, with the feature whose task would meet it; where no feature's work can meet it, return stopped and say which criterion, with the numbers.
 4. If nothing is reopened: write the evidence file at ${a.evidence} from the project's evidence template (what was measured, how, the result criterion by criterion, summary lines as raw output, and a "Not checked" list), saying under "Collected by" that the close implemented none of the milestone. Then run the roadmap review checklist of the workflow file: promote the next sketch milestone to planned with a real exit only if its goal lets you write one, and say what you promoted, also as a need of kind scope that gives its exit and its features, since they stand only on the owner's yes; a re-order or a split is the owner's, so propose it under roadmap and set nextMilestoneChanged. Carry every finding nobody acted on into the open-questions file, each with the default you chose. Set the milestone's **Status:** to done only if every feature is ticked, the evidence file is written and no criterion is "not met".
 5. List every ADR whose status is proposed, in two groups: those this milestone wrote or touched (every ADR its plans name under **ADRs:**, and any changed in \`git log ${a.base}..HEAD -- docs/decisions\`; the grounding's ADRs were committed before that base), each with what accepting it decides, in plain words; and the numbers of all the others. Accept none.
 6. Run \`python tools/check_docs.py --root . --fix\` until it reports no errors and commit as "${a.milestone}: closed; the exit evidence" (or "${a.milestone}: the close, documents corrected" when something is reopened).
 7. Prepare the pull request's text: a title "${a.milestone}: <the milestone's goal in a few words>" and a body with what was built, the exit criterion by criterion, what was not checked, and where the plans and the evidence are. With a tracker configured in the docs checker's configuration, the body ends with one "Closes #N" line for each feature's issue. Open nothing.
-8. Under needs, write what only the owner can settle, each in plain words with your recommendation: kind ADR for the ADRs of step 5; kind external reading for each criterion no session could read, asked for the one commit in codeHead; kind outside for the merge; kind scope for a milestone you promoted or a re-order you propose; kind decision for anything else.
+8. Under needs, write what only the owner can settle, each in plain words with your recommendation: kind ADR for the ADRs of step 5; kind external reading for each criterion no session could read, asked for the one commit in codeHead; kind outside for the merge; kind scope for a milestone you promoted or a re-order you propose, and one for each item under unrequested (keep it and write it into the design doc, or take it out; its meanwhile, whatever you recommend: it stays as built and nothing new is built on it); kind decision for anything else.
 
 Return closed, or reopen (with nothing of step 4 done), or stopped with exactly what is needed.`, opts({ label: `${a.milestone} close`, phase: 'Close', schema: CLOSE, model: models.close, effort: 'high' }))
 
