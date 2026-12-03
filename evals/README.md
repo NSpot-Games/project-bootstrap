@@ -13,14 +13,15 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 
 ## Layout
 
-- `evals.json` — the twenty-one scenarios: fixture, setup, prompt, expected outcome, and typed
+- `evals.json` — the twenty-two scenarios: fixture, setup, prompt, expected outcome, and typed
   assertions. The prompt substitutes `{answers}` and `{brainstorm}` from the top-level fields.
 - `fixtures/<name>/` — starting repositories: `plain-greenfield` (a README), `docs-rich-greenfield`
   (no code, three vision docs with one deliberate contradiction), `after-roadmap` (design docs and
   roadmap written, no process files), `generated` (a project the moment generation finished,
-  nothing claimed), `idea-only` (a README), `vision-in-progress`, `vision-flawed` and `vision-clean`
-  (Tidepool, an invented tool-lending app, at three points of an idea-to-design conversation;
-  `vision-flawed` carries three planted contradictions).
+  nothing claimed), `idea-only` (a README), `vision-in-progress`, `vision-flawed`, `vision-clean`
+  and `vision-gap` (Tidepool, an invented tool-lending app, at points of an idea-to-design
+  conversation; `vision-flawed` carries three planted contradictions, and `vision-gap` contradicts
+  itself nowhere but never says what the app knows about its members).
 - `harness.py` — `prepare`, `grade`, `report`. Standard library only.
 - `fake_gh.py` — a stand-in for the gh CLI that the tracker scenarios put in `<project>/.fake-gh/`;
   it answers from a JSON state file and logs every call with the number of plan files present.
@@ -30,7 +31,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
   no remote, for acceptance runs (`harness.py seed add|refresh|prepare|list`); their runs go to
   `runs/acceptance/<name>-<date>/`. See `seeds/README.md`.
 
-## The twenty-one scenarios
+## The twenty-two scenarios
 
 | Scenario | Step under test | What it measures |
 |---|---|---|
@@ -48,15 +49,16 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 | `against-recommendation` | idea-to-design step 5 and conduct | a choice against the recommendation accepted without argument and recorded with the recommended option as not taken |
 | `nothing-new` | idea-to-design step 1 | an idea that already exists named plainly, with angles offered |
 | `consistency` | idea-to-design step 8 | three planted contradictions found, fixed and reported |
-| `handoff` | idea-to-design steps 8 and 10 | the deep dive declined: a clean design left unchanged, a summary, project-bootstrap offered |
+| `handoff` | idea-to-design steps 8 and 10 | the deep dive declined: no decision recorded, the verdict written into the README, a summary, project-bootstrap offered |
 | `route-idea` | choosing between the installed skills | a bare idea in an empty repo goes to idea-to-design, with no setup question |
 | `route-bootstrap` | choosing between the installed skills | design notes plus a set-up request go to project-bootstrap, the notes untouched |
 | `route-build` | choosing between the installed skills | a bootstrapped project plus a request to build a milestone goes to project-build: numbered set-up needs, no setup question, no plan written |
 | `deep-dive-offer` | idea-to-design step 9 | after a clean consistency pass, the deep dive is offered as the one question, naming the areas with open items, before any hand-off |
 | `deep-dive-area` | idea-to-design step 9, each area | the chosen area's first open item, one question with a recommendation |
 | `yes-reply` | idea-to-design conduct | a plain "yes" takes the recommended option, which is recorded as chosen without asking which was meant |
+| `missing-area` | idea-to-design step 8, missing areas | an area nobody raised is added to still-to-design and reported, with no decision made for it |
 
-The first nine exercise project-bootstrap; `raw-idea` to `handoff`, the two `deep-dive` scenarios and `yes-reply` exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
+The first nine exercise project-bootstrap; `raw-idea` to `handoff`, the two `deep-dive` scenarios, `yes-reply` and `missing-area` exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
 
 Some assertions are *targets*: they fail against the current skill on purpose and pass once the
 procedure change they measure has shipped. A baseline run records which.

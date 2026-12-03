@@ -31,6 +31,13 @@ changes in it.>
 |---|---|---|
 | [<Area>](<area>.md) | <the open items, in a line> | <open / refined> |
 
+## Verdict
+
+- **Evidence against:** <the strongest reason this might not work, or "none found".>
+- **Riskiest assumption:** <the one belief the design depends on most that nobody has tested.>
+- **Smallest version that would test it:** <the least that could be built or tried to find out.>
+- **Verdict:** <go / rework the hook>. <The reason, in one sentence.>
+
 ## Parked for later
 
 - <A technical or out-of-scope question raised during design, and its brief answer.>

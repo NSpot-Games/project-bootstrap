@@ -111,7 +111,7 @@ def test_final_count(tmp_path, text, a, expected):
     assert ok is expected, evidence
 
 
-IDEA_SCENARIOS = ["raw-idea", "tech-drift", "against-recommendation", "nothing-new", "consistency", "handoff", "yes-reply"]
+IDEA_SCENARIOS = ["raw-idea", "tech-drift", "against-recommendation", "nothing-new", "consistency", "handoff", "yes-reply", "missing-area"]
 KNOWN_CHECKS = {"file_exists", "files_exist", "file_absent", "grep", "not_grep", "grep_any", "none_grep",
                 "mentions_each", "unchanged", "count_glob", "no_tokens", "lint", "git_branch_prefix",
                 "git_commits_min", "git_clean", "sha_recorded", "final_contains", "final_not_contains",
@@ -151,6 +151,22 @@ def test_consistency_file_checks_fail_on_the_untouched_flawed_fixture(tmp_path, 
     shutil.copytree(harness.FIXTURES / "vision-flawed", project)
     ok, evidence = harness.check(_assertion("consistency", text), project, tmp_path, {})
     assert ok is False, evidence
+
+
+def test_missing_area_file_check_fails_on_the_untouched_gap_fixture(tmp_path):
+    project = tmp_path / "project"
+    shutil.copytree(harness.FIXTURES / "vision-gap", project)
+    a = _assertion("missing-area", "The README lists the area nobody raised as still to design")
+    ok, evidence = harness.check(a, project, tmp_path, {})
+    assert ok is False, evidence
+
+
+def test_handoff_verdict_checks_fail_on_the_untouched_clean_fixture(tmp_path):
+    project = tmp_path / "project"
+    shutil.copytree(harness.FIXTURES / "vision-clean", project)
+    for text in ("The README carries a verdict section", "The verdict is go or rework"):
+        ok, evidence = harness.check(_assertion("handoff", text), project, tmp_path, {})
+        assert ok is False, evidence
 
 
 def _assertion(scenario, text):

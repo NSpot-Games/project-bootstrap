@@ -4,7 +4,7 @@ description: Use when someone brings a raw idea for a product, game, tool or ser
 license: MIT
 metadata:
   author: NSpotGames
-  version: "2.14.0"
+  version: "2.15.0"
 ---
 
 # Idea to design
@@ -95,7 +95,8 @@ Each decision is written the moment it is agreed, never batched for the end:
   An idea left out on purpose goes under "Possible additions".
 - `<project>/docs/vision/README.md` (shape: `assets/templates/vision-readme.md`) keeps the hook,
   purpose, pillars, the decided table and the still-to-design table current. Purpose, hook and
-  pillars live only in this file, never in an area file of their own.
+  pillars live only in this file, never in an area file of their own. Its "Verdict" section is
+  left out until the hand-off writes it (step 10).
 - Files are written with the file-writing tool, not shell redirection, so they stay UTF-8.
 - Then commit: `git add` the vision files this decision changed, each by name, and commit with a
   message naming the decision.
@@ -143,8 +144,14 @@ in `<project>/docs/vision/` together and run `references/consistency-pass.md`. F
 with the option that keeps the pillars and the hook, and report it with the option not taken, so
 the person can reverse it. Ask only when the fix forces a choice between two pillars, and then
 only about the first such finding; fix the rest; list any other pillar conflict for the next
-message. Commit the fixes and report each in a short list. If nothing is wrong, change nothing
-and say so.
+message.
+
+The pass ends with its missing-areas check (`references/consistency-pass.md` §7): an area the
+design never mentions becomes an open item under "Still to design". Nothing is decided for it and
+nothing is asked about it in this step.
+
+Commit the fixes and the added open items, and report each in a short list. If the pass finds
+nothing, change nothing and say so.
 
 ## 9. Deep dive (optional)
 
@@ -152,17 +159,18 @@ When the consistency pass is clean and areas still have open items, the next mes
 deeper before any hand-off. It has these parts, in order:
 
 1. the consistency result, in a line or two;
-2. each area with open items, and how many: its "Still to design" list, with the proposed order
-   (below);
+2. each area with open items, and how many: its "Still to design" list, the items the
+   consistency pass just added included, with the proposed order (below);
 3. the recommendation and its reason: the deep dive when the open items are content lists or
-   numbers a build needs first; handing off when they can be settled while building;
+   numbers a build needs first, or when one could change a decided rule; handing off when they
+   can be settled while building;
 4. the offer, as the last line and the one question: deep-dive those areas one by one now, or
    hand off with them open.
 
 If the person has already said to skip it, or nothing is open, go to step 10.
 
-**Order.** Propose one: areas that other areas depend on first, then the riskiest. The person may
-reorder or skip any area.
+**Order.** Propose one: an open item that could change a decided rule first, then areas that
+other areas depend on, then the riskiest. The person may reorder or skip any area.
 
 **Each area:**
 
@@ -182,10 +190,28 @@ the full consistency pass (step 8) again, then hand off.
 
 ## 10. Hand off
 
-Summarize in a few lines what is decided and what is still to design, linking
-`<project>/docs/vision/README.md`. Offer the next step: project-bootstrap, which reads
-`<project>/docs/vision/` as the thinking a docs-first project starts from, or a first prototype
-to test the riskiest part. Start neither without a yes.
+First write the verdict into `<project>/docs/vision/README.md`, under "Verdict" (shape:
+`assets/templates/vision-readme.md`), and commit it. It is four lines:
+
+- **Evidence against.** The strongest reason the idea might not work, taken from what the design
+  already names: a product in the hook that is close to it, a pillar that pulls against the
+  purpose, a limit set from outside. A reason nobody has checked is marked "(assumption)". If
+  there is none, write "none found".
+- **Riskiest assumption.** The one belief the design depends on most that nobody has tested.
+- **Smallest version that would test it.** The least that could be built or tried to find out
+  whether that assumption holds.
+- **Verdict.** "Go" or "rework the hook", with the reason in one sentence. It is "rework the
+  hook" when the evidence against, if true, removes what the hook says is new. That is a good
+  outcome: it costs a conversation, not a build.
+
+A verdict already in the README is replaced in place, never added a second time.
+
+Then the hand-off message: the verdict in a line or two; what is decided and what is still to
+design, in a few lines, linking `<project>/docs/vision/README.md`; and the next step, as the one
+question. On "go", offer project-bootstrap, which reads `<project>/docs/vision/` as the thinking
+a docs-first project starts from, or a first prototype of the smallest version. On "rework the
+hook", recommend reworking the hook first, with two or three angles as in step 1, and keep the
+other two on offer. Start nothing without a yes.
 
 ## Conduct
 
@@ -218,6 +244,8 @@ Each means: stop, return to step 7.
 | Lists the options for a question (three ways a habit app could remind people, say) and picks none | Steps 2 and 3: the recommendation first, with its reason |
 | Starting setup on a raw idea: "Question 1 of 5: name and codename." | Step 1 comes first; project-bootstrap is the hand-off in step 10 |
 | A clean consistency pass followed straight by "Should I start project-bootstrap?" while areas still have open items | Step 9: offer the deep dive first; hand off when the person chooses to |
+| Decides an area nobody raised during the final check, or asks about it there | Step 8: it becomes an open item under "Still to design"; step 9 offers to settle it |
+| A hand-off that lists what is decided and says nothing against the idea | Step 10: the verdict comes first, with the evidence against |
 | Restates an idea that an existing product already is, feature by feature, as the plan, without saying it exists | Step 1, the verdict: name the product, offer angles |
 | A new file left uncommitted, or unrelated files swept into a commit | Step 5: `git add` the changed vision files by name, then commit |
 | Dashes written in a Windows code page, unreadable as UTF-8 | Step 5: files are written as UTF-8 |
