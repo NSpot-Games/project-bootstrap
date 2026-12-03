@@ -23,6 +23,7 @@ The Close step of a milestone's last feature includes a roadmap review (`referen
 3. Re-order or split milestones if what was learned during the milestone demands it.
 4. Record any reordering, with its reason, as an ADR.
 5. Batch-accept any ADRs still `proposed` from the milestone just closed.
+6. Run `tools/check_docs.py --uncited` and read the list: each numbered design-doc section that no milestone, plan or roadmap entry cites. A section that describes context builds nothing and stays on the list; one that states a rule belongs to a later milestone, which should cite it, or is a rule nothing is going to build, which goes into `<project>/docs/OPEN-QUESTIONS.md`. The report is a list to read, never an error.
 
 ## 5. Milestone size
 

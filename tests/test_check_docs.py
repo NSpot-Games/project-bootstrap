@@ -1196,3 +1196,90 @@ def test_milestone_heading_link_is_not_part_of_the_title(tmp_path):
     root = make_project(tmp_path, {"docs/milestones/M1.md": (
         "# M1 — First playable", "# M1 — First playable (tracker: #12)")})
     assert cd.parse_milestone(root / "docs" / "milestones" / "M1.md").title == "First playable"
+
+
+# --------------------------------------------------------------------------- release Q: vague exits, uncited design sections
+
+M1_EXIT = "**Exit criteria:** one instance plays end to end with zero validator errors."
+
+
+@pytest.mark.parametrize("exit_line,expected", [
+    ("the runtime is fast and reliable.", True),
+    ("the editor is User-Friendly.", True),
+    ("M1 is reliable; see `docs/design/product-design.md` §3.", True),   # an ID, a path and an anchor measure nothing
+    ("the runtime is robust (`docs/design/product-design.md §3`).", True),  # the kit's own citation form
+    ("a fast load: under 2 seconds on a cold start.", False),             # a number
+    ("`runtime play examples/one` is fast enough to exit 0.", False),     # a command
+    ("one instance plays end to end with zero validator errors.", False), # no listed word
+    ("breakfast is served.", False),                                      # a listed word inside another
+])
+def test_w010_vague_exit_on_an_open_milestone(tmp_path, exit_line, expected):
+    root = make_project(tmp_path, {"docs/milestones/M1.md": (M1_EXIT, "**Exit criteria:** " + exit_line)})
+    found = [f for f in cd.run(root) if f.code == "W010"]
+    assert bool(found) is expected, [str(f) for f in found]
+    if expected:
+        assert found[0].path == "docs/milestones/M1.md" and not found[0].is_error
+        assert "M1 exit says '" in found[0].message
+
+
+def test_w010_names_the_word_and_leaves_done_and_sketch_milestones_alone(tmp_path):
+    root = make_project(tmp_path, {"docs/milestones/M1.md": (M1_EXIT, "**Exit criteria:** the runtime is robust.")})
+    assert "'robust'" in next(f for f in cd.run(root) if f.code == "W010").message
+    done = make_project(tmp_path / "done", {"docs/milestones/M0.md": (
+        "**Exit criteria:** the example instance parses and every cross-reference resolves.",
+        "**Exit criteria:** the schema is simple and robust.")})
+    assert "W010" not in codes(cd.run(done))
+    sketch = make_project(tmp_path / "sketch", {"docs/milestones/M1.md": (M1_EXIT, "**Exit criteria:** the runtime is robust.")})
+    m1 = sketch / "docs" / "milestones" / "M1.md"
+    m1.write_text(m1.read_text(encoding="utf-8").replace("**Status:** in progress", "**Status:** sketch"),
+                  encoding="utf-8", newline="\n")
+    assert "W010" not in codes(cd.run(sketch))
+
+
+def test_uncited_lists_the_one_section_the_fixture_never_cites(tmp_path):
+    """The valid fixture cites §2.1, §2.1a and §3 of its design doc: §2 is covered from below,
+    and §1 is the section nothing builds."""
+    root = make_project(tmp_path)
+    assert cd.report_uncited(root) == [
+        "docs/design/product-design.md:9: §1 One-liner",
+        "1 design section(s) cited by no milestone, plan or roadmap entry",
+    ]
+
+
+def test_uncited_compares_section_numbers_by_part_and_lists_only_the_highest(tmp_path):
+    root = make_project(tmp_path)
+    design = root / "docs" / "design" / "product-design.md"
+    text = design.read_text(encoding="utf-8").replace(
+        "## Changelog", "## 10. Limits\nA limit.\n\n## 11. Later\n### 11.1 One\nx\n### 11.2 Two\ny\n\n## Changelog")
+    design.write_text(text, encoding="utf-8", newline="\n")
+    plan = root / "docs" / "plans" / "M1" / "M1-01-runtime-loop.md"
+    plan.write_text(plan.read_text(encoding="utf-8").replace("§2.1a`", "§2.1a`, `docs/design/product-design.md §10`"),
+                    encoding="utf-8", newline="\n")
+    listed = [ln.split(": ", 1)[1] for ln in cd.report_uncited(root)[:-1]]
+    assert listed == ["§1 One-liner", "§11 Later"], "§10 cited does not cover §1; §11's subsections are not repeated"
+    plan.write_text(plan.read_text(encoding="utf-8").replace("product-design.md §10`", "product-design.md §11.1`"),
+                    encoding="utf-8", newline="\n")
+    listed = [ln.split(": ", 1)[1] for ln in cd.report_uncited(root)[:-1]]
+    assert listed == ["§1 One-liner", "§10 Limits", "§11.2 Two"], "a cited sibling covers §11 but not §11.2"
+
+
+def test_uncited_says_when_a_design_doc_is_cited_only_whole(tmp_path):
+    root = make_project(tmp_path)
+    for rel_path in ("docs/roadmap.md", "docs/plans/M0/M0-01-fold-schema-gaps.md", "docs/plans/M1/M1-01-runtime-loop.md"):
+        p = root / rel_path
+        p.write_text(re.sub(r"(product-design\.md) §[\d.a-z]+", r"\1", p.read_text(encoding="utf-8")),
+                     encoding="utf-8", newline="\n")
+    lines = cd.report_uncited(root)
+    assert "docs/design/product-design.md: cited only as a whole file, with no §" in lines
+    assert lines[-1].startswith("3 design section(s)")
+
+
+def test_uncited_is_a_report_that_exits_zero_and_cannot_be_combined_with_fix(tmp_path, capsys):
+    root = make_project(tmp_path, {"docs/milestones/M1.md": ("**Depends on:** M0", "**Depends on:** M9")})
+    assert cd.main(["--root", str(root)]) == 1, "the project has an error"
+    capsys.readouterr()
+    assert cd.main(["--root", str(root), "--uncited"]) == 0
+    out = capsys.readouterr().out
+    assert "§1 One-liner" in out and "error(s)" not in out
+    with pytest.raises(SystemExit):
+        cd.main(["--root", str(root), "--uncited", "--fix"])

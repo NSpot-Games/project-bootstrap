@@ -51,3 +51,4 @@ Run this when a milestone's last feature closes:
 3. Re-order or split milestones if what was learned demands it.
 4. Record a reasoned re-order as an ADR.
 5. Batch-accept proposed ADRs.
+6. Run `python tools/check_docs.py --uncited` and read the list of design sections nothing cites. A section of context (principles, non-goals, decisions) stays on it. For one that states a rule: name the milestone that will build it, or record it in `docs/OPEN-QUESTIONS.md`.

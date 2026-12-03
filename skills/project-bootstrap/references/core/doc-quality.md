@@ -54,6 +54,10 @@ who did not build the work can decide them in one session:
 | "The API is done" | "Every endpoint the design doc lists answers its documented example request" |
 | "Cache hit rate above 80%" | "A repeated search returns in under 200 ms" (the outcome the cache is for) |
 
+The linter warns (`W010`) when the exit of a planned or in-progress milestone uses one of the
+words in §2 and gives neither a number nor a command in backticks. It is a warning, and a crude
+one: an exit can pass it and still decide nothing, so the table above remains the test.
+
 ## 4. What to do with a finding
 
 - **The answer is already known** (the brainstorm, a setup answer, an earlier doc settles it):

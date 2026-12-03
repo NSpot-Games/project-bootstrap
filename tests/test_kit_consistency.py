@@ -52,6 +52,18 @@ def test_every_finding_code_cited_in_the_docs_exists_in_the_linter():
     assert cited <= set(cd.CODES), cited - set(cd.CODES)
 
 
+def test_the_linters_vague_words_are_the_ones_doc_quality_lists():
+    section = _section(_text(REFERENCES / "core" / "doc-quality.md"), 2)
+    listed = re.search(r"\*([^*]+)\*", section).group(1)
+    words = {w.strip().rstrip(".") for w in listed.replace("\n", " ").split(",")}
+    assert words == set(cd.VAGUE_WORDS), words ^ set(cd.VAGUE_WORDS)
+
+
+def test_the_roadmap_review_asks_for_the_uncited_report_where_a_project_reads_it():
+    for p in (REFERENCES / "core" / "long-horizon.md", TEMPLATES / "WORKFLOW.md"):
+        assert "check_docs.py --uncited" in _text(p), p.name
+
+
 def test_milestone_template_feature_line_carries_no_plan_path():
     text = _text(TEMPLATES / "milestone.md")
     feature_lines = [ln for ln in text.splitlines() if ln.startswith("- [ ]")]
