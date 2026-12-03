@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """check_docs — doc linter and index generator for bootstrap-kit projects.
 
-Usage: check_docs.py [--fix] [--root PATH] [--stale-hours N]
+Usage: check_docs.py [--fix | --uncited] [--root PATH] [--stale-hours N]
 Exit status 1 if any E-code finding, else 0. Warnings (W-codes) print but pass.
+--uncited prints a report instead of findings: the numbered design-doc sections that no
+milestone, plan or roadmap entry cites. It is a list to read, never an error; exit status 0.
 
 Codes (the CODES table below is the same list, for tooling):
   E001 cited file missing              E009 planned or active milestone without exit criteria
@@ -19,6 +21,7 @@ Codes (the CODES table below is the same list, for tooling):
   W007 cited project file not written yet (no CURRENT.md, bootstrap in progress)
   W008 lite plan over 3 tasks (promote to a full plan)
   W009 planned feature has no (tracker: #N) while a tracker is configured
+  W010 open milestone's exit uses a vague word and gives no number and no command
 """
 from __future__ import annotations
 
@@ -58,6 +61,7 @@ CODES: dict[str, str] = {
     "W007": "cited project file not written yet (bootstrap in progress)",
     "W008": "lite plan over 3 tasks; promote to a full plan",
     "W009": "planned feature has no tracker link",
+    "W010": "open milestone's exit is vague: no number and no command",
 }
 
 # Tiers, least to most machinery. `minimal` is a project with no roadmap yet (mid-bootstrap):
@@ -74,6 +78,10 @@ ADR_STATUSES = ("proposed", "accepted", "rejected")  # plus `superseded by NNNN`
 DESIGN_STATUSES = ("draft", "stable", "living")
 MILESTONE_MIN_FEATURES, MILESTONE_MAX_FEATURES = 3, 10
 AGENTS_MAX_LINES = 120
+# The words doc-quality.md §2 lists: an exit that leans on one says nothing a session can check.
+VAGUE_WORDS = ("fast", "quick", "slow", "scalable", "robust", "reliable", "secure", "simple", "easy",
+               "intuitive", "user-friendly", "seamless", "flexible", "efficient", "modern", "appropriate",
+               "reasonable", "as needed", "etc")
 DEFAULT_EXCLUDE = (".git", "node_modules", ".venv", "__pycache__")
 PLACEHOLDER_SCOPE_ROOT_FILES = ("AGENTS.md", "CLAUDE.md", "DOCS.md", "README.md")
 ACTIVE_MILESTONE_STATUSES = ("planned", "in progress", "done")
@@ -891,6 +899,29 @@ def check_sizes(project: Project) -> list[Finding]:
     return out
 
 
+VAGUE_RE = re.compile(r"(?<![\w-])(" + "|".join(re.escape(w) for w in VAGUE_WORDS) + r")(?![\w-])", re.I)
+# What looks like a number or a command in an exit but measures nothing: an item's ID, a section
+# anchor, a cited document.
+EXIT_NOISE_RE = re.compile(r"`?(?:[\w.-]+/)*[\w.-]+\.md(?:[ \t]*§[ \t]*\d+(?:\.\d+)*[a-z]?)?`?|§[ \t]*\d+(?:\.\d+)*[a-z]?|\b[MP]\d+(?:-\d+)?\b")
+
+
+def check_exits(project: Project) -> list[Finding]:
+    """W010: the exit of a planned or in-progress milestone uses a word doc-quality.md §2 lists
+    and gives neither a number nor a command in backticks, so nobody can decide it. A sketch has
+    no real exit yet, and a done milestone is history."""
+    out: list[Finding] = []
+    for m in project.milestones.values():
+        if m.status not in ("planned", "in progress") or not m.exit_criteria:
+            continue
+        hit = VAGUE_RE.search(m.exit_criteria)
+        measured = EXIT_NOISE_RE.sub(" ", m.exit_criteria)
+        if hit and not re.search(r"\d", measured) and "`" not in measured:
+            out.append(Finding("W010", rel(project.cfg, m.path), 1,
+                               f"{m.id} exit says '{hit.group(1).lower()}' with no number and no command; "
+                               "state what is measured and the result expected"))
+    return out
+
+
 def check_phases(project: Project) -> list[Finding]:
     """E016: at most one phase is active; an active phase states its exit; a done phase has
     only done or dropped milestones under it."""
@@ -1197,6 +1228,7 @@ def check(project: Project, now: datetime | None = None) -> list[Finding]:
     findings += check_placeholders(project)
     findings += check_design_docs(project)
     findings += check_sizes(project)
+    findings += check_exits(project)
     findings += check_tracker(project)
     if project.tier in STANDARD_LIKE:
         findings += check_vocabulary(project)
@@ -1208,12 +1240,89 @@ def check(project: Project, now: datetime | None = None) -> list[Finding]:
     return findings
 
 
+# --------------------------------------------------------------------------- report: uncited design sections
+
+
+def _section_parts(number: str) -> tuple[str, ...]:
+    return tuple(number.split("."))
+
+
+def uncited_sections(project: Project) -> tuple[list[tuple[str, int, str, str]], list[str]]:
+    """Numbered design-doc sections that the roadmap, the milestones and the plans never cite.
+    A section counts as cited when a citation names it, a section above it, or one below it; of
+    an uncited section and its subsections only the highest is listed. Returns the list as
+    (path, line, number, title), and the design docs cited only as a whole file, with no §."""
+    cfg = project.cfg
+    design = {p.resolve(): p for p in _design_docs(project)}
+    cited: dict[Path, set[tuple[str, ...]]] = {p: set() for p in design}
+    whole: set[Path] = set()
+    for path in project.md_files:
+        r = rel(cfg, path)
+        if not (r == "docs/roadmap.md" or r.startswith("docs/milestones/") or r.startswith("docs/plans/")):
+            continue
+        try:
+            text = read_text(path)
+        except UnreadableFile:
+            continue
+        for m in CITE_RE.finditer(LINK_TEXT_RE.sub(lambda lm: " " * len(lm.group(0)), text)):
+            resolved = _resolve_citation(cfg, path, m.group(1))
+            if resolved is None or resolved.resolve() not in design:
+                continue
+            if m.group(2):
+                cited[resolved.resolve()].add(_section_parts(m.group(2)))
+            else:
+                whole.add(resolved.resolve())
+    out: list[tuple[str, int, str, str]] = []
+    for key, path in design.items():
+        try:
+            text = read_text(path)
+        except UnreadableFile:
+            continue
+        if text.startswith(GENERATED_MARKER):
+            continue
+        heads: list[tuple[tuple[str, ...], int, str, str]] = []
+        for m in HEADING_RE.finditer(text):
+            n = NUMBERED_RE.match(m.group(2) + " ")
+            if n:
+                heads.append((_section_parts(n.group(1)), line_of(text, m.start()), n.group(1),
+                              m.group(2)[n.end():].strip()))
+        hits = cited[key]
+
+        def covered(parts: tuple[str, ...]) -> bool:
+            return any(c[:len(parts)] == parts or parts[:len(c)] == c for c in hits)
+
+        numbers = {h[0] for h in heads}
+        for parts, ln, number, title in heads:
+            if covered(parts):
+                continue
+            if any(parts[:i] in numbers and not covered(parts[:i]) for i in range(1, len(parts))):
+                continue  # an uncited section above it is listed instead
+            out.append((rel(cfg, path), ln, number, title))
+    only_whole = sorted(rel(cfg, design[k]) for k in whole if not cited[k])
+    return sorted(out), only_whole
+
+
+def report_uncited(root: Path) -> list[str]:
+    project = load_project(load_config(Path(root)))
+    sections, only_whole = uncited_sections(project)
+    lines = [f"{p}:{ln}: §{number} {title}" for p, ln, number, title in sections]
+    lines += [f"{p}: cited only as a whole file, with no §" for p in only_whole]
+    lines.append(f"{len(sections)} design section(s) cited by no milestone, plan or roadmap entry")
+    return lines
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Doc linter and index generator.")
     ap.add_argument("--root", default=".", help="project root (default: current directory)")
-    ap.add_argument("--fix", action="store_true", help="regenerate index files and CURRENT.md")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--fix", action="store_true", help="regenerate index files and CURRENT.md")
+    mode.add_argument("--uncited", action="store_true",
+                      help="list the design-doc sections no milestone, plan or roadmap entry cites, and exit 0")
     ap.add_argument("--stale-hours", type=float, default=None, help="claim staleness threshold")
     args = ap.parse_args(argv)
+    if args.uncited:
+        print("\n".join(report_uncited(Path(args.root).resolve())))
+        return 0
     findings = run(Path(args.root).resolve(), fix=args.fix, stale_hours=args.stale_hours)
     for f in sorted(findings, key=lambda f: (f.path, f.line, f.code)):
         print(f)

@@ -7,7 +7,7 @@
       "name": "project-bootstrap",
       "source": "./",
       "description": "Idea-to-design, docs-as-contract bootstrap and milestone-by-milestone build skills for agent-driven projects.",
-      "version": "2.16.0"
+      "version": "2.17.0"
     }
   ]
 }
