@@ -74,6 +74,10 @@ with rules for promoting from one to the next as a project grows.
 checks sized to the moment (the full suite once, at Close), one CI workflow with a fast and a slow
 job, stopping rules and a session report that opens with what the human must decide.
 
+**Document quality** (`skills/project-bootstrap/references/core/doc-quality.md`) — the self-check a
+design doc or roadmap gets before its review gate: five checks, the vague words that must become
+a number or a named check, and exits written so someone who did not build the work can decide them.
+
 ## 3. Start here
 
 - New project → `skills/project-bootstrap/references/core/adoption.md §1`.

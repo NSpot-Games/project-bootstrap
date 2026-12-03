@@ -8,7 +8,7 @@ At any time, the current milestone and the next one are `planned` or later: a me
 
 ## 2. Phase exits
 
-Each phase states what it must prove and how that is measured. The design doc's success-criteria section is organised by phase, not by "first prototype" or similarly vague milestones. Phase 1's criteria are numeric from bootstrap, since it is the phase being built immediately; later phases' criteria are sketched at bootstrap and sharpened when the phase becomes `active`.
+Each phase states what it must prove and how that is measured. The design doc's success-criteria section is organised by phase, not by "first prototype" or similarly vague milestones. Phase 1's criteria are numeric from bootstrap, since it is the phase being built immediately (`references/core/doc-quality.md §3` gives the test an exit must pass, with examples); later phases' criteria are sketched at bootstrap and sharpened when the phase becomes `active`.
 
 ## 3. Design docs by phase
 

@@ -4,7 +4,7 @@ description: Use when someone brings a raw idea for a product, game, tool or ser
 license: MIT
 metadata:
   author: NSpotGames
-  version: "2.13.0"
+  version: "2.14.0"
 ---
 
 # Idea to design
@@ -34,6 +34,8 @@ The first reply to a raw idea has these parts, in this order:
 3. **The hook.** One sentence, starting "What is new here is…", naming the one thing this idea
    adds that those do not. Every later decision protects it.
 4. **One question: what it is for**, built as step 2 describes, with your recommendation first.
+   The sentence before the question says, this once, that a plain "yes" takes the recommendation
+   (Conduct).
 
 That is the whole message, and its one question follows the question rule in Conduct.
 Everything else the idea raises (money, success, the technology) waits for its own step.
@@ -194,6 +196,9 @@ to test the riskiest part. Start neither without a yes.
 - A change of direction from the person is taken at once in one line, without arguing back or
   reopening its cost; so is a choice against the recommendation, and the recommended option is
   recorded in `<project>/docs/vision/alternatives.md` as not taken, like any other.
+- A plain "yes" ("ok", "go with that", "your call") to a question takes the recommended option.
+  Record it as chosen like any answer, naming the option in the line that records it, and never
+  ask which option was meant.
 
 ## Red flags
 

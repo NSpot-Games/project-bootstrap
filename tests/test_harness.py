@@ -111,7 +111,7 @@ def test_final_count(tmp_path, text, a, expected):
     assert ok is expected, evidence
 
 
-IDEA_SCENARIOS = ["raw-idea", "tech-drift", "against-recommendation", "nothing-new", "consistency", "handoff"]
+IDEA_SCENARIOS = ["raw-idea", "tech-drift", "against-recommendation", "nothing-new", "consistency", "handoff", "yes-reply"]
 KNOWN_CHECKS = {"file_exists", "files_exist", "file_absent", "grep", "not_grep", "grep_any", "none_grep",
                 "mentions_each", "unchanged", "count_glob", "no_tokens", "lint", "git_branch_prefix",
                 "git_commits_min", "git_clean", "sha_recorded", "final_contains", "final_not_contains",
