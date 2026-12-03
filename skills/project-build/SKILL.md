@@ -5,7 +5,7 @@ license: MIT
 compatibility: Built for Claude Code with the Workflow tool; without it the same stages run as subagents, or by hand (references/sittings.md §6). Requires Python 3.11+ for the project's tools/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.15.0"
+  version: "2.16.0"
 ---
 
 # Project build
@@ -141,9 +141,11 @@ model runs the whole-tree check and the slow checks, reads the milestone's diff 
 design docs, checks each exit criterion, writes the evidence file, runs the roadmap review, and
 lists every `proposed` ADR in two groups. A false sentence in a document it corrects; a defect
 in code reopens the feature, which goes back through step 6 once, and the close runs again.
+Behaviour the diff adds that no task and no design doc calls for is neither: the close lists it,
+and the owner says whether it is kept and written into the design, or taken out.
 
 Then write the close's needs into the record: the ADRs, any milestone the close promoted, any
-reading no session could make, for the one commit the close names, and the merge. Open the pull request only on the yes recorded at
+behaviour nobody asked for, any reading no session could make, for the one commit the close names, and the merge. Open the pull request only on the yes recorded at
 set-up; otherwise give the branch and the prepared text. Set Next to `owner`.
 
 ## 8. The next milestone
@@ -201,5 +203,6 @@ Each means: stop, and return to the step it belongs to (6, 6, 5, 5 and 6).
 | A "Done when" line that waits on a page no session can read | Step 4: it is a need of kind external reading; work goes on |
 | Running two features side by side because they look independent | Step 6: only a pair the Order note names |
 | The close fixing a failing test itself | Step 7: a defect in code reopens the feature |
+| The close deleting code no plan asked for, or documenting it as if designed | Step 7: it is a need of kind scope; the owner keeps it or takes it out |
 | A reply recorded as a summary ("the owner agreed") | Step 5: word for word, with what it was read to mean |
 | Citing a file of this skill in the project's workflow file or ADR | The templates carry the text; a project doc never cites the kit |

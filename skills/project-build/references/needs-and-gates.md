@@ -24,6 +24,10 @@ Every question for the owner is a **need** with a number that is never reused wi
 | external reading (a CI result, a page behind a sign-in) | no: it is a fact only the owner can give | work goes on; the line it proves stays unticked |
 | access, money, outside (anything that leaves the repository) | **never** | nothing happens; it waits for a yes that names its number |
 
+One need of kind scope does not go on with its recommendation: behaviour the close found that
+nobody asked for stays as built until the owner answers, even where the close recommends taking
+it out (`references/sittings.md §4`).
+
 A need of kind decision, scope or source is also a row in `<project>/docs/OPEN-QUESTIONS.md`,
 with the need's number in the question and the recommendation written as the row's default: that
 file stays the one home the kit gives open questions, and the generated current-state file reads

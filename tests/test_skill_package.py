@@ -531,6 +531,33 @@ def test_ground_run_reviews_every_plan_and_stops_when_a_reviewer_is_silent():
     assert _mock("ground.js", "plain", {"root": "/p"})["result"]["stoppedAt"] == "arguments"
 
 
+def test_close_lists_unrequested_behaviour_as_a_need_and_never_removes_it():
+    close = _text(BUILD_DIR / "assets" / "workflows" / "close.js")
+    assert "'docFixes', 'unrequested', 'proposedAdrs'" in close, "the close must answer the field"
+    assert "no task of the milestone's plans and no sentence of the cited design docs calls for" in close
+    assert "you neither remove it nor write it into a document" in close
+    assert "'taskIfKept', 'taskIfTakenOut'" in close, "the close writes the task; the lead adds it word for word"
+    assert "it stays as built and nothing new is built on it" in close
+    assert "one for each item under unrequested" in close, "each becomes a need of kind scope"
+    assert "`unrequested`" in _text(BUILD_DIR / "references" / "sittings.md")
+
+
+def test_ground_reviewers_check_plans_against_the_projects_rules():
+    ground = _text(BUILD_DIR / "assets" / "workflows" / "ground.js")
+    assert "Read the project's agent instructions and the principles its roadmap states" in ground
+    assert "a task that breaks one of the project's own rules" in ground
+    assert "the plan changes and the rule stands" in ground
+
+
+@needs_node
+def test_close_run_passes_the_close_through():
+    args = {"root": "/p", "branch": "b", "milestone": "M0", "milestoneFile": "docs/milestones/M0.md",
+            "base": "abc1234", "evidence": "docs/evidence/M0.md"}
+    out = _mock("close.js", "plain", args)
+    assert out["result"]["stoppedAt"] is None and out["calls"] == ["M0 close"]
+    assert out["result"]["close"]["unrequested"] == []
+
+
 @needs_node
 def test_close_run_refuses_missing_arguments():
     out = _mock("close.js", "plain", {"root": "/p", "branch": "b", "milestone": "M0"})

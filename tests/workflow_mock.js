@@ -29,7 +29,7 @@ async function agent(prompt, opts) {
     return { outcome: 'pass', problems: [], verification: [], notes: '', stopped: '' }
   }
   if (/ (ground|correct)$/.test(label)) return grounded
-  if (/ close$/.test(label)) return { outcome: 'closed', stopped: '' }
+  if (/ close$/.test(label)) return { outcome: 'closed', unrequested: [], stopped: '' }
   return work
 }
 const parallel = thunks => Promise.all(thunks.map(t => t().catch(() => null)))

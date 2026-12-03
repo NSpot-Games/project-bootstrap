@@ -179,8 +179,9 @@ done unless the owner says so.
    `models`: `close`, the strongest.
 2. **Closed**: read the evidence file and the diff of the close's commits yourself. Write the end
    line, the needs (the ADR lists of `references/needs-and-gates.md §2`, any milestone the close
-   promoted, any external reading for the commit the close names, the merge) and the prepared
-   pull request text into the record. Push and open the pull request only on the yes recorded at
+   promoted, any external reading for the commit the close names, the merge, and one of kind
+   scope for each behaviour the close lists as `unrequested`: built, but called for by no task
+   and no design doc) and the prepared pull request text into the record. Push and open the pull request only on the yes recorded at
    set-up. Set Next to `owner`.
 3. **Reopen**: for each item, untick the feature and set its plan back to `in progress` in one
    commit made after the docs checker with `--fix`; add the task the close wrote, word for word
@@ -188,6 +189,13 @@ done unless the owner says so.
    review. Then run the close again with `recheck`. A second reopen is not run: it is reported
    as a need.
 4. **Stopped**: its reason is the first need.
+5. **Unrequested behaviour, once the owner has answered**: the close wrote a task for each
+   answer. Do as for a reopen: untick the feature and set its plan back to `in progress`, add the
+   task for the owner's answer word for word, and run it as a feature run with a review, before
+   the next milestone's Implement. A task that took behaviour out changed code after the
+   evidence was written, so run the close again with `recheck`; a task that only wrote it into
+   the design doc does not need one. Until the answer, it stays as built, whatever the
+   recommendation, and the next milestone's plans do not build on it.
 
 ## 5. Resuming
 
