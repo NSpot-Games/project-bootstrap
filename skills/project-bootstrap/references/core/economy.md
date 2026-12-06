@@ -2,7 +2,7 @@
 
 Agents write the code; humans direct the work. Every check an agent runs costs time and tokens,
 and every test it adds is a test every later session runs and reads. This page is how the kit
-keeps that cost proportional: tests that earn their place, checks sized to the moment, one lean
+keeps that cost proportional: tests and code that earn their place, checks sized to the moment, one lean
 CI workflow, a working loop that spends the human's attention on decisions only, and
 instructions free of filler. It is the default for every project; a profile or an ADR may raise
 any bar here, with its reason written down. Each project states these rules in its own words in
@@ -27,6 +27,41 @@ change that exposed it, with one line in the plan's Progress notes saying why.
 Every full plan lists its tests up front under **Tests this feature adds**, one line each, so the
 human reviews test scope once, in the plan, instead of discovering it in the diff. A lite plan
 (`references/core/lifecycle.md §3a`) names its tests in its task lines.
+
+## 1a. Code that earns its place
+
+The same rule, for code. Every line an agent adds is read, tested and carried by every later
+session, so a plan builds what the milestone calls for and no more. Each rule below is a case a
+reviewer who did not write the plan can point at; "keep it simple" is not, and is never written
+into a project's instructions (`§5`).
+
+- **Every task traces.** Each task of a plan serves something the planner did not write: the
+  feature's line in its milestone, an exit criterion of that milestone, or a sentence of a design
+  doc the plan cites. A line of Done when is held to the same test, so a plan cannot justify a
+  task by a line it added for it. A test, a refactoring another task needs, a task that writes a
+  decision into its design doc, and what the project's own rules require all trace. A task that
+  serves none is cut. Where the agent thinks the project needs it anyway, that is a row in
+  `<project>/docs/OPEN-QUESTIONS.md`, not a task.
+- **Reuse is named.** Ground's Current state names the code already in the repository that the
+  feature will use. A plan builds nothing that the repository, the language's standard library or
+  a dependency already present provides.
+- **A new dependency is named in the plan**, under Approach, with what it is needed for and why
+  what is already there does not do it. A lite plan names it in the task line that adds it. One
+  the plan does not name is not added during Execute: the plan is fixed first, or, for an agent
+  that may not edit the plan, the task stops and says so.
+- **No part with one use.** An interface, a base class, a plugin point, a configuration option or
+  a layer is written when a second implementation, caller or value exists in this milestone, or
+  when a design doc names it (the architecture doc's key interfaces are named). Otherwise the
+  direct code is written; the second use, when it arrives, pays for the abstraction.
+- **The smallest approach is on the list.** A full plan's Alternatives considered includes the
+  least that would meet Done when. Where the approach chosen is larger, that line says what the
+  smallest one fails.
+- **Dead code leaves with the change that killed it.** Code a feature leaves without a caller is
+  deleted in the same commit, with one line in the plan's Progress notes.
+
+None of this is a reason to leave out a failure case. Which failures are handled is the design
+doc's to say (`references/core/doc-quality.md §1`, check 5): a case it names is built and tested,
+and a case it rules out of scope is not handled.
 
 ## 2. When checks run
 

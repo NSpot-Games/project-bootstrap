@@ -303,3 +303,31 @@ def test_idea_to_design_carries_no_double_brace_placeholders():
     assert files, "skills/idea-to-design/ has no Markdown files"
     bad = [p.relative_to(ROOT).as_posix() for p in files if "{{" in p.read_text(encoding="utf-8")]
     assert bad == []
+
+
+def test_code_earns_its_place_reaches_the_rules_the_templates_and_the_plan_reviewers():
+    economy = _text(REFERENCES / "core" / "economy.md")
+    assert "## 1a. Code that earns its place" in economy
+    section = economy[economy.index("## 1a."):economy.index("## 2.")]
+    for rule in ("Every task traces", "Reuse is named", "A new dependency is named in the plan",
+                 "No part with one use", "The smallest approach is on the list", "Dead code leaves"):
+        assert rule in section, rule
+    assert "reason to leave out a failure case" in section
+    agents = _text(TEMPLATES / "AGENTS.md")
+    workflow = _text(TEMPLATES / "WORKFLOW.md")
+    assert "Don't build what no exit criterion and no design-doc sentence calls for" in agents
+    assert "with one use, unless a design doc names it" in agents
+    assert "with one use, unless a design doc names it" in workflow
+    assert "the least that would meet **Done when**" in workflow
+    assert "keep it simple" not in (agents + workflow).lower()
+    ground = _text(SKILL_DIR.parent / "project-build" / "assets" / "workflows" / "ground.js")
+    assert "that serves neither the feature's line in the milestone" in ground
+    assert "held to the same test" in section
+    assert "is cut from the plan, not put to the owner" in ground
+    assert "a new dependency the plan does not name" in ground
+    assert "does every task serve a feature's line" in ground
+
+
+def test_doc_quality_asks_what_each_part_is_needed_for():
+    section = _section(_text(REFERENCES / "core" / "doc-quality.md"), 1)
+    assert "6. **Needed.**" in section and "where the owner chose it, it stays" in section

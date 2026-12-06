@@ -45,6 +45,9 @@ Once `check` exists, it runs exactly what CI's fast job runs; run it before push
 
 ## Don't
 - {{deferred}}
+- Don't build what no exit criterion and no design-doc sentence calls for: no such task, option, endpoint or dependency. If you think the project needs it, it is a row in `docs/OPEN-QUESTIONS.md`.
+- Don't build what the repository, the standard library or a dependency already here provides. A new dependency is named in the plan, with why those do not do it.
+- Don't write an interface, base class, plugin point, configuration option or layer with one use, unless a design doc names it.
 - Don't tick a box without running the verification.
 - Don't run the full suite after every change: the task's check while working, the full suite once at Close.
 - Don't paste full test output as evidence; paste the summary line.
