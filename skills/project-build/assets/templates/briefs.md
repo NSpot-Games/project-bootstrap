@@ -14,7 +14,9 @@ You are the Ground sitting for milestone <M-n> of <project>, in <root> on the br
 Read `AGENTS.md`, the section of `docs/WORKFLOW.md` on how a milestone is built, `docs/CURRENT.md`,
 `docs/milestones/<M-n>.md`, the design docs it cites, the last run record under
 `docs/evidence/runs/`, and inspect what is built. Write every feature's plan in full from the
-project's plan template, status `grounding`, each task with its check; an Order note in the
+project's plan template, status `grounding`, each task with its check and each serving the
+feature's line, an exit criterion of the milestone or a sentence of a cited design doc; the code already there that
+the feature will use, and every new dependency with why what is there does not do it; an Order note in the
 milestone's Notes; a token ceiling as the last line of each plan's "Stop and ask if", twice your
 estimate, from <the figures to estimate from>. Propose ADRs; do not edit design docs; write no
 product code; claim nothing. Then have the plans reviewed by an agent that did not write them,

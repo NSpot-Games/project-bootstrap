@@ -5,7 +5,7 @@ license: MIT
 compatibility: Built for Claude Code with the Workflow tool; without it the same stages run as subagents, or by hand (references/sittings.md §6). Requires Python 3.11+ for the project's tools/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.17.0"
+  version: "2.18.0"
 ---
 
 # Project build
@@ -88,7 +88,10 @@ built, and every agent of a run reads them.
 `assets/workflows/ground.js`: one agent on the strongest model, at high effort, writes every
 plan, an Order note (`references/order-and-parallel.md §1`) and a ceiling for each feature
 (`references/budget.md §3`); a reviewer per plan and one across them check the plans; a third
-agent corrects them and sets them `planned`. Read the plans yourself when it returns. Write its
+agent corrects them and sets them `planned`. The reviewers also report what a plan builds beyond
+its milestone: a task no exit criterion and no design-doc sentence calls for, something the
+repository already provides, a dependency without its reason, a part with one use. Read the plans
+yourself when it returns. Write its
 needs, numbered, into the record, with what agents decided alone, and set Next to `gate`.
 
 Ground plans the features the milestone lists. It proposes ADRs and edits no design doc: a hole

@@ -2,10 +2,10 @@
 
 The self-check a design doc or a roadmap gets from its writer before a human is asked to review
 it. It tests the writing, not the product: whether each statement is clear enough to build from
-and to check. It does not replace the review gate; it makes the human's review about direction
+and to check. The sixth check is the one exception. It does not replace the review gate; it makes the human's review about direction
 instead of about holes.
 
-## 1. Five checks
+## 1. Six checks
 
 Read the finished doc once more, against these, before posting the gate:
 
@@ -20,6 +20,13 @@ Read the finished doc once more, against these, before posting the gate:
 5. **Covered.** For each primary journey or rule, the doc says what happens besides the normal
    case: the first use with nothing there yet, an input that is wrong, a step that fails halfway,
    and how it recovers. "Out of scope" is an answer; silence is not.
+6. **Needed.** In a doc that names parts to build or run (architecture, runtime, deployment):
+   every component, service, store, queue and dependency names the journey, the rule or the
+   success criterion that needs it in this phase. One that serves none is a finding (`§4`):
+   where the owner chose it, it stays and the doc says what it is for; otherwise it is left out,
+   and leaving it out is a decision marked *recommended, not confirmed* that says what would
+   bring it back. A part nobody can name a use for is cheapest to remove before anything is
+   built on it.
 
 ## 2. Vague words
 
