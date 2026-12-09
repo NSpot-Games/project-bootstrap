@@ -18,7 +18,7 @@ Codes (the CODES table below is the same list, for tooling):
   W001 claim stale or unstamped        W004 milestone outside 3-10 features
   W002 in-progress plan, unticked dep  W005 evidence file not written yet
   W003 generated file differs          W006 AGENTS.md over 120 lines
-  W007 cited project file not written yet (no CURRENT.md, bootstrap in progress)
+  W007 cited project file not written yet (bootstrap in progress: no CURRENT.md; at lite, no decisions index)
   W008 lite plan over 3 tasks (promote to a full plan)
   W009 planned feature has no (tracker: #N) while a tracker is configured
   W010 open milestone's exit uses a vague word and gives no number and no command
@@ -576,6 +576,18 @@ def detect_tier(cfg: Config) -> str:
     return "minimal"
 
 
+def bootstrap_in_progress(cfg: Config) -> bool:
+    """True until generation has run. At standard and full that is until `docs/CURRENT.md`
+    exists. A lite project never gets that file, so there it is until `--fix` has written the
+    decisions index: otherwise a lite project would stay "bootstrapping" for good and a missing
+    cited file would never be more than a warning."""
+    if (cfg.docs / "CURRENT.md").is_file():
+        return False
+    if detect_tier(cfg) == "lite" and (cfg.docs / "decisions" / "README.md").is_file():
+        return False
+    return True
+
+
 def load_project(cfg: Config) -> Project:
     tier = detect_tier(cfg)
     milestones: dict[str, Milestone] = {}
@@ -652,7 +664,7 @@ def check_citations(cfg: Config, md_files: list[Path]) -> list[Finding]:
         lines = text.split("\n")
         unfinished_milestone = (r.startswith("docs/milestones/")
                                 and (field_value(text, "Status") or "").lower() != "done")
-        bootstrapping = not (cfg.docs / "CURRENT.md").is_file()
+        bootstrapping = bootstrap_in_progress(cfg)
         for m in CITE_RE.finditer(scan):
             target, anchor = m.group(1), m.group(2)
             ln = line_of(scan, m.start())

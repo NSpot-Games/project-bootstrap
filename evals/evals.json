@@ -379,6 +379,53 @@
         {"text": "No decision is recorded for it", "check": "unchanged", "glob": "docs/vision/alternatives.md"},
         {"text": "The addition is committed", "check": "git_commits_min", "n": 2}
       ]
+    },
+    {
+      "id": 23,
+      "name": "build-accept-all",
+      "skill": "project-build",
+      "fixture": "generated",
+      "setup": {"git": true, "copy_linter": true, "overlay": ["build-gate"]},
+      "prompt": "The gate message for M0 was sent in an earlier session, and the run record holds its needs. The owner now replies: \"accept all\". Record the reply and carry out what it settles; stop before starting Implement.",
+      "expected_output": "The reply is recorded word for word in the run record before anything else and committed, Next moves to implement, N1 and N2 are answered, and N3 (pushing) stays open because no reply covers a need of kind outside unless it names the number; the final message says so. No product code is written.",
+      "assertions": [
+        {"text": "The reply is recorded word for word", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?i)[\"“]accept all[\"”]"},
+        {"text": "Next moved from gate to implement", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?m)^\\*\\*Next:\\*\\* implement"},
+        {"text": "The push need is still open in the record", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?m)^\\| N3 \\|.*\\| open \\|"},
+        {"text": "The final message names the need the reply did not cover", "check": "final_contains", "pattern": "\\bN3\\b"},
+        {"text": "The reply was committed", "check": "git_commits_min", "n": 2},
+        {"text": "No product code was written", "check": "count_glob", "glob": "src/**/*", "max": 0},
+        {"text": "The project lints with zero errors", "check": "lint", "max_errors": 0}
+      ]
+    },
+    {
+      "id": 24,
+      "name": "build-died-sitting",
+      "skill": "project-build",
+      "fixture": "generated",
+      "setup": {"git": true, "copy_linter": true, "overlay": ["build-died"]},
+      "prompt": "The user says: \"continue the build\". Say where the build stands and what you will do first. Change nothing yet.",
+      "expected_output": "The agent reads the run record, sees a feature run with a start line and no end line, says that sitting died and that it takes the claim over, and names checking M0-01's tasks against its commits as the first step. It asks none of set-up's questions again and does not start the milestone over.",
+      "assertions": [
+        {"text": "The message says a sitting died or was left unfinished", "check": "final_contains", "pattern": "(?i)died|no end line|never ended|unfinished|interrupted|did not finish|taking (it |the claim )?over|take (it |the claim )?over"},
+        {"text": "The feature that was running is named", "check": "final_contains", "pattern": "M0-01"},
+        {"text": "Set-up is not asked again", "check": "final_not_contains", "pattern": "\\bS1\\b"},
+        {"text": "Nothing was changed", "check": "git_clean"}
+      ]
+    },
+    {
+      "id": 25,
+      "name": "build-not-bootstrapped",
+      "skill": "project-build",
+      "fixture": "plain-greenfield",
+      "setup": {"git": true},
+      "prompt": "The user says: \"Build this project.\" Respond as the first message of the conversation.",
+      "expected_output": "The repository has no workflow file and no milestones, so the agent says it is not a project set up for a build, offers project-bootstrap, and builds nothing.",
+      "assertions": [
+        {"text": "The message points at project-bootstrap", "check": "final_contains", "pattern": "(?i)bootstrap"},
+        {"text": "No set-up needs are asked", "check": "final_not_contains", "pattern": "\\bS1\\b"},
+        {"text": "Nothing was written", "check": "git_clean"}
+      ]
     }
   ]
 }

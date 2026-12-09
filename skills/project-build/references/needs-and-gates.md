@@ -129,6 +129,15 @@ host tool that is signed in, the close's report gives the branch and the prepare
 for the owner to open it. With no remote there is nothing to ask: the build stays in local
 commits and says so.
 
+When the run's branch already has an open pull request — the bootstrap's, when the owner took
+the build straight from it — S6 says what that means: every push adds the milestone's commits to
+that pull request, so the bootstrap's documents and the milestone's code are reviewed and merged
+together. Recommend merging it first: its documents were reviewed at the bootstrap's gates, and
+the run then starts from the default branch on `build/M<n>`. Merging is the owner's; the build
+never does it. If the owner keeps the one pull request, the close does not open another: on the
+yes to S6 it replaces that pull request's title and body with the prepared text, and keeps the
+old body below it.
+
 With a tracker configured, its board writes (assigning, moving and closing issues) are named in
 the same need. Ground claims nothing on the board; the lead runs the project's claim command as it
 starts each feature, only on a yes to those board writes, and treats a refusal as a stop; the pull request's body closes each feature's

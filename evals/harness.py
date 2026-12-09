@@ -160,6 +160,9 @@ def prepare(name: str, runs: Path, label: str, skill: Path | None = None, no_ski
     project = rd / "project"
     shutil.copytree(FIXTURES / ev["fixture"], project)
     setup = ev.get("setup", {})
+    for extra in setup.get("overlay", []):
+        # A small fixture copied over the first: a later state of the same project.
+        shutil.copytree(FIXTURES / extra, project, dirs_exist_ok=True)
     if setup.get("copy_linter"):
         (project / "tools").mkdir(exist_ok=True)
         shutil.copy(LINTER, project / "tools" / "check_docs.py")

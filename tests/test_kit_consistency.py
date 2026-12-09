@@ -331,3 +331,76 @@ def test_code_earns_its_place_reaches_the_rules_the_templates_and_the_plan_revie
 def test_doc_quality_asks_what_each_part_is_needed_for():
     section = _section(_text(REFERENCES / "core" / "doc-quality.md"), 1)
     assert "6. **Needed.**" in section and "where the owner chose it, it stays" in section
+
+
+# --------------------------------------------------------------------------- release S: the audit's fixes
+
+BUILD = SKILL_DIR.parent / "project-build"
+
+
+def test_lite_templates_exist_and_the_roadmap_one_parses_as_lite(tmp_path):
+    roadmap = _text(TEMPLATES / "roadmap-lite.md")
+    assert "- [ ] " in roadmap and "docs/milestones/" not in roadmap
+    agents = _text(TEMPLATES / "AGENTS-lite.md")
+    for absent in ("docs/CURRENT.md", "docs/WORKFLOW.md", "DOCS.md", "docs/GLOSSARY.md", "sync_tracker"):
+        assert absent not in agents, absent
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "roadmap.md").write_text(re.sub(r"\{\{[^}]+\}\}", "x", roadmap), encoding="utf-8")
+    cfg = cd.load_config(tmp_path)
+    assert cd.detect_tier(cfg) == "lite"
+    assert [p.id for p in cd.parse_roadmap(tmp_path / "docs" / "roadmap.md").phases] == ["P1"]
+
+
+def test_the_lite_procedure_is_written_down_and_the_build_is_not_offered_there():
+    skill = _text(SKILL_DIR / "SKILL.md")
+    tiers = _text(REFERENCES / "core" / "tiers.md")
+    assert "## 5a. Lite tier" in skill and "references/core/tiers.md §6" in skill
+    assert "## 6. Bootstrapping at lite" in tiers
+    section = tiers[tiers.index("## 6. Bootstrapping at lite"):]
+    for name in ("assets/templates/AGENTS-lite.md", "assets/templates/roadmap-lite.md", "docs/decisions/README.md"):
+        assert name in section, name
+    assert "at the standard and full tiers; it needs milestone files" in skill
+
+
+def test_both_stop_hooks_and_the_linter_agree_on_when_a_bootstrap_is_over():
+    for hook in (ROOT / "hooks" / "stop.sh", SKILL_DIR / "scripts" / "hooks" / "stop.sh"):
+        text = _text(hook)
+        assert "docs/CURRENT.md" in text and "docs/decisions/README.md" in text, hook
+    assert "def bootstrap_in_progress" in _text(SKILL_DIR / "scripts" / "check_docs.py")
+
+
+def test_a_bootstrap_can_be_resumed_from_the_repository():
+    skill = _text(SKILL_DIR / "SKILL.md")
+    assert "## 1b. Where the bootstrap stands" in skill
+    section = skill[skill.index("## 1b."):skill.index("## 2. C0")]
+    assert "Commit bodies carry what no file holds yet" in section
+    assert "git log --format=%B" in section
+
+
+def test_bootstrap_reads_each_part_of_an_idea_to_design_vision():
+    skill = _text(SKILL_DIR / "SKILL.md")
+    section = skill[skill.index("## 6a."):skill.index("## 7.")]
+    vision = _text(SKILL_DIR.parent / "idea-to-design" / "assets" / "templates" / "vision-readme.md")
+    for heading, word in (("## Pillars", "Pillars"), ("## Verdict", "The verdict"),
+                          ("## Parked for later", "Parked for later"), ("## Still to design", "Still-to-design"),
+                          ("## Decided", "The decided table")):
+        assert heading in vision, heading
+        assert word in section, word
+
+
+def test_build_figures_agree_between_the_skill_and_its_budget_reference():
+    skill = _text(BUILD / "SKILL.md")
+    budget = _text(BUILD / "references" / "budget.md")
+    assert "four features, 21 tasks" in skill and "four features, 21 tasks" in budget
+    assert "3 h 23 min of machine time" in budget and "about three and a half hours of machine time" in skill
+    assert "5 h 45 min" in budget and "nearly six" in skill
+
+
+def test_build_names_the_three_cases_the_audit_found_unhandled():
+    sittings = _text(BUILD / "references" / "sittings.md")
+    gates = _text(BUILD / "references" / "needs-and-gates.md")
+    close = _text(BUILD / "assets" / "workflows" / "close.js")
+    assert "the milestone pays\n   for Ground twice" in sittings
+    assert "gets no second one" in sittings and "already has an open pull request" in gates
+    assert "or 'close' when the agent returned nothing" in close and "`stoppedAt: 'close'`" in sittings
+    assert "stoppedAt: 'close'" in close

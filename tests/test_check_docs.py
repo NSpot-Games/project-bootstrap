@@ -1283,3 +1283,38 @@ def test_uncited_is_a_report_that_exits_zero_and_cannot_be_combined_with_fix(tmp
     assert "§1 One-liner" in out and "error(s)" not in out
     with pytest.raises(SystemExit):
         cd.main(["--root", str(root), "--uncited", "--fix"])
+
+
+# --------------------------------------------------------------------------- release S: a lite bootstrap ends
+
+
+def make_lite(tmp_path: Path) -> Path:
+    root = make_project(tmp_path)
+    shutil.rmtree(root / "docs" / "milestones")
+    shutil.rmtree(root / "docs" / "plans")
+    (root / "docs" / "CURRENT.md").unlink()
+    (root / "docs" / "roadmap.md").write_text(
+        "# Roadmap\n## P1 — Only phase\n**Status:** active\n- [ ] Do the thing\n", encoding="utf-8")
+    (root / "docs" / "notes.md").write_text("See `docs/design/api-surface.md`.\n", encoding="utf-8")
+    return root
+
+
+def test_lite_forward_citation_is_w007_until_the_decisions_index_is_generated(tmp_path):
+    root = make_lite(tmp_path)
+    (root / "docs" / "decisions" / "README.md").unlink()
+    assert cd.detect_tier(cd.load_config(root)) == "lite"
+    assert [f.code for f in cd.run(root) if "api-surface" in f.message] == ["W007"]
+
+
+def test_lite_forward_citation_is_e001_once_generation_has_run(tmp_path):
+    root = make_lite(tmp_path)
+    assert (root / "docs" / "decisions" / "README.md").is_file()
+    assert [f.code for f in cd.run(root) if "api-surface" in f.message] == ["E001"]
+
+
+def test_standard_bootstrap_is_still_keyed_on_current_md_alone(tmp_path):
+    root = make_project(tmp_path)
+    (root / "docs" / "CURRENT.md").unlink()
+    (root / "docs" / "notes.md").write_text("See `docs/design/api-surface.md`.\n", encoding="utf-8")
+    assert (root / "docs" / "decisions" / "README.md").is_file()
+    assert [f.code for f in cd.run(root) if "api-surface" in f.message] == ["W007"]

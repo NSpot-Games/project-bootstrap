@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.11+ for scripts/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.18.0"
+  version: "2.19.0"
 ---
 
 # Project Bootstrap
@@ -40,9 +40,11 @@ Look at the target repository and say which of these it is, per `references/core
 - **Brownfield** — any repository with real code in it, even rough or partial, or with code but
   no docs.
 
-Every path runs §1a and §2 first. Greenfield then follows §3 through §5. Docs-first runs §6a in
-place of §3(a) and continues with §3(b) onward. Brownfield follows §6. The first setup question
-may follow the announcement in the same message.
+Before classifying, check whether a bootstrap is already under way (§1b); if one is, resume it
+and ask nothing of §2 again. Every path runs §1a and §2 first. Greenfield then follows
+§3 through §5. Docs-first runs §6a in place of §3(a) and continues with §3(b) onward. Brownfield
+follows §6. A project whose tier is lite follows §5a in place of §4 and §5. The first setup
+question may follow the announcement in the same message.
 
 If the repository is greenfield and the person brings only an idea — nothing written down beyond
 a sentence or two — offer the idea-to-design skill first, in one line, when it is installed: it
@@ -62,11 +64,12 @@ own branch, starting from a commit that captures the repository as it was:
    the rename-and-relink commit of §6a — names the SHA in its subject (`bootstrap: starting from
    <sha>`), so the starting point survives even if the branch is squashed, and carries
    `assets/templates/gitattributes` as `<project>/.gitattributes` if the project has none, so
-   no commit before generation mixes line endings.
+   no commit before generation mixes line endings. Its body lists C0's five answers, so a
+   later session can read them back (§1b).
 3. Commit after every step that ends in a file: one commit per design doc, one for the roadmap,
-   one for generation, one for the first claim. Open one pull request when §5 is reached, or at §4 step 6 when the user takes the build
-   offer made there; with no
-   remote configured, say so in one line and leave the branch for the user.
+   one for generation, one for the first claim. Open one pull request when §5 is reached, or at
+   §4 step 6 when the user takes the build offer made there; with no remote configured, say so
+   in one line and leave the branch for the user.
 4. Never write a rule about the bootstrap branch into `<project>/AGENTS.md` or
    `<project>/docs/WORKFLOW.md`. The branch expires at merge; a rule about it would outlive it.
    If the user asks for such a rule anyway, add a row to `<project>/docs/OPEN-QUESTIONS.md` to
@@ -84,6 +87,24 @@ the relink commit (§6a, step 2) already carries `<project>/docs/.check_docs.tom
 bundle in `exclude`, and the tier pinned `minimal`. The pin follows the files — `lite` in the
 roadmap commit, the chosen tier at generation — because a pin behind the files reports every
 sketch as a placeholder and a pin ahead of them checks files that do not exist.
+
+## 1b. Where the bootstrap stands
+
+A bootstrap takes several sessions, and the scratch list (§2) is a file outside the repository
+that a later session may not have. So the repository itself must be enough to resume from:
+
+- **Commit bodies carry what no file holds yet.** The first commit on the bootstrap branch lists
+  C0's five answers and, in docs-first, the classification of §6a step 1. The roadmap commit
+  lists the exits and the feature lines agreed at its gate (§3(c)). Everything else the scratch
+  list holds is already in a file by the time it is committed: the brainstorm's decisions in the
+  primary design doc's Decisions section, the open questions in their file.
+- **Every session starts by looking.** If a `bootstrap/<codename>` branch exists and generation
+  has not run (no `<project>/docs/CURRENT.md`; at the lite tier, no
+  `<project>/docs/decisions/README.md`), the bootstrap is under way. Check the branch out, read
+  its commit bodies (`git log --format=%B <starting sha>..HEAD`) and the design docs it holds,
+  rebuild the scratch list from them, and say in one line which step is next: the profile's next
+  design doc, the roadmap, or generation. What cannot be read back — a brainstorm that ended
+  before its first design doc was committed — is asked for once, as one message.
 
 ## 2. C0: five questions, one at a time
 
@@ -108,7 +129,9 @@ nothing to disk in the project yet.
 4. **Tier.** Recommend one from `references/core/tiers.md`, based on scope: solo, one phase,
    under ten features suggests lite; most projects land on standard; multi-phase, multi-agent,
    or regulated suggests full. No feature list exists yet: estimate from whatever notes or
-   requests exist, and default to standard when nothing does.
+   requests exist, and default to standard when nothing does. Say what lite leaves out when
+   recommending it: no milestone files, no plans, no generated current-state file, no tracker
+   and no build runs by the project-build skill until the project is promoted (§5a).
 5. **Profile.** Read the candidate in `references/profiles/README.md §1`, then the profile file
    itself, and recommend it naming the design docs it writes at bootstrap and what its M0 does.
 
@@ -145,11 +168,10 @@ written in the session of the doc it belongs with — the data-model doc for mos
 before that doc is finished, so the gaps it exposes are folded in while the doc is open. Where
 the profile gives the instance a design doc of its own (a walkthrough), that doc and the
 instance folder are one session, and the data-model doc follows in the next, folding the gaps
-the README lists. Every
-gap goes into the instance README's numbered *Gaps* section, marked *folded*, *held for M0*, or both
-when the model change is folded and the policy behind it is held;
-the data-model doc points at that section, and the held ones are copied into M0's notes at
-generation (§4, step 4). Fold the clear gaps at once; hold the ones that need a decision. A gap
+the README lists. Every gap goes into the instance README's numbered *Gaps* section, marked
+*folded*, *held for M0*, or both when the model change is folded and the policy behind it is
+held; the data-model doc points at that section, and the held ones are copied into M0's notes
+at generation (§4, step 4). Fold the clear gaps at once; hold the ones that need a decision. A gap
 found before the data-model doc exists is marked *to fold* until that doc folds it, and the
 data-model doc states each held gap's interim behaviour — what the model does until M0 decides. When
 the real instance cannot be obtained at bootstrap, or the project's own rules forbid real data
@@ -158,8 +180,7 @@ every invented value so it cannot be taken for a real one (reserved example doma
 impossible dates, all-zero identifiers — the README states the convention), include the
 related records the walkthrough cannot be read without, and make replacing it with the real
 one an M0 feature. The README's *Gaps* section is a numbered heading, so a gap is cited as
-`§N`. Any script
-that generated the instance stays out of the project unless it becomes a tool.
+`§N`. Any script that generated the instance stays out of the project unless it becomes a tool.
 
 Every design doc, whatever its profile outline says, ends with two things before its changelog:
 a numbered *Decisions* section listing the decisions the doc rests on — each marked *owner*,
@@ -210,23 +231,28 @@ doc, or move on to the roadmap, until the user replies.
 **(c) Roadmap (C8), its own session.** Decide phase 1's exit, then the current and next
 milestones' goals and measurable exits, each written so that someone who did not build the
 milestone can decide it in one session (`references/core/doc-quality.md §3` gives the test and
-examples); everything beyond those two is `sketch` — a goal sentence and nothing more. Write `<project>/docs/roadmap.md` from
-`assets/templates/roadmap.md`. At the standard tier the roadmap still carries `P1` as its one
-phase and sketches anything after it; a single non-sketch phase is how the linter tells
-standard from full. Decide the current and next milestones' feature lines here — ID and title —
-ordered so that `M0-01` is claimable at once (no open-question row blocks it), three to ten per
-milestone (`references/core/layers.md §5`). A feature may be any work its exit needs — a user
-test, timed runs, labelling an evaluation set — not only code; and list them with each milestone's exit in the
-gate message so the user reviews them now; the roadmap holds only goals, so the exits and
-feature lines live in the scratch list until the milestone files are written at generation. The
-template's sketched second phase stays as it ships, its milestone taking the next free ID after
-the first phase's sketches — the template's `M2` and `M3` are placeholders, and IDs never
+examples); everything beyond those two is `sketch` — a goal sentence and nothing more. Write
+`<project>/docs/roadmap.md` from `assets/templates/roadmap.md`. At the standard tier the roadmap
+still carries `P1` as its one phase and sketches anything after it; a single non-sketch phase is
+how the linter tells standard from full.
+
+Decide the current and next milestones' feature lines here — ID and title — ordered so that
+`M0-01` is claimable at once (no open-question row blocks it), three to ten per milestone
+(`references/core/layers.md §5`). A feature may be any work its exit needs — a user test, timed
+runs, labelling an evaluation set — not only code. The roadmap holds only goals, so the exits and
+the feature lines live in the scratch list and in the roadmap commit's body (§1b) until
+generation writes them into the milestone files; list them in the gate message, so the user
+reviews them now.
+
+The template's sketched second phase stays as it ships, its milestone taking the next free ID
+after the first phase's sketches — the template's `M2` and `M3` are placeholders, and IDs never
 restart. When the source names more — a build order, later phases from the history — add a
-sketch per named milestone or phase, one goal sentence each, IDs in order; a sketch costs a
-line and holds the name until its phase is active. The current and next milestones' feature
-lines are written into the milestone files at generation. Then apply the same self-check and review gate as (b), the
-self-check reading the roadmap and the exits in the gate message against
-`references/core/doc-quality.md §2` and `§3`: stop and post the two lines above. Do not move on to generation (§4) until the user replies.
+sketch per named milestone or phase, one goal sentence each, IDs in order; a sketch costs a line
+and holds the name until its phase is active.
+
+Then apply the same self-check and review gate as (b), the self-check reading the roadmap and
+the exits in the gate message against `references/core/doc-quality.md §2` and `§3`: stop and
+post the two lines above. Do not move on to generation (§4) until the user replies.
 
 ## 3a. Compressed bootstrap
 
@@ -293,7 +319,9 @@ Once the brainstorm, phase 1's design docs, and the roadmap are all written and 
    rather than replacing it. If an `AGENTS.md` already exists, keep every rule it states as a
    non-negotiable in the generated file, move any workflow it describes (branches, reviews,
    pull requests) into `<project>/docs/WORKFLOW.md` as an appended numbered section, as
-   written except that you drop any line that names the bootstrap branch (§1a, rule 4), drop the rest, and record the merge as an owner decision, naming any dropped line; `CLAUDE.md` becomes `@AGENTS.md` regardless.
+   written, except that you drop any line that names the bootstrap branch (§1a, rule 4). Drop
+   the rest of the old file, and record the merge as an owner decision that names every
+   line dropped. `CLAUDE.md` becomes `@AGENTS.md` regardless.
    Seed the glossary's areas from the profile's vocabulary table and the design docs' section
    headings.
 3a. In docs-first and brownfield, write the pre-bootstrap document classification into
@@ -329,7 +357,7 @@ Once the brainstorm, phase 1's design docs, and the roadmap are all written and 
 6. Commit, then end the session with the review-gate line for `<project>/AGENTS.md` and the
    milestone files, the hook and tracker questions from step 2, and the ADRs awaiting
    acceptance. When the project-build skill is installed, the same message offers it in one
-   line, as the other way to go on: building the first milestone as a build run, in place of
+   line (at the standard and full tiers; it needs milestone files), as the other way to go on: building the first milestone as a build run, in place of
    §5's first session. §5 starts when the user replies, unless they took that offer: then the
    bootstrap ends here without §5's claim, because in a build run the claim belongs to the run
    that implements, and the user starts the build by asking for it.
@@ -361,6 +389,17 @@ itself to `in progress` in the same edit (`references/core/parallel-agents.md §
 commit. End with the session report `references/core/economy.md §4` orders, Needs from you
 first. The bootstrap ends here; the feature's Ground step is the next session's work unless
 the user says to continue. Follow `<project>/docs/WORKFLOW.md` from there.
+
+## 5a. Lite tier
+
+When C0's tier is lite, §1 through §3 run with the differences `references/core/tiers.md §6`
+gives, and that section replaces §4 and §5: one design doc at `<project>/docs/design.md`, a
+roadmap from `assets/templates/roadmap-lite.md` that carries the checkboxes, `<project>/AGENTS.md`
+from `assets/templates/AGENTS-lite.md`, the linter, the ADR backfill, and nothing else — no
+milestone files, no plans, no claim. Lite is for a solo project of one phase and under ten
+features; if the feature list passes ten while the roadmap is written, say so and recommend
+standard before going on. Offer neither the tracker nor the project-build skill at lite: both
+need milestone files.
 
 ## 6. Brownfield variant
 
@@ -415,11 +454,26 @@ Follow `references/core/adoption.md §4`. In outline:
 
 Then continue with §3(b): the profile's design docs, one per session, each behind its gate.
 
+**When the documents are a design from the idea-to-design skill** — a vision folder whose README
+carries a hook, a purpose, pillars, a decided table, a still-to-design table, a verdict and a
+"Parked for later" list — read each part for what it is, and say so in the announcement:
+
+| In the vision folder | Here |
+|---|---|
+| The README and the area files | *contract*: they feed the design docs, which supersede them |
+| The alternatives file | *history*: cited for why an option was not taken, never edited |
+| Hook and purpose | the opening of the primary design doc |
+| Pillars | carried into the primary design doc word for word; each is proposed as a non-negotiable rule at generation |
+| The decided table | step 3's decisions already taken: *owner*, dated by the commit that recorded each |
+| Still-to-design rows marked open | rows in `<project>/docs/OPEN-QUESTIONS.md`; a row that could change a decided rule is asked in step 3 |
+| "Parked for later" | the agenda for settling the stack in step 3: each parked question is put to the user there |
+| The verdict | its riskiest assumption and smallest version are proposed as M0's goal and exit at the roadmap gate; a verdict of "rework the hook" is put to the user before C0's second question |
+
 ## 7. What this skill never does
 
 - Write more than one design doc in a single session, unless the user explicitly says to —
   and then only as §3a describes, with the least-reviewed docs recorded.
-- This skill never ticks a box; ticking happens in feature work, with verification evidence.
+- Tick a box. Ticking happens in feature work, with verification evidence.
 - Accept an ADR it wrote. An ADR the bootstrap recommends moves to `accepted` by human
   decision, never by this skill. An ADR that records a decision a human made — in this
   bootstrap's conversation, or in pre-bootstrap history — is written `accepted` (§4 step 4a),

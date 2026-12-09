@@ -5,7 +5,7 @@ license: MIT
 compatibility: Built for Claude Code with the Workflow tool; without it the same stages run as subagents, or by hand (references/sittings.md §6). Requires Python 3.11+ for the project's tools/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.18.0"
+  version: "2.19.0"
 ---
 
 # Project build
@@ -91,8 +91,8 @@ plan, an Order note (`references/order-and-parallel.md §1`) and a ceiling for e
 agent corrects them and sets them `planned`. The reviewers also report what a plan builds beyond
 its milestone: a task no exit criterion and no design-doc sentence calls for, something the
 repository already provides, a dependency without its reason, a part with one use. Read the plans
-yourself when it returns. Write its
-needs, numbered, into the record, with what agents decided alone, and set Next to `gate`.
+yourself when it returns. Write its needs, numbered, into the record, with what agents decided
+alone, and set Next to `gate`.
 
 Ground plans the features the milestone lists. It proposes ADRs and edits no design doc: a hole
 in the design becomes a need and the first task of the feature that depends on it.
@@ -148,8 +148,10 @@ Behaviour the diff adds that no task and no design doc calls for is neither: the
 and the owner says whether it is kept and written into the design, or taken out.
 
 Then write the close's needs into the record: the ADRs, any milestone the close promoted, any
-behaviour nobody asked for, any reading no session could make, for the one commit the close names, and the merge. Open the pull request only on the yes recorded at
-set-up; otherwise give the branch and the prepared text. Set Next to `owner`.
+behaviour nobody asked for, any reading no session could make, for the one commit the close
+names, and the merge. Open the pull request only on the yes recorded at set-up, or update the
+one the branch already has (`references/needs-and-gates.md §6`); otherwise give the branch and
+the prepared text. Set Next to `owner`.
 
 ## 8. The next milestone
 

@@ -4,7 +4,7 @@ description: Use when someone brings a raw idea for a product, game, tool or ser
 license: MIT
 metadata:
   author: NSpotGames
-  version: "2.18.0"
+  version: "2.19.0"
 ---
 
 # Idea to design
