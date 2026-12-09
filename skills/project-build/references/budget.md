@@ -51,11 +51,14 @@ Until the project has a run record of its own:
 |---|---|---|
 | A task by a writer and a checker, one after the other | 0.4M a task (measured 0.23M to 0.63M by run; 0.36M over 13 tasks) | 11 a task (147 minutes of runs over 13 tasks) |
 | A test-first pair of plan tasks, the tests and the code that passes them: tests, their checker, code, the code's checker | 0.6M a pair (measured 0.11M to 0.24M a task on a lighter script: no checker after the code, a tests' checker in two features of four, every agent on the faster model; raised for the checkers this script adds) | 10 a pair (78 minutes of runs over 18 tasks on that lighter script; not raised, so expect more) |
+| Under lean checking, a task by its writer alone | 0.2M a task (not measured as such; the nearest reading is 0.11M to 0.24M a task on the reference build's lighter script, every agent on the faster model) | 6 a task (a guess) |
 | The review of a feature's diff | 0.15M a feature (one reading of 0.14M) | 5 (not measured) |
 | Ground, with its review | 0.3M a plan (one trial, §8: 0.94M for three plans) | 15 a plan (that trial: 47 minutes for three plans; as sessions without the review workflow, 33 minutes for 4 plans and 27 for 7) |
 | Close | 0.3M a milestone (a guess: the one close ran as a session and reported no run tokens; the trial of §8, which closed nothing, used 0.15M) | 10 |
 
-A feature's estimate is its tasks at those rates plus its review. Its **ceiling is twice its
+A feature's estimate is its tasks at those rates plus its review. Under lean checking an
+unmarked task takes the lean row, and a task marked **Checked:** yes the first row or the second
+(`references/sittings.md §3a`); under thorough checking no task takes the lean row. Its **ceiling is twice its
 estimate**: a margin, not a measurement (the costliest run measured, 0.63M a task, was 1.6 times
 the 0.4M rate). From the second milestone on, Ground takes each rate from the last run record as
 the median, over its runs, of a run's tokens divided by its tasks, separately for runs of
@@ -121,6 +124,8 @@ Say so wherever one of these decides something:
   review followed);
 - the four-task run, the agent cap and the usage threshold, none of which the reference build
   had;
+- lean checking as a whole: no build has run with it. Its rate is a guess, and nobody has seen
+  whether what the close's first whole-tree run finds costs more than the per-task checks saved;
 - one message per milestone, with the next Ground run on the close's recommended answers;
 - any milestone whose features wait on the owner's judgement;
 - a project with a tracker, and a project with no remote.

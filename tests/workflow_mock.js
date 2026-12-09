@@ -30,6 +30,8 @@ async function agent(prompt, opts) {
   }
   if (/ (ground|correct)$/.test(label)) return grounded
   if (/ close$/.test(label)) return { outcome: 'closed', unrequested: [], stopped: '' }
+  if (scenario === 'lean') return { ...work, verification: [{ command: 'pytest', summaryLine: '3 passed', asExpected: true }] }
+  if (scenario === 'lean-red') return { ...work, verification: [{ command: 'pytest', summaryLine: '1 failed', asExpected: false }] }
   return work
 }
 const parallel = thunks => Promise.all(thunks.map(t => t().catch(() => null)))

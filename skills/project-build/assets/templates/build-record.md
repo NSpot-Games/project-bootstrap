@@ -6,6 +6,7 @@ anything. A change is appended with its date, never written over.
 **Set up:** <date and time, UTC, read from the clock>
 **Branch:** <the run's branch, and what it was cut from>
 **Remote:** <name and host, public or private; or "none">
+**Checking:** <lean | thorough>
 **Whole-tree check:** `<command>`
 **Slow checks:** <commands, or "none yet">
 **Tracker:** <configured, with the claim command; or "none">

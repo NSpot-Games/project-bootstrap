@@ -562,3 +562,54 @@ def test_close_run_passes_the_close_through():
 def test_close_run_refuses_missing_arguments():
     out = _mock("close.js", "plain", {"root": "/p", "branch": "b", "milestone": "M0"})
     assert out["result"]["stoppedAt"] == "arguments" and out["calls"] == []
+
+
+# --------------------------------------------------------------------------- project-build: lean checking
+
+LEAN_STAGE = {"id": "T1", "role": "write", "check": False, "task": "do it"}
+
+
+@needs_node
+def test_lean_task_is_one_writer_and_passes_on_its_own_reported_check():
+    out = _mock("feature.js", "lean", {**FEATURE_ARGS, "stages": [LEAN_STAGE], "maxAgents": 4})
+    assert out["result"]["stoppedAt"] is None
+    assert out["calls"] == ["M0-01 T1 write", "M0-01 review"], "no checker, no lead re-run inside the script"
+    assert out["result"]["results"][0]["passed"] is True and out["result"]["results"][0]["checks"] == []
+
+
+@needs_node
+def test_lean_task_stops_when_its_writer_reports_a_check_that_went_wrong():
+    out = _mock("feature.js", "lean-red", {**FEATURE_ARGS, "stages": [LEAN_STAGE]})
+    assert out["result"]["stoppedAt"] == "T1" and "did not come out as expected" in out["result"]["reason"]
+    assert out["calls"] == ["M0-01 T1 write"]
+
+
+@needs_node
+def test_lean_task_stops_when_its_writer_reports_no_check_at_all():
+    out = _mock("feature.js", "plain", {**FEATURE_ARGS, "stages": [LEAN_STAGE]})
+    assert out["result"]["stoppedAt"] == "T1" and "reported no check" in out["result"]["reason"]
+
+
+@needs_node
+def test_a_marked_task_keeps_its_checker_beside_lean_ones():
+    stages = [LEAN_STAGE, {"id": "T2", "role": "write", "check": True, "task": "the risky one"}]
+    out = _mock("feature.js", "lean", {**FEATURE_ARGS, "stages": stages, "maxAgents": 10})
+    assert out["result"]["stoppedAt"] is None
+    assert out["calls"] == ["M0-01 T1 write", "M0-01 T2 write", "M0-01 T2 check", "M0-01 review"]
+
+
+def test_lean_checking_is_the_default_and_is_written_where_a_build_reads_it():
+    skill = _text(BUILD_DIR / "SKILL.md")
+    sittings = _text(BUILD_DIR / "references" / "sittings.md")
+    ground = _text(BUILD_DIR / "assets" / "workflows" / "ground.js")
+    assert "**Checking is lean unless the owner chooses otherwise.**" in skill
+    assert "## 3a. Lean and thorough checking" in sittings and "Lean is the default" in sittings
+    assert "What lean gives up" in sittings, "the cost is stated, not only the saving"
+    assert "const lean = a.checking !== 'thorough'" in ground, "lean unless thorough is asked for"
+    assert '"**Checked:** yes"' in ground and "money, data loss, concurrency, security" in ground
+    assert "it runs once, at the close" in ground
+    for name in ("workflow-section.md", "method-adr.md", "build-record.md", "briefs.md"):
+        assert "<lean | thorough>" in _text(BUILD_DIR / "assets" / "templates" / name), name
+    budget = _text(BUILD_DIR / "references" / "budget.md")
+    assert "Under lean checking, a task by its writer alone" in budget
+    assert "lean checking as a whole: no build has run with it" in budget

@@ -60,14 +60,18 @@ idea in one page and follow `skills/project-bootstrap/references/core/adoption.m
 milestone. `project-build` runs one milestone per run as three sittings in separate contexts, so
 that nobody marks their own work: a fresh agent grounds the milestone and writes every feature's
 plan, which other agents review; your session leads workflow runs in which other agents write
-the tests, check them, write the code and review each feature's diff; a fresh agent that
-implemented nothing closes the milestone against its exit. Questions come as numbered needs with a recommendation each, batched into one message at set-up
+the code and review each feature's diff; a fresh agent that implemented nothing closes the
+milestone against its exit. Checking is lean by default: a task's writer runs its check, a second
+agent checks only the tasks marked as expensive to get wrong, and the whole test suite and the
+one push wait for the close; choose thorough checking at set-up to have every task checked twice
+(`skills/project-build/references/sittings.md §3a`). Questions come as numbered needs with a recommendation each, batched into one message at set-up
 and one at each gate (one message a milestone is the aim, and is not yet measured), and anything that spends money or leaves the
 repository waits for a yes of its own. Every answer and every run's measured tokens and minutes
 are committed under `<project>/docs/evidence/runs/`. It is built for Claude Code's Workflow
 tool. In the one build measured so far, the one milestone taken through all three sittings (four
 features, 21 tasks) took about three and a half hours of machine time, and nearly six with the
-owner's answers (`skills/project-build/references/budget.md §1`).
+owner's answers, under thorough checking; lean checking has not been measured
+(`skills/project-build/references/budget.md §1`).
 
 Projects built on the kit run the linter and generator as
 `python tools/check_docs.py --root . --fix` at the end of every session. It is Python 3.11+,

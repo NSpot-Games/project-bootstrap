@@ -44,7 +44,8 @@ neither feature depends on the other.
   regenerated indexes; the Ground and Close agents each run it as their briefs say; no writer,
   checker or reviewer of a feature run does.
 - **Pushing** happens only when the whole-tree check is green at the head, and only after the
-  owner's yes (`references/needs-and-gates.md §6`). A test-first commit that is red by design
+  owner's yes (`references/needs-and-gates.md §6`): once, after the close, under lean checking;
+  after each feature under thorough (`references/sittings.md §3a`). A test-first commit that is red by design
   therefore never reaches the remote on its own; with a pair, that means one push for both.
 - **Throwaway files** live outside the working tree, in the scratch folder the lead names.
 

@@ -3,6 +3,7 @@
 **Set up:** 2026-12-08T09:02Z
 **Branch:** build/M0, cut from main
 **Remote:** origin, github.com, private
+**Checking:** lean
 **Whole-tree check:** `python -m pytest tests -q`
 **Slow checks:** none yet
 **Tracker:** none

@@ -38,7 +38,8 @@ Done once per project, and its inspection repeated at the start of every run.
 3. **Ask once**, as numbered needs in the shape of `references/needs-and-gates.md §4`. A need
    that does not apply is left out and its number stays unused, so S6 is always the push:
    - S1: the milestone to build and what a run delivers (`references/budget.md §1`), with the
-     models: the strongest is this session's own, so an owner who wants a stronger one changes
+     checking, lean or thorough (§3a), recommending lean and saying in one line what each does,
+     and the models: the strongest is this session's own, so an owner who wants a stronger one changes
      the session's model before answering; the faster one is the next tier below it, named as
      the Workflow tool's `model` option takes it;
    - S2: the budget of machine time (`references/budget.md §5`), the usage threshold
@@ -99,8 +100,9 @@ Done once per project, and its inspection repeated at the start of every run.
    file; `features`, the features that are unticked and have no plan with a ticked task, each
    with the path its plan has or will have (`docs/plans/M<n>/M<n>-<nn>-<slug>.md`); `built`,
    naming the last milestone's run record and evidence file; `estimates`, the rates of
-   `references/budget.md §3` or the last record's, as a sentence; `assumed`, only when running
-   ahead of the owner (step 8 of the skill); `models`: `ground` and `reviewer`, both the
+   `references/budget.md §3` or the last record's, as a sentence; `checking`, `lean` or
+   `thorough` as the build record has it; `assumed`, only when running ahead of the owner
+   (step 8 of the skill); `models`: `ground` and `reviewer`, both the
    strongest.
 3. When it returns, read the plans yourself. You are the judge: a plan whose tasks you could not
    check from its Verify lines goes back through one more run of the script, with what you found
@@ -133,11 +135,14 @@ For each feature, in the Order note's order:
    the commit: it is the feature's base.
 3. **Build the run's arguments from the plan.** Besides the four common ones: `feature`, `plan`,
    and `scratch`, a folder you create outside the working tree, the same for every run.
-   - `stages`: the stages of at most four of the plan's tasks, in order. A task the plan words as
-     tests written first becomes two stages with the same `id` and task text: role `tests`, then
-     role `tests-check`, both with `check: false`; the task that makes those tests pass gets role
-     `code` and `check: true`. Any other task gets role `write` and `check: true`. A tests task
-     and its code task are never split across two runs.
+   - `stages`: the stages of at most four of the plan's tasks, in order. Under lean checking a
+     task not marked **Checked:** yes gets role `write` and `check: false`: its writer's own run
+     of the Verify is its check. A marked task, and every task under thorough checking, is
+     staged in full: a task the plan words as tests written first becomes two stages with the
+     same `id` and task text, role `tests`, then role `tests-check`, both with `check: false`;
+     the task that makes those tests pass gets role `code` and `check: true`; any other gets
+     role `write` and `check: true`. A tests task and its code task are never split across two
+     runs.
    - `testFiles`, an argument of the run beside `stages`, not a field of a stage: the paths of
      the test files, as the plan's tests task names them.
    - `models`: the faster model for `writer`, the strongest for `judge`.
@@ -149,10 +154,14 @@ For each feature, in the Order note's order:
      Order note, when the feature is one of a pair.
 4. **Write the run's start line** into the record (feature, tasks, base commit, the time) and
    commit it. Then run `assets/workflows/feature.js`.
-5. **When it returns**, for each entry of `results` with `passed: true`: run its task's Verify
-   yourself; tick the task; add its summary line to the plan's Verification log, dated. A tests
-   task, whose own check was that the tests fail, is ticked when its `tests-check` stage passed
-   and the code task's Verify is green in your own run. Add to Progress notes what the agents'
+5. **When it returns**, for each entry of `results` with `passed: true`: under lean checking,
+   tick the task on the check the run reports for it, the writer's `verification` or, for a
+   marked task, its last checker's, and add that summary line to the plan's Verification log,
+   dated, with who ran it ("run by the writer, not re-run"). An entry with no reported check is
+   not ticked: it goes into the next run. Under thorough checking, run the task's Verify
+   yourself first and log your own line. A tests task, whose own check was that the tests fail,
+   is ticked when its `tests-check` stage passed and the code task's Verify is green, in the
+   run's report or, under thorough checking, in your own run. Add to Progress notes what the agents'
    notes say a later session needs, and under "decided by agents" in the record what they
    decided alone. Write the run's end line: run tokens, minutes, agents, send-backs, review
    findings (blocking, fixed, left). Run the docs checker with `--fix` and commit as "M<n>-<nn>:
@@ -166,17 +175,52 @@ For each feature, in the Order note's order:
 7. **Between runs**, apply the stop rules of `references/budget.md §4` and the clock of
    `references/budget.md §5`, and read "The owner's replies" in the record for anything answered
    meanwhile.
-8. **After the feature's last run** and a review with nothing blocking left: run the whole-tree
-   check (for a pair, after both: `references/order-and-parallel.md §3`). Green: set the plan
-   `done`, tick the feature in the milestone, run the docs checker with `--fix`, commit with
-   what it regenerates as "M<n>-<nn>: done; every task ticked on its evidence", and push if the
-   owner said yes to pushing. A reviewer's blocking finding that you judge mistaken is never
+8. **After the feature's last run** and a review with nothing blocking left: under lean
+   checking, run the feature's own tests once, the last line of its plan's Done when. Under
+   thorough checking, and under lean for a first feature the Order note says the others run on,
+   run the whole-tree check (for a pair, after both: `references/order-and-parallel.md §3`).
+   Green: set the plan `done`, tick the feature in the milestone, run the docs checker with
+   `--fix`, and commit with what it regenerates as "M<n>-<nn>: done; every task ticked on its
+   evidence". Red: one more run of the feature with a single fixing task. Under thorough
+   checking, push if the owner said yes to pushing; under lean nothing is pushed before the
+   close. A reviewer's blocking finding that you judge mistaken is never
    overruled silently: it is recorded with your reason and listed for the owner under Findings;
    only a finding you judge right blocks the feature.
 
 When every feature is `done`, or `blocked` with its need written: set Next to `close` if all are
 done; otherwise to `owner`, and send the gate message. Close does not start with a feature not
 done unless the owner says so.
+
+## 3a. Lean and thorough checking
+
+The owner chooses one at set-up, in S1, and the build record holds it. Lean is the default and
+the recommendation. Changing it later is a need of kind decision, and takes effect at the next
+feature.
+
+| | Lean | Thorough |
+|---|---|---|
+| A task | one writer, who runs its Verify | a writer, then a checker on the strongest model, up to two send-backs |
+| A task marked **Checked:** yes (money, data loss, concurrency, security, a contract other features build on) | as under thorough | the same as any task |
+| Test-first | only for a marked task: tests, their checker, code, by three agents | wherever the plan words tests first |
+| The tick | on the check the run reports; the log says who ran it | after the lead's own run of the Verify |
+| A feature's diff | reviewed by an agent that wrote none of it | the same |
+| At a feature's end | the feature's own tests, once, by the lead; the whole tree only after a first feature the others run on | the whole-tree check |
+| The whole tree, the slow checks | once, at Close | after every feature, and at Close |
+| Pushes, and the pipeline runs they start | one, after Close's whole-tree check is green | one a feature |
+
+What lean gives up: a mistake in an unmarked task is found by the feature's review, by the
+feature's own tests, or at Close, and no earlier; a tick means "its writer ran the check and
+reported it green" until Close has run the whole tree. A whole-tree failure at Close reopens the
+feature whose files it names, and a second reopen is a need (§4). Say this in S1, in a sentence.
+Lean checking has not been measured (`references/budget.md §7`).
+
+A project whose workflow file got its section from an earlier build, or whose owner changes the
+checking, has files that describe the other kind. Set-up's inspection reads that section; where
+it and the build record disagree, or the record names no checking, ask in S1. On the owner's
+answer, in the commit that follows the one recording it: rewrite item 2 of that section from
+`assets/templates/workflow-section.md`, write a new ADR from `assets/templates/method-adr.md`
+that supersedes the earlier one, and note the change under "Changes since" in the build record.
+Agents of a run read the project's files, so a run never starts while they say the other kind.
 
 ## 4. Close
 
@@ -185,7 +229,9 @@ done unless the owner says so.
    the path in the milestone's "Evidence of exit" field; `notes`, the record's "decided by
    agents", "not checked" and any finding overruled; `readable`, from the build record;
    `models`: `close`, the strongest.
-2. **Closed**: read the evidence file and the diff of the close's commits yourself. Write the end
+2. **Closed**: read the evidence file and the diff of the close's commits yourself. Under lean
+   checking the close's whole-tree run is the first there has been, and the push that follows it
+   the only one. Write the end
    line, the needs (the ADR lists of `references/needs-and-gates.md §2`, any milestone the close
    promoted, any external reading for the commit the close names, the merge, and one of kind
    scope for each behaviour the close lists as `unrequested`: built, but called for by no task
