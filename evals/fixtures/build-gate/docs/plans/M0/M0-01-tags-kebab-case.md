@@ -17,7 +17,7 @@ Tags normalised to lowercase kebab-case, as the milestone's feature line states 
 
 ## Stop and ask if
 - The golden example would have to change to make a test pass.
-- **Token ceiling:** 800000 tokens for the feature (about 22 minutes); an estimate, not a measurement.
+- **Token ceiling:** 1900000 tokens for the feature (about 32 minutes); an estimate, not a measurement.
 
 ## Current state
 - Inspected 2026-12-08 at the grounding commit: no code yet; the golden example is under `fixtures/golden/basic/`.

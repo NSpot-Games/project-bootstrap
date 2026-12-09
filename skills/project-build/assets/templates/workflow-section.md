@@ -1,7 +1,8 @@
 ## <N>. How a milestone is built
 
 Decided by the owner on <date> (ADR <NNNN>). A milestone built by a build run is three sittings in
-separate contexts, so that nobody marks their own work. For such a milestone this section replaces
+separate contexts, so that the plan, the code and the verdict on the milestone come from
+different agents. For such a milestone this section replaces
 what §2 says about who plans, who ticks and when a feature closes, the "one feature per session"
 of §3 and its running a tracker's claim before the plan is written, and the branch per feature
 of §4. Everything else in this file stands.

@@ -31,6 +31,7 @@ chosen: thorough costs a second agent and a lead's re-run for every task; lean f
 an unmarked task later, at the feature's review or at the close.
 
 ## Consequences
-Nobody marks their own work, and plans exist before any code. A milestone costs a grounding, a
+The plan, the code and the verdict on a milestone come from different agents, and plans exist
+before any code. A milestone costs a grounding, a
 close and the tokens of its workflow runs; the runs and the close are bounded by a ceiling the
 owner accepts before they are spent. The lead ticks; writers do not. Per-feature branches are not used for a built milestone.
