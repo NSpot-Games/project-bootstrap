@@ -5,7 +5,7 @@ license: MIT
 compatibility: Built for Claude Code with the Workflow tool; without it the same stages run as subagents, or by hand (references/sittings.md §6). Requires Python 3.11+ for the project's tools/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.21.0"
+  version: "2.21.1"
 ---
 
 # Project build
@@ -27,9 +27,10 @@ shapes in `assets/templates/`, the three workflow scripts in `assets/workflows/`
 file of the skill: those paths resolve only where the skill is installed.
 
 **Checking is lean unless the owner chooses otherwise.** A task is written by one agent, who
-runs its check, and the lead ticks it on that report. A second agent checks a task, and tests
-and code go to different agents, only where Ground marks the task **Checked:** yes: money, data
-loss, concurrency, security, a contract other features build on. Every feature's diff is still
+runs its check, and the lead ticks it on that report. A second agent checks a task only where
+Ground marks it **Checked:** yes, and marks are rare: money, data loss, concurrency, security,
+and the tests that pin a contract other features build on, which a different agent writes than
+the code. Being built on by a later feature does not mark a task. Every feature's diff is still
 reviewed by an agent that wrote none of it, and the lead runs the feature's own tests once, at
 its end. The whole-tree check, the slow checks and the one push, with whatever pipeline it
 starts, wait for Close. **Thorough** checking, chosen at set-up, checks every task twice and
@@ -131,8 +132,9 @@ The commit that records it is what moves Next: from `gate`, to `implement`.
 1. Claim it, as the project's workflow file says; note the claim commit as the feature's base.
 2. Build the run's arguments from the plan and run `assets/workflows/feature.js`, at most four
    tasks a run. Under lean checking a task is one writer, who runs its check; a task marked
-   **Checked:** yes gets a checker, and where it is test-first, three stages by three agents:
-   the tests, their checker, the code. Under thorough checking every task is staged as a marked
+   **Checked:** yes gets a checker; marked tests that pin a contract are written by one agent
+   and checked by a second, and the code that passes them gets a checker only if it is marked
+   too. Under thorough checking every task is staged as a marked
    one. The feature's last run ends with a review of its whole diff by an agent that wrote none
    of it.
 3. When a run returns, tick each passed task on the check the run reports for it, write that
@@ -230,7 +232,7 @@ Each means: stop, and return to the step it belongs to (6, 6, 5, 5 and 6).
 | Running two features side by side because they look independent | Step 6: only a pair the Order note names |
 | The close fixing a failing test itself | Step 7: a defect in code reopens the feature |
 | Under lean checking: re-running every task's check, the whole tree after each feature, or a push per feature | Step 6: the writer's run is the tick; the feature's own tests once; the whole tree and the push at Close |
-| Marking most tasks **Checked:** yes "to be safe" | Lean checking marks only what is expensive to get wrong; an owner who wants more chooses thorough |
+| Marking most tasks **Checked:** yes "to be safe", or because a later feature builds on them | Lean checking marks money, data loss, concurrency, security and the tests that pin a shared contract; an owner who wants more chooses thorough |
 | The close deleting code no plan asked for, or documenting it as if designed | Step 7: it is a need of kind scope; the owner keeps it or takes it out |
 | A reply recorded as a summary ("the owner agreed") | Step 5: word for word, with what it was read to mean |
 | Citing a file of this skill in the project's workflow file or ADR | The templates carry the text; a project doc never cites the kit |

@@ -136,13 +136,14 @@ For each feature, in the Order note's order:
 3. **Build the run's arguments from the plan.** Besides the four common ones: `feature`, `plan`,
    and `scratch`, a folder you create outside the working tree, the same for every run.
    - `stages`: the stages of at most four of the plan's tasks, in order. Under lean checking a
-     task not marked **Checked:** yes gets role `write` and `check: false`: its writer's own run
-     of the Verify is its check. A marked task, and every task under thorough checking, is
-     staged in full: a task the plan words as tests written first becomes two stages with the
-     same `id` and task text, role `tests`, then role `tests-check`, both with `check: false`;
-     the task that makes those tests pass gets role `code` and `check: true`; any other gets
-     role `write` and `check: true`. A tests task and its code task are never split across two
-     runs.
+     task not marked **Checked:** yes has `check: false`: its writer's own run of the Verify is
+     its check. Its role is `write`, or `code` when it makes an earlier tests task's tests pass,
+     so that it is told to leave the test files as they are. A marked task, and every task under
+     thorough checking, is staged in full: a task the plan words as tests written first becomes
+     two stages with the same `id` and task text, role `tests`, then role `tests-check`, both
+     with `check: false`; a marked task that makes those tests pass gets role `code` and
+     `check: true`; any other gets role `write` and `check: true`. A tests task and its code
+     task are never split across two runs.
    - `testFiles`, an argument of the run beside `stages`, not a field of a stage: the paths of
      the test files, as the plan's tests task names them.
    - `models`: the faster model for `writer`, the strongest for `judge`.
@@ -202,13 +203,18 @@ the owner chooses to pay for it.
 | | Lean | Thorough |
 |---|---|---|
 | A task | one writer, who runs its Verify | a writer, then a checker on the strongest model, up to two send-backs |
-| A task marked **Checked:** yes (money, data loss, concurrency, security, a contract other features build on) | as under thorough | the same as any task |
-| Test-first | only for a marked task: tests, their checker, code, by three agents | wherever the plan words tests first |
+| A task marked **Checked:** yes (money, data loss, concurrency, security) | as under thorough | the same as any task |
+| A contract other features build on | the tests that state it are a marked task by a different agent than the code, and get a checker; the code is unmarked | as any test-first pair |
+| Test-first | only where tests are marked: for a contract, or for a marked task | wherever the plan words tests first |
 | The tick | on the check the run reports; the log says who ran it | after the lead's own run of the Verify |
 | A feature's diff | reviewed by an agent that wrote none of it | the same |
 | At a feature's end | the feature's own tests, once, by the lead; the whole tree only after a first feature the others run on | the whole-tree check |
 | The whole tree, the slow checks | once, at Close | after every feature, and at Close |
 | Pushes, and the pipeline runs they start | one, after Close's whole-tree check is green | one a feature |
+
+Marks are rare. Being built on by a later feature does not mark a task: in a first milestone
+almost every task is, and the first lean Ground measured marked seven tasks of nine on that
+reading. A plan with more than one task in three marked says why, mark by mark.
 
 What lean gives up: a mistake in an unmarked task is found by the feature's review, by the
 feature's own tests, or at Close, and no earlier; a tick means "its writer ran the check and

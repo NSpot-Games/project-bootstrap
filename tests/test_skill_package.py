@@ -617,10 +617,23 @@ def test_lean_checking_is_the_default_and_is_written_where_a_build_reads_it():
     assert "## 3a. Lean and thorough checking" in sittings and "Lean is the default" in sittings
     assert "What lean gives up" in sittings, "the cost is stated, not only the saving"
     assert "const lean = a.checking !== 'thorough'" in ground, "lean unless thorough is asked for"
-    assert '"**Checked:** yes"' in ground and "money, data loss, concurrency, security" in ground
+    assert '"**Checked:** yes"' in ground and "marks are rare" in ground
+    assert "Being built on by a later feature is not a reason to mark a task" in ground
+    assert "that the mark should go" in ground, "reviewers report a mark that should not be there"
+    assert "A task that only writes documents is never marked" in ground
     assert "it runs once, at the close" in ground
     for name in ("workflow-section.md", "method-adr.md", "build-record.md", "briefs.md"):
         assert "<lean | thorough>" in _text(BUILD_DIR / "assets" / "templates" / name), name
     budget = _text(BUILD_DIR / "references" / "budget.md")
     assert "Under lean checking, a task by its writer alone" in budget
     assert "lean checking as a whole: no build has run with it" in budget
+
+
+@needs_node
+def test_lean_contract_pair_checks_the_tests_and_not_the_code():
+    stages = [{"id": "T1", "role": "tests", "check": False, "task": "the tests that pin the contract"},
+              {"id": "T1", "role": "tests-check", "check": False, "task": "the tests that pin the contract"},
+              {"id": "T2", "role": "code", "check": False, "task": "the code"}]
+    out = _mock("feature.js", "lean", {**FEATURE_ARGS, "stages": stages, "testFiles": "tests/test_x.py", "maxAgents": 6})
+    assert out["result"]["stoppedAt"] is None
+    assert out["calls"] == ["M0-01 T1 tests", "M0-01 T1 tests-check", "M0-01 T2 code", "M0-01 review"]
