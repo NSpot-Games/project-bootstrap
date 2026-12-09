@@ -626,7 +626,8 @@ def test_lean_checking_is_the_default_and_is_written_where_a_build_reads_it():
         assert "<lean | thorough>" in _text(BUILD_DIR / "assets" / "templates" / name), name
     budget = _text(BUILD_DIR / "references" / "budget.md")
     assert "Under lean checking, a task by its writer alone" in budget
-    assert "lean checking as a whole: no build has run with it" in budget
+    assert "## 9. One lean build and one thorough build" in budget, "the one measurement is stated"
+    assert "lean checking beyond the one small build of §9" in budget, "and so is what it did not measure"
 
 
 @needs_node
