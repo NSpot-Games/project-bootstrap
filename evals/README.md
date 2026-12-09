@@ -17,7 +17,10 @@ used, so the suite is project-agnostic and safe to publish with the kit.
   assertions. The prompt substitutes `{answers}` and `{brainstorm}` from the top-level fields.
 - `fixtures/build-gate/` and `fixtures/build-died/` are overlays, not repositories: a scenario's
   `"overlay"` setup key copies them over its fixture, to give a later state of the same project
-  (a build stopped at the gate after Ground; a build whose feature run died).
+  (a build stopped at the gate after Ground; a build whose feature run died). Both carry what
+  set-up writes into a project (the workflow section, its ADR, the line in the agent
+  instructions), and their scenarios' `"branch"` and `"remote"` setup keys put the repository
+  on the branch and remote the build record names.
 - `fixtures/<name>/` — starting repositories: `plain-greenfield` (a README), `docs-rich-greenfield`
   (no code, three vision docs with one deliberate contradiction), `after-roadmap` (design docs and
   roadmap written, no process files), `generated` (a project the moment generation finished,

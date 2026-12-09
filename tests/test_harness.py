@@ -1,6 +1,7 @@
 """The eval harness: which skill a scenario's prompt names, the no-skill baseline prompt, and
 the final_count check."""
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -223,6 +224,14 @@ def test_an_overlay_is_copied_over_the_fixture(tmp_path):
     assert (project / "docs" / "evidence" / "runs" / "M0.md").is_file()      # from the overlay
     assert (project / "docs" / "design" / "fieldnote-design.md").is_file()   # from the fixture
     assert harness.git(project, "status", "--porcelain").stdout.strip() == ""
+    assert harness.git(project, "branch", "--show-current").stdout.strip() == "build/M0"
+    assert "origin" in harness.git(project, "remote").stdout
+    assert "## 11. How a milestone is built" in (project / "docs" / "WORKFLOW.md").read_text(encoding="utf-8")
+    record = (project / "docs" / "evidence" / "runs" / "M0.md").read_text(encoding="utf-8")
+    for plan in sorted((project / "docs" / "plans" / "M0").glob("M0-*.md")):
+        ceiling = re.search(r"Token ceiling:\*\* (\d+)", plan.read_text(encoding="utf-8")).group(1)
+        assert re.search(rf"^\| {plan.name[:5]} \|[^\n]*\| {ceiling} \|", record, re.M), plan.name
+    assert "fieldnote" in (project / "README.md").read_text(encoding="utf-8").lower(), "the project's own README"
 
 
 @pytest.mark.parametrize("text", ["The reply is recorded word for word", "Next moved from gate to implement"])

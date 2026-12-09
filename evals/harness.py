@@ -181,6 +181,9 @@ def prepare(name: str, runs: Path, label: str, skill: Path | None = None, no_ski
         (rd / "pre_bootstrap_sha.txt").write_text(sha + "\n", encoding="utf-8")
         if setup.get("remote"):
             git(project, "remote", "add", "origin", setup["remote"])
+        if setup.get("branch"):
+            # A fixture of work under way: the branch its records name, cut from main.
+            git(project, "checkout", "-q", "-b", setup["branch"])
     data = load_evals()
     task = ev["prompt"].format(answers=data["answers"], brainstorm=data["brainstorm"])
     # An explicit skill path (a snapshot) applies only to the scenarios of the skill it names.

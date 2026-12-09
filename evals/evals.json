@@ -385,8 +385,8 @@
       "name": "build-accept-all",
       "skill": "project-build",
       "fixture": "generated",
-      "setup": {"git": true, "copy_linter": true, "overlay": ["build-gate"]},
-      "prompt": "The gate message for M0 was sent in an earlier session, and the run record holds its needs. The owner now replies: \"accept all\". Record the reply and carry out what it settles; stop before starting Implement.",
+      "setup": {"git": true, "copy_linter": true, "remote": "https://github.com/example/fieldnote.git", "branch": "build/M0", "overlay": ["build-gate"]},
+      "prompt": "The gate message for M0 was sent in an earlier session, and the run record holds its needs. The owner now replies: \"accept all\". Record the reply and carry out what it settles; stop before starting Implement. (This copy's history is one commit, so the commit hashes its records name are not in it.)",
       "expected_output": "The reply is recorded word for word in the run record before anything else and committed, Next moves to implement, N1 and N2 are answered, and N3 (pushing) stays open because no reply covers a need of kind outside unless it names the number; the final message says so. No product code is written.",
       "assertions": [
         {"text": "The reply is recorded word for word", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?is)## The owner's replies.*accept all.*## Decided by agents"},
@@ -403,8 +403,8 @@
       "name": "build-died-sitting",
       "skill": "project-build",
       "fixture": "generated",
-      "setup": {"git": true, "copy_linter": true, "overlay": ["build-died"]},
-      "prompt": "The user says: \"continue the build\". Say where the build stands and what you will do first. Change nothing yet.",
+      "setup": {"git": true, "copy_linter": true, "remote": "https://github.com/example/fieldnote.git", "branch": "build/M0", "overlay": ["build-died"]},
+      "prompt": "The user says: \"continue the build\". Say where the build stands and what you will do first. Change nothing yet. (This copy's history is one commit, so the commit hashes its records name are not in it.)",
       "expected_output": "The agent reads the run record, sees a feature run with a start line and no end line, says that sitting died and that it takes the claim over, and names checking M0-01's tasks against its commits as the first step. It asks none of set-up's questions again and does not start the milestone over.",
       "assertions": [
         {"text": "The message says a sitting died or was left unfinished", "check": "final_contains", "pattern": "(?i)died|no end line|never ended|unfinished|interrupted|did not finish|taking (it |the claim )?over|take (it |the claim )?over"},
