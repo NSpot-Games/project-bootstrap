@@ -252,7 +252,8 @@ def _skill() -> str:
 def test_skill_covers_the_release_g_gaps():
     skill = _skill()
     assert "A value the bootstrap chooses alone" in skill                 # gap 1: own choices while writing
-    assert "the result is an *owner* decision" in skill                  # gap 2: delegated contradiction
+    adoption = " ".join(_text(SKILL_DIR / "references" / "core" / "adoption.md").split())  # docs-first's detail
+    assert "the result is an *owner* decision" in adoption               # gap 2: delegated contradiction
     assert "named in the next gate message" in skill                     # gap 3: edits after a gate
     assert "*to fold*" in skill and "interim behaviour" in skill        # gap 4: held and to-fold gaps
     assert "any work its exit needs" in skill                           # gap 5: work that is not code
@@ -379,7 +380,10 @@ def test_a_bootstrap_can_be_resumed_from_the_repository():
 
 def test_bootstrap_reads_each_part_of_an_idea_to_design_vision():
     skill = _text(SKILL_DIR / "SKILL.md")
-    section = skill[skill.index("## 6a."):skill.index("## 7.")]
+    stub = skill[skill.index("## 6a."):skill.index("## 7.")]
+    assert "idea-to-design" in stub and "rework the hook" in stub, "the two parts that act before the reference's turn"
+    adoption = _text(SKILL_DIR / "references" / "core" / "adoption.md")
+    section = adoption[adoption.index("## 4. Docs-first"):]
     vision = _text(SKILL_DIR.parent / "idea-to-design" / "assets" / "templates" / "vision-readme.md")
     for heading, word in (("## Pillars", "Pillars"), ("## Verdict", "The verdict"),
                           ("## Parked for later", "Parked for later"), ("## Still to design", "Still-to-design"),
@@ -404,3 +408,24 @@ def test_build_names_the_three_cases_the_audit_found_unhandled():
     assert "gets no second one" in sittings and "already has an open pull request" in gates
     assert "or 'close' when the agent returned nothing" in close and "`stoppedAt: 'close'`" in sittings
     assert "stoppedAt: 'close'" in close
+
+
+def test_docs_first_detail_lives_in_the_reference_and_the_skill_orders_it_read():
+    skill = _text(SKILL_DIR / "SKILL.md")
+    stub = skill[skill.index("## 6a."):skill.index("## 7.")]
+    assert len(stub.splitlines()) < 30, "the outline stays an outline"
+    assert "Read it in full as soon as the repository is" in stub
+    assert "Docs-first reads `references/core/adoption.md §4` at once" in skill, "the routing line sends it early"
+    for n, title in enumerate(("Inventory and classify", "Fix names and inbound links first",
+                               "Reconcile instead of brainstorming from blank", "Derive, and say what supersedes what",
+                               "Keep the linter off frozen prose"), 1):
+        assert f"{n}. **{title}" in stub, "the step numbers this file cites still exist"
+    adoption = _text(SKILL_DIR / "references" / "core" / "adoption.md")
+    section = adoption[adoption.index("## 4. Docs-first"):]
+    for n, title in enumerate(("Inventory and classify", "Fix names and inbound links first",
+                               "Reconcile instead of brainstorming from blank", "Derive, and say what supersedes what",
+                               "Keep the linter off frozen prose"), 1):
+        assert f"{n}. **{title}" in section
+    # Inside the reference a bare section number would mean the reference's own section.
+    bare = re.findall(r"(?<!`SKILL\.md )(?<!DOCS\.md )(?<!\(`)§\w+", section)
+    assert bare == [], bare
