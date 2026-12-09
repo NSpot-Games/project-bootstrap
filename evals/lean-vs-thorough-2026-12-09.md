@@ -33,7 +33,7 @@ fresh copy, lean marked **one task of seven**.
 | Feature 2 | 0.55M, 15, 5 | 0.68M, 7, 7 |
 | Feature 3 | 0.56M, 14, 5 | 0.88M, 9, 9 |
 | Implement in all | 1.42M, 34 min, 13 agents | 2.29M, 28 min, 23 agents |
-| Implement a task | 0.20M | 0.25M |
+| Implement divided by its tasks, reviews included | 0.20M | 0.25M |
 | Implement, claim to done on the clock | 35 min | 31 min |
 | Send-backs | 0 | 0 |
 | Review findings: blocking, fixed, left | 1, 1, 0 | 1, 1, 0 |
@@ -56,15 +56,25 @@ row.
   had been since the first feature, found it green, reopened nothing and fixed one sentence in a
   plan. The question the budget reference left open, whether the close's first whole-tree run
   costs more than the per-task checks saved, has one answer now: here it cost nothing.
-- **The checkers thorough paid for found nothing.** Six writer-and-checker loops ran in the
-  thorough arm with no send-back. In both arms the one blocking finding came from the review of
-  the feature's diff, which both kinds keep, and was fixed inside the run.
-- **The one checker lean kept earned its place.** The checker of lean's marked tests ran them
-  against 18 wrong implementations, found 6 passing, and tightened the tests until 3 passed (2
-  of them indistinguishable on any allowed input).
-- **The lean row of the estimate table held.** 0.2M a task was the guess; 0.20M a task is the
-  reading, review included. Features used 57%, 100% and 58% of their estimates and at most half
-  of a ceiling.
+- **The six task checkers thorough paid for sent nothing back.** Each passed its task with no
+  problem listed. One of them did tell the lead something real: a plan had its doc task write
+  "the owner accepted" while the ADR stayed proposed. The lead did not act on it, and the
+  thorough Close made the same two corrections later. In both arms the one blocking finding came
+  from the review of the feature's diff, which both kinds keep, and was fixed inside the run.
+- **The tests' checker is the stage that changed the work, in both arms.** All four that ran
+  (three in thorough, the one lean kept for its marked task) rewrote the tests they checked.
+  Lean's ran the tests against 18 wrong implementations, found 6 passing, and tightened them
+  until 3 passed. It left one of the three to the lead, a build that drops an undated note from
+  its place, because the plan fixed the number of tests; the lead added no test, so that case is
+  unpinned in the lean tree.
+- **Lean's tasks without that checker have no such evidence.** Its tags and loader tests were
+  written by the writer of the code and checked by nobody but the feature's reviewer, who named
+  wrong implementations they still pass (a tab as whitespace, a doubled hyphen, README in
+  another letter case) as non-blocking. Thorough's tests' checkers closed gaps of that kind.
+- **Lean's estimates were high enough.** Implement used 1.42M against the 2.05M Ground
+  estimated from the table's rates (0.2M an unmarked task, 0.15M a review, 0.6M the one pair):
+  features used 57%, 100% and 58% of their estimates and at most half of a ceiling. The 0.2M
+  rate for a writer alone was not measured apart from the review that shares its run.
 
 ## What it does not show
 
@@ -80,9 +90,10 @@ row.
 - **A small, easy milestone.** Three features of pure functions with a golden example. Nothing
   here touched money, stored data, concurrency or security, so no task carried the narrowed
   mark for its own sake, and a mistake in an unmarked task had little room to hide.
-- **The gate was answered by a stand-in.** The thorough arm's plan had a task write "the owner
-  accepted" into a design doc while the ADR stayed proposed; its Close caught and corrected
-  that. A real owner's answers would not have produced it.
+- **The gate was answered by a stand-in.** That is what produced the "owner accepted" wording
+  against a proposed ADR in the thorough arm; a real owner's answers would not have. It also
+  shows a gap in the lead's part: a checker that passes a task can still leave the lead a note,
+  and nothing in the procedure makes the lead read it before ticking.
 
 ## Where the runs are
 

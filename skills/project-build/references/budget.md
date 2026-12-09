@@ -51,10 +51,10 @@ Until the project has a run record of its own:
 |---|---|---|
 | A task by a writer and a checker, one after the other | 0.4M a task (measured 0.23M to 0.63M by run; 0.36M over 13 tasks) | 11 a task (147 minutes of runs over 13 tasks) |
 | A test-first pair of plan tasks, the tests and the code that passes them: tests, their checker, code, the code's checker | 0.6M a pair (measured 0.11M to 0.24M a task on a lighter script: no checker after the code, a tests' checker in two features of four, every agent on the faster model; raised for the checkers this script adds) | 10 a pair (78 minutes of runs over 18 tasks on that lighter script; not raised, so expect more) |
-| Under lean checking, a task by its writer alone | 0.2M a task (one build, §9: 0.20M a task over 7 tasks, the feature's review and one tests' checker included) | 6 a task (that build: 34 minutes of runs over 7 tasks, 5 a task) |
+| Under lean checking, a task by its writer alone | 0.2M a task (not measured apart from the review that shares its run; in the one lean build, §9, three features estimated at this rate used 57%, 100% and 58% of their estimates) | 6 a task (that build: 34 minutes of runs over 7 tasks, reviews included) |
 | The review of a feature's diff | 0.15M a feature (one reading of 0.14M) | 5 (not measured) |
-| Ground, with its review | 0.3M a plan (one trial, §8: 0.94M for three plans) | 15 a plan (that trial: 47 minutes for three plans; as sessions without the review workflow, 33 minutes for 4 plans and 27 for 7) |
-| Close | 0.3M a milestone (a guess: the one close ran as a session and reported no run tokens; the trial of §8, which closed nothing, used 0.15M) | 10 |
+| Ground, with its review | 0.3M a plan (0.94M for three plans in the trial of §8; 0.92M and 0.78M in the builds of §9) | 15 a plan (that trial: 47 minutes for three plans; as sessions without the review workflow, 33 minutes for 4 plans and 27 for 7) |
+| Close | 0.3M a milestone (0.21M and 0.18M in the builds of §9, on a milestone of three small features; before them a guess: the one close ran as a session and reported no run tokens; the trial of §8, which closed nothing, used 0.15M) | 10 |
 
 A feature's estimate is its tasks at those rates plus its review. Under lean checking an
 unmarked task takes the lean row, and a task marked **Checked:** yes the first row or the second
@@ -115,11 +115,12 @@ reached the second milestone's grounding, which is why its ceilings were guesses
 Say so wherever one of these decides something:
 
 - Ground and Close run as workflow agents (the reference build ran each as a session of its own),
-  and at high effort (its sessions ran at a lower one), beyond the single trial of §8;
+  and at high effort (its sessions ran at a lower one), beyond the trial of §8 and the two small
+  builds of §9;
 - the plan review as a workflow (there, a stronger read inside the grounding session), beyond
   that trial;
 - the feature run as shipped, which joins a writer-and-checker loop from the first milestone with
-  the test stages and diff review of the second, beyond that trial;
+  the test stages and diff review of the second, beyond that trial and the builds of §9;
 - a set-up feature run as a workflow (there, the lead wrote it alone in a few minutes, and a
   review followed);
 - the four-task run, the agent cap and the usage threshold, none of which the reference build
@@ -161,11 +162,12 @@ the figures as one reading, not a rate.
 | | Lean | Thorough |
 |---|---|---|
 | Ground | 0.92M, 36 minutes: 7 tasks, 1 marked | 0.78M, 24 minutes: 9 tasks, all checked |
-| Implement | 1.42M, 34 minutes, 13 agents; 0.20M a task | 2.29M, 28 minutes, 23 agents; 0.25M a task |
+| Implement | 1.42M, 34 minutes, 13 agents, against 2.05M estimated | 2.29M, 28 minutes, 23 agents, against 3.45M estimated |
 | Close | 0.21M, 14 minutes; nothing reopened | 0.18M, 9 minutes; nothing reopened |
 | The milestone | 2.55M | 3.24M |
 
-Neither build had a send-back. Each had one blocking finding, from the review of a feature's
+Neither build had a send-back: thorough's six task checkers passed every task. The stage that
+changed the work was the tests' checker, which rewrote the tests in all four places it ran. Each had one blocking finding, from the review of a feature's
 diff, fixed inside its run. Lean's close ran the first whole-tree check since the first feature
 and found it green. Before the mark was narrowed (`references/sittings.md §3a`), the same lean
 Ground marked seven tasks of nine and estimated 3.05M for Implement where the narrowed rule
