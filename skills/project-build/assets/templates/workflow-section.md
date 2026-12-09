@@ -13,13 +13,20 @@ of §4. Everything else in this file stands.
    does not edit design docs: a hole in the design becomes a question for the owner and the first
    task of the feature that needs it. It writes no product code. Only Ground plans.
 2. **Implement.** The lead session claims each feature as it starts it (§3) and runs it as
-   workflow runs of at most four tasks. Writers work on the faster model; where a feature is
-   test-first, the tests are written by one agent, checked by a second and made to pass by a
-   third, who may not edit them; every other task is checked by an agent that did not write it;
-   an agent that wrote none of the feature reviews its whole diff. The lead writes no product
-   code. It re-runs each task's check, and it alone ticks, writes the plan's logs and pushes;
-   while it implements, only it runs `python tools/check_docs.py --fix`. A feature is `done` when
-   its review has nothing blocking left and the whole-tree check is green. A lead the owner asks
+   workflow runs of at most four tasks, writers on the faster model. Checking is
+   <lean | thorough>, as the owner chose. Lean: a task is written by one agent, who runs its check, and
+   the lead ticks it on that reported run; only a task its plan marks **Checked:** yes (money,
+   data loss, concurrency, security, a contract other features build on) is checked by a second
+   agent, and where such a task is test-first its tests are written by one agent, checked by a
+   second and made to pass by a third, who may not edit them. Thorough: every task is checked
+   that way, and the lead re-runs each check before it ticks. Under both, an agent that wrote
+   none of the feature reviews its whole diff, the lead writes no product code, and it alone
+   ticks, writes the plan's logs and pushes; while it implements, only it runs
+   `python tools/check_docs.py --fix`. Under lean checking a feature is `done` when its review
+   has nothing blocking left and its own tests are green, and the whole-tree check, the slow
+   checks and the one push wait for Close; under thorough, a feature is `done` when the
+   whole-tree check is green. In this project's instructions, "run the verification before you
+   tick" is met under lean checking by the writer's run, which the plan's Verification log names. A lead the owner asks
    to continue a run takes over that run's own claims whatever their age and adds its stamp; a
    claim that is not the run's stays under §3's 24-hour rule.
 3. **Close.** A fresh agent that implemented nothing runs the slow checks, reads the milestone's

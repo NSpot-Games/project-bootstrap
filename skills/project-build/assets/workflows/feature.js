@@ -16,7 +16,10 @@ export const meta = {
 //   stages                           [{ id, role, task, check }]: the stages of at most four of the plan's tasks;
 //                                    role is 'tests', 'tests-check', 'code' or 'write'; a tests task brings a
 //                                    'tests-check' stage with the same id, which is not counted as a task;
-//                                    check (true/false) asks for a checker: true for 'code' and 'write'
+//                                    check (true/false) asks for a checker. Under thorough checking it is true for
+//                                    every 'code' and 'write' stage; under lean checking only for a task the plan
+//                                    marks **Checked:** yes. A 'code' or 'write' stage with check false passes on its
+//                                    writer's own report, which must hold at least one check, all as expected.
 //   testFiles                        an argument of the run, not of a stage: the test files a 'code' stage must leave unchanged
 //   review                           null, or { base, focus } on the feature's last run
 //   maxAgents                        a cap on the agents of this run
@@ -86,6 +89,8 @@ const ROLE = {
   write: `YOUR ROLE: you WRITE this task as the plan words it, run its Verify yourself, and commit.`,
 }
 
+const OWN_CHECK = ` No checker follows this task: your own run of its Verify is the evidence the lead ticks it on. Run every command of the Verify after your last edit and report each with its summary line. If one does not come out as expected, fix the work and run it again; if you cannot, return stopped and say what you observed. Never report a check you did not run.`
+
 const missing = ['root', 'branch', 'feature', 'plan', 'scratch'].filter(k => !a[k]).concat(a.review && !a.review.base ? ['review.base'] : [])
 if (missing.length) return stop('arguments', `missing: ${missing.join(', ')}`)
 const bad = (a.stages || []).find(s => !s || !s.id || !s.task || !Object.prototype.hasOwnProperty.call(ROLE, s.role))
@@ -132,7 +137,8 @@ const results = []
 for (const st of (a.stages || [])) {
   if (over()) return stop(st.id, 'agent cap reached', results)
   const isJudge = st.role === 'tests-check'
-  let work = await run(`${COMMON}\n${ROLE[st.role]}\n\nYour task, ${st.id}: ${st.task}${earlier(results)}`, {
+  const alone = !st.check && (st.role === 'write' || st.role === 'code')
+  let work = await run(`${COMMON}\n${ROLE[st.role]}${alone ? OWN_CHECK : ''}\n\nYour task, ${st.id}: ${st.task}${earlier(results)}`, {
     label: `${a.feature} ${st.id} ${st.role}`,
     phase: isJudge ? 'Check' : 'Write',
     schema: WORK,
@@ -146,6 +152,11 @@ for (const st of (a.stages || [])) {
     return stop(st.id, work ? work.stopped : 'the agent returned nothing', results)
   }
   if (!st.check) {
+    // No checker follows: the writer's own report is the evidence the lead ticks on.
+    const ran = work.verification || []
+    const off = alone && ran.find(v => v && v.asExpected === false)
+    if (off) return stop(st.id, `the writer's own check did not come out as expected: ${off.command}: ${off.summaryLine}`, results)
+    if (alone && !ran.length) return stop(st.id, 'no checker follows this task and its writer reported no check', results)
     entry.passed = true
     continue
   }

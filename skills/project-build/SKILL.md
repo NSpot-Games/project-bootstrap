@@ -5,13 +5,14 @@ license: MIT
 compatibility: Built for Claude Code with the Workflow tool; without it the same stages run as subagents, or by hand (references/sittings.md §6). Requires Python 3.11+ for the project's tools/check_docs.py
 metadata:
   author: NSpotGames
-  version: "2.19.0"
+  version: "2.20.0"
 ---
 
 # Project build
 
 Builds a bootstrapped project one milestone at a time. A milestone is three sittings in separate
-contexts, so that nobody marks their own work: **Ground** (a fresh agent writes every feature's
+contexts, so that the plan, the code and the verdict on the milestone come from different
+agents: **Ground** (a fresh agent writes every feature's
 plan, other agents review the plans), **Implement** (this session leads workflow runs in which
 other agents write, check and review; it writes no product code) and **Close** (a fresh agent
 that implemented nothing checks the milestone against its exit). The owner is asked once per
@@ -24,6 +25,15 @@ work in `references/order-and-parallel.md`, tokens and time in `references/budge
 shapes in `assets/templates/`, the three workflow scripts in `assets/workflows/`. Paths written
 `<project>/...` are in the project being built. Nothing this skill writes into a project cites a
 file of the skill: those paths resolve only where the skill is installed.
+
+**Checking is lean unless the owner chooses otherwise.** A task is written by one agent, who
+runs its check, and the lead ticks it on that report. A second agent checks a task, and tests
+and code go to different agents, only where Ground marks the task **Checked:** yes: money, data
+loss, concurrency, security, a contract other features build on. Every feature's diff is still
+reviewed by an agent that wrote none of it, and the lead runs the feature's own tests once, at
+its end. The whole-tree check, the slow checks and the one push, with whatever pipeline it
+starts, wait for Close. **Thorough** checking, chosen at set-up, checks every task twice and
+runs the whole tree and a push after every feature (`references/sittings.md §3a`).
 
 Invoking this skill is the owner's yes to workflow runs for building this project. It is not a
 yes to their cost: Ground's estimate is stated at set-up and covered by that reply, and the
@@ -57,8 +67,8 @@ it exists. Then say, in the first message, which of these applies:
 
 In the same first message, before any question: one milestone a run; that the one milestone
 measured end to end (four features, 21 tasks) took about three and a half hours of machine time
-and nearly six with its owner's answers, and that this skill does a little more per feature, so
-expect more; that this milestone's own estimate comes with its plans, after Ground; a whole
+and nearly six with its owner's answers, under checking close to this skill's thorough kind;
+that lean checking, the default, does less per task and has not been measured; that this milestone's own estimate comes with its plans, after Ground; a whole
 project only when the project is one milestone; and how many milestones the roadmap still holds.
 The figures and their limits are in `references/budget.md §1`. Never promise a project in a
 sitting.
@@ -68,7 +78,8 @@ sitting.
 `references/sittings.md §1`. In outline: inspect the branch, the remote, the pipeline
 configuration, the check commands, the tracker, what the milestone's exit needs that no session
 can read, and what this session can do. Then ask everything in **one message**, as needs `S1`
-onward, each with a recommendation: the milestone and the models; the budget of machine time;
+onward, each with a recommendation: the milestone, the models and the checking (lean, unless
+the owner wants every task checked twice); the budget of machine time;
 how often to stop; writing the method into the project; releasing the bootstrap's claim, if
 there is one; pushing and the pull request; access to what cannot be read. Record the replies in
 `<project>/docs/evidence/runs/build.md` (`assets/templates/build-record.md`).
@@ -119,19 +130,24 @@ The commit that records it is what moves Next: from `gate`, to `implement`.
 
 1. Claim it, as the project's workflow file says; note the claim commit as the feature's base.
 2. Build the run's arguments from the plan and run `assets/workflows/feature.js`, at most four
-   tasks a run. Test-first tasks become three stages by three agents: the tests, their checker,
-   the code. Every other task is a writer and a checker. The feature's last run ends with a
-   review of its whole diff by an agent that wrote none of it.
-3. When a run returns, re-run each passed task's check yourself, tick it, write its summary line
-   into the plan's Verification log, and write the run's tokens, minutes, agents, send-backs and
-   review findings into the record. Commit.
+   tasks a run. Under lean checking a task is one writer, who runs its check; a task marked
+   **Checked:** yes gets a checker, and where it is test-first, three stages by three agents:
+   the tests, their checker, the code. Under thorough checking every task is staged as a marked
+   one. The feature's last run ends with a review of its whole diff by an agent that wrote none
+   of it.
+3. When a run returns, tick each passed task on the check the run reports for it, write that
+   summary line into the plan's Verification log, saying who ran it, and write the run's tokens,
+   minutes, agents, send-backs and review findings into the record. Commit. Under thorough
+   checking, run each passed task's check yourself before the tick.
 4. Apply the stop rules after every run (`references/budget.md §4`, and the clock of
    `references/budget.md §5`): the feature's ceiling, the agent cap, the clock, a task still
    failing its check after two send-backs, a stage that stopped, a proposed ADR marked blocking.
    A stopped feature is `blocked`, its reason is a need, and the features that do not depend on
    it go on.
-5. After the last run: the whole-tree check, then the plan `done` and the feature ticked. Push
-   only when that check is green and the owner has said yes to pushing.
+5. After the last run: the feature's own tests, once, by you; then the plan `done` and the
+   feature ticked. Nothing is pushed: the whole-tree check and the push are Close's. Under
+   thorough checking, and for a first feature the others run on: the whole-tree check here,
+   and under thorough checking a push when it is green and the owner has said yes to pushing.
 
 Two features run side by side only where the Order note names the pair, and then as
 `references/order-and-parallel.md §3` says. The first feature runs with nothing beside it when
@@ -145,7 +161,10 @@ design docs, checks each exit criterion, writes the evidence file, runs the road
 lists every `proposed` ADR in two groups. A false sentence in a document it corrects; a defect
 in code reopens the feature, which goes back through step 6 once, and the close runs again.
 Behaviour the diff adds that no task and no design doc calls for is neither: the close lists it,
-and the owner says whether it is kept and written into the design, or taken out.
+and the owner says whether it is kept and written into the design, or taken out. Under lean
+checking this is the first time the whole tree and the slow checks run, so expect the reopen to
+be used: a failure there is a defect like any other, and it goes back to the feature whose
+files it names.
 
 Then write the close's needs into the record: the ADRs, any milestone the close promoted, any
 behaviour nobody asked for, any reading no session could make, for the one commit the close
@@ -171,7 +190,8 @@ that they open a new session and say "continue the build". The record carries ev
 
 - Write product code, a test or a plan in the conductor's own hand. Others write; it judges.
 - Let one context do two of ground, implement and close for the same milestone.
-- Tick a box whose check it has not run itself, or let any other agent tick one.
+- Tick a box no reported check stands behind: the writer's own run under lean checking, a
+  checker's for a marked task, the lead's own under thorough. No other agent ticks.
 - Accept an ADR, or change a milestone's features, without the owner's word.
 - Push, open a pull request, write to a tracker's board, or spend money or credits, without a
   yes that names that need by its number.
@@ -191,7 +211,8 @@ that they open a new session and say "continue the build". The record carries ev
 ## Red flags
 
 - "I'll just fix this one line myself, it's faster" — the lead writing product code.
-- "The check passed for the agent, so I ticked it" — a tick without the lead's own run.
+- "The writer reported no check, but the diff looks right, so I ticked it" — a tick with no
+  run behind it.
 - "Accept all, so I pushed" — a reply read as a yes to something that leaves the repository.
 - "The CI is surely green" — an external reading nobody made.
 - "The reviewer's finding is wrong, moving on" — an overruling that is not recorded.
@@ -208,6 +229,8 @@ Each means: stop, and return to the step it belongs to (6, 6, 5, 5 and 6).
 | A "Done when" line that waits on a page no session can read | Step 4: it is a need of kind external reading; work goes on |
 | Running two features side by side because they look independent | Step 6: only a pair the Order note names |
 | The close fixing a failing test itself | Step 7: a defect in code reopens the feature |
+| Under lean checking: re-running every task's check, the whole tree after each feature, or a push per feature | Step 6: the writer's run is the tick; the feature's own tests once; the whole tree and the push at Close |
+| Marking most tasks **Checked:** yes "to be safe" | Lean checking marks only what is expensive to get wrong; an owner who wants more chooses thorough |
 | The close deleting code no plan asked for, or documenting it as if designed | Step 7: it is a need of kind scope; the owner keeps it or takes it out |
 | A reply recorded as a summary ("the owner agreed") | Step 5: word for word, with what it was read to mean |
 | Citing a file of this skill in the project's workflow file or ADR | The templates carry the text; a project doc never cites the kit |

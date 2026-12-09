@@ -120,11 +120,13 @@ record with the owner's words in it. So set-up reads the project's pipeline conf
 remote, and asks one need of kind outside:
 
 > S6 (outside). Pushing `build/M0` to `origin` starts the `test` job on every push (a few minutes
-> each; I expect about eight pushes) and nothing else. At the close I would open one pull request
-> against `main`. Yes to pushing, yes or no to my opening the pull request?
+> each) and nothing else. Under lean checking I push once, after the close's whole-tree check is
+> green. At the close I would open one pull request against `main`. Yes to pushing, yes or no to
+> my opening the pull request?
 
-Before that yes, the build commits locally and pushes nothing. After it, only the lead pushes,
-and only when the whole-tree check is green. Without a yes to the pull request, or without a
+Under thorough checking the need gives the number of pushes instead, one a feature. Before that
+yes, the build commits locally and pushes nothing. After it, only the lead pushes, and only when
+the whole-tree check is green. Without a yes to the pull request, or without a
 host tool that is signed in, the close's report gives the branch and the prepared title and body
 for the owner to open it. With no remote there is nothing to ask: the build stays in local
 commits and says so.
