@@ -50,7 +50,8 @@ Done once per project, and its inspection repeated at the start of every run.
    - S5, only if a plan of the milestone already carries a claim: releasing the bootstrap's, or
      going on from somebody's work (step 6);
    - S6, kind outside: pushing, the pull request and the tracker's board
-     (`references/needs-and-gates.md §6`);
+     (`references/needs-and-gates.md §6`); when the branch already has an open pull request
+     (the bootstrap's, usually), S6 says so and what follows from it;
    - S7, kind access, only if something cannot be read.
    The message says that implementing uses workflow runs of several agents each, that Ground
    comes first at the estimate S2 gives (and runs again for the next milestone under "one message
@@ -58,7 +59,10 @@ Done once per project, and its inspection repeated at the start of every run.
    after Ground, before any of Implement's or Close's tokens are spent.
 4. **The branch.** Put the tree on the run's branch as `references/order-and-parallel.md §2`
    gives it, creating `build/M<n>` when the repository is on the default branch. No commit of a
-   build is made on the default branch.
+   build is made on the default branch. When the owner answers S6 by merging the open pull
+   request first, wait for their word that it is merged, then fetch, switch to the default
+   branch, bring it up to date, and create `build/M<n>` from it; the build record's Branch line
+   says what it was cut from.
 5. **Write the method into the project**, on the yes to S4, as one commit, "build: how a
    milestone is built". On a no the build does not start: every agent of a run reads the
    project's own files, and the run records need the checker's exclusions; say that and stop.
@@ -109,7 +113,11 @@ Done once per project, and its inspection repeated at the start of every run.
    (`references/needs-and-gates.md §1`). Set Next to `gate`. Run the docs checker with `--fix`
    and commit as "M<n>: grounded; needs N1 to N<k> for the owner".
 5. If the script stopped, the plans stay `grounding`, the reason is the first need, and Next is
-   `owner`. A stop at `review` (a reviewer did not answer) is not a need: run the script again.
+   `owner`. A stop at `review` (a reviewer did not answer) is not a need: run the script again,
+   with "the plans at these paths were written in full by the grounding that just ran and were
+   not all reviewed; change nothing in them unless you find it wrong" in `redo`. With an empty
+   `redo` the grounding agent starts every plan again from the template, and the milestone pays
+   for Ground twice.
 
 ## 3. Implement
 
@@ -181,14 +189,19 @@ done unless the owner says so.
    line, the needs (the ADR lists of `references/needs-and-gates.md §2`, any milestone the close
    promoted, any external reading for the commit the close names, the merge, and one of kind
    scope for each behaviour the close lists as `unrequested`: built, but called for by no task
-   and no design doc) and the prepared pull request text into the record. Push and open the pull request only on the yes recorded at
-   set-up. Set Next to `owner`.
+   and no design doc) and the prepared pull request text into the record. Push and open the
+   pull request only on the yes recorded at set-up. A branch that already has an open pull
+   request gets no second one: on that same yes, set its title and body to the prepared text,
+   keeping below it whatever the body said before (`references/needs-and-gates.md §6`). Set
+   Next to `owner`.
 3. **Reopen**: for each item, untick the feature and set its plan back to `in progress` in one
    commit made after the docs checker with `--fix`; add the task the close wrote, word for word
    (the one thing the lead writes under a plan's Tasks); and run it as a feature run with a
    review. Then run the close again with `recheck`. A second reopen is not run: it is reported
    as a need.
-4. **Stopped**: its reason is the first need.
+4. **Stopped**: its reason is the first need. A run that returns `stoppedAt: 'close'` is not
+   that: the agent answered nothing, so the close died, and it is run again from the start
+   (§5).
 5. **Unrequested behaviour, once the owner has answered**: the close wrote a task for each
    answer. Do as for a reopen: untick the feature and set its plan back to `in progress`, add the
    task for the owner's answer word for word, and run it as a feature run with a review, before

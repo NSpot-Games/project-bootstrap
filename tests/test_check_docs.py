@@ -1283,3 +1283,79 @@ def test_uncited_is_a_report_that_exits_zero_and_cannot_be_combined_with_fix(tmp
     assert "§1 One-liner" in out and "error(s)" not in out
     with pytest.raises(SystemExit):
         cd.main(["--root", str(root), "--uncited", "--fix"])
+
+
+# --------------------------------------------------------------------------- release S: a lite bootstrap ends
+
+
+def make_lite(tmp_path: Path) -> Path:
+    root = make_project(tmp_path)
+    shutil.rmtree(root / "docs" / "milestones")
+    shutil.rmtree(root / "docs" / "plans")
+    (root / "docs" / "CURRENT.md").unlink()
+    (root / "docs" / "roadmap.md").write_text(
+        "# Roadmap\n## P1 — Only phase\n**Status:** active\n- [ ] Do the thing\n", encoding="utf-8")
+    (root / "docs" / "notes.md").write_text("See `docs/design/api-surface.md`.\n", encoding="utf-8")
+    return root
+
+
+def test_lite_forward_citation_is_w007_until_the_decisions_index_is_generated(tmp_path):
+    root = make_lite(tmp_path)
+    (root / "docs" / "decisions" / "README.md").unlink()
+    assert cd.detect_tier(cd.load_config(root)) == "lite"
+    assert [f.code for f in cd.run(root) if "api-surface" in f.message] == ["W007"]
+
+
+def test_lite_forward_citation_is_e001_once_generation_has_run(tmp_path):
+    root = make_lite(tmp_path)
+    assert (root / "docs" / "decisions" / "README.md").is_file()
+    assert [f.code for f in cd.run(root) if "api-surface" in f.message] == ["E001"]
+
+
+def test_standard_bootstrap_is_still_keyed_on_current_md_alone(tmp_path):
+    root = make_project(tmp_path)
+    (root / "docs" / "CURRENT.md").unlink()
+    (root / "docs" / "notes.md").write_text("See `docs/design/api-surface.md`.\n", encoding="utf-8")
+    assert (root / "docs" / "decisions" / "README.md").is_file()
+    assert [f.code for f in cd.run(root) if "api-surface" in f.message] == ["W007"]
+
+
+def test_a_hand_written_decisions_readme_does_not_end_a_lite_bootstrap(tmp_path):
+    root = make_lite(tmp_path)
+    (root / "docs" / "decisions" / "README.md").write_text("# Decisions\nOurs, written by hand.\n", encoding="utf-8")
+    assert [f.code for f in cd.run(root) if "api-surface" in f.message] == ["W007"]
+
+
+def test_a_project_made_from_the_lite_templates_lints_clean(tmp_path):
+    """The lite procedure end to end: the two lite templates with their tokens filled, the files
+    the tiers reference says a lite project gets, `--fix`, then a clean lint."""
+    templates = CHECK.parents[1] / "assets" / "templates"
+
+    def filled(name: str) -> str:
+        text = (templates / name).read_text(encoding="utf-8")
+        text = text.replace("{{commands}}", "- `python tools/check_docs.py --root .`")
+        text = text.replace("One line per top-level entry; cite `docs/design.md §N`.", "- `docs/` — the design (`docs/design.md §1`).")
+        return re.sub(r"\{\{[^}]+\}\}", "a thing", text).replace("- ...\n", "")
+
+    root = tmp_path / "lite"
+    (root / "docs" / "decisions").mkdir(parents=True)
+    (root / "tools").mkdir()
+    shutil.copy(CHECK, root / "tools" / "check_docs.py")
+    (root / "AGENTS.md").write_text(filled("AGENTS-lite.md"), encoding="utf-8")
+    (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+    (root / "docs" / "roadmap.md").write_text(filled("roadmap-lite.md"), encoding="utf-8")
+    (root / "docs" / "design.md").write_text(
+        "# Design\n**Project:** F  **Status:** draft  **Audience:** t\nRelated: `OPEN-QUESTIONS.md`\n\n---\n\n"
+        "## 1. What it is\nA thing.\n\n## Changelog\n- written\n", encoding="utf-8")
+    (root / "tools" / "templates").mkdir()
+    shutil.copy(templates / "adr.md", root / "tools" / "templates" / "adr.md")
+    (root / "docs" / "OPEN-QUESTIONS.md").write_text((templates / "OPEN-QUESTIONS.md").read_text(encoding="utf-8"), encoding="utf-8")
+    (root / "docs" / "decisions" / "AGENTS.md").write_text(filled("decisions-AGENTS.md"), encoding="utf-8")
+    (root / "docs" / ".check_docs.toml").write_text('tier = "lite"\n', encoding="utf-8")
+    r = subprocess.run([_sys.executable, str(root / "tools" / "check_docs.py"), "--root", str(root), "--fix"],
+                       capture_output=True, text=True)
+    assert (root / "docs" / "decisions" / "README.md").is_file(), r.stdout
+    assert not (root / "docs" / "CURRENT.md").exists()
+    found = cd.run(root)
+    assert [f for f in found if f.code.startswith("E")] == [], found
+    assert not any(f.code == "W007" for f in found), found

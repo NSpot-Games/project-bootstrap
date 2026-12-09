@@ -33,6 +33,8 @@ These files are copied into a new project during bootstrap and every double-brac
 
 A template file has no `{{` left when copied into a project; the linter's E005 check enforces this. A line written as an instruction ("one line per top-level entry", "note what is test-first") is likewise replaced by the content it asks for.
 
+`AGENTS-lite.md` and `roadmap-lite.md` are the lite tier's forms of `AGENTS.md` and `roadmap.md`: a lite project gets those two in place of the standard ones (the lite procedure in the tiers reference).
+
 Three files here are not filled in but copied as they are: `check_docs.toml` becomes
 `<project>/docs/.check_docs.toml` (every linter key, commented), `gitattributes` becomes
 `<project>/.gitattributes`, and the object templates `plan.md`, `plan-lite.md`, `milestone.md`, `adr.md` and

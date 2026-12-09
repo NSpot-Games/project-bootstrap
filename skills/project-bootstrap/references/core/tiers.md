@@ -15,9 +15,9 @@ The linter runs at every tier (`tools/check_docs.py`); what it checks scales wit
 
 ## 2. Lite in detail
 
-Lite carries three files: `<project>/AGENTS.md`, a single `<project>/docs/design.md`, and `<project>/docs/decisions/` for ADRs. Layered on top is `<project>/docs/roadmap.md`, which — uniquely at this tier — carries checkboxes directly on its milestone entries: there is no separate `<project>/docs/milestones/` directory, because the roadmap *is* the milestone. This fits a solo project with one phase and under ten features, where a full `<project>/docs/plans/` tree and generated indexes would be more process than the work needs.
+Lite carries three files: `<project>/AGENTS.md` (from `assets/templates/AGENTS-lite.md`), a single `<project>/docs/design.md`, and `<project>/docs/decisions/` for ADRs, beside the linter under `<project>/tools/`, its config, and `<project>/docs/OPEN-QUESTIONS.md`. Layered on top is `<project>/docs/roadmap.md`, written from `assets/templates/roadmap-lite.md`, which — uniquely at this tier — carries checkboxes directly under its one phase: there is no separate `<project>/docs/milestones/` directory, because the roadmap *is* the milestone. This fits a solo project with one phase and under ten features, where a full `<project>/docs/plans/` tree and generated indexes would be more process than the work needs.
 
-At this tier the linter runs `E001`, `E002`, `E004`, and `E005`, and generates the decisions index only — it skips milestone and plan checks entirely, since there is nothing at those layers to check. A project is auto-detected as `lite` when `<project>/docs/milestones/` is absent (`tools/check_docs.py`, the `tier` key in `<project>/docs/.check_docs.toml`).
+At this tier the linter runs `E001`, `E002`, `E004`, and `E005`, and generates the decisions index only — it skips milestone and plan checks entirely, since there is nothing at those layers to check. A project is auto-detected as `lite` when `<project>/docs/milestones/` is absent (`tools/check_docs.py`, the `tier` key in `<project>/docs/.check_docs.toml`). A lite project never gets `<project>/docs/CURRENT.md`, so the generated decisions index is what marks its bootstrap as over: until `--fix` has written `<project>/docs/decisions/README.md`, a citation to a file not yet written is `W007`, and the Stop hook does not block; after it, the same citation is `E001`. The procedure for bootstrapping at this tier is `§6`. Neither the tracker mirror nor the project-build skill works at lite: both read milestone files.
 
 ## 3. Standard in detail
 
@@ -34,3 +34,38 @@ The linter runs every standard-tier check at full, plus the phase rules (`E016`:
 Lite promotes to standard when the roadmap passes ten features, or when a second person or agent joins the project — either one means the informal roadmap-as-milestone stops being enough to coordinate on. Standard promotes to full when a second phase is planned, or when one of the profile's optional docs becomes load-bearing rather than aspirational.
 
 Promotion is one feature, not a rewrite: run the relevant templates to generate the files the new tier adds, move the existing checkboxes into their proper home (lite's roadmap checkboxes into real milestone files, for example), and run `python tools/check_docs.py --fix` to regenerate the indexes and confirm nothing the new tier expects is missing.
+
+## 6. Bootstrapping at lite
+
+The bootstrap procedure (`SKILL.md §1` through `§3`) runs as written with the differences below, and these five steps replace its generation and first session.
+
+1. **One design doc.** `<project>/docs/design.md`, in one session behind one gate: the profile's
+   primary design doc, with the data model and the architecture as numbered sections of it and
+   the Decisions section and open-questions pointer of `SKILL.md §3`, part (b) at its end. The example instance is
+   still written in that session. Whatever else the profile lists at bootstrap becomes a section
+   here or waits for promotion.
+2. **The roadmap carries the checkboxes.** Write `<project>/docs/roadmap.md` from
+   `assets/templates/roadmap-lite.md`: one phase, its measurable exit, and one checkbox line per
+   feature, ordered so the first can start at once. No milestone IDs and no sketches. The gate
+   is the roadmap's (`SKILL.md §3`, part (c)); the pin in `<project>/docs/.check_docs.toml`, where there is one, stays `lite`.
+3. **Generation.** Copy `assets/templates/AGENTS-lite.md` to `<project>/AGENTS.md` and
+   `assets/templates/CLAUDE.md` beside it, `scripts/check_docs.py` to
+   `<project>/tools/check_docs.py`, `assets/templates/check_docs.toml` to
+   `<project>/docs/.check_docs.toml` with the tier pinned `lite`, `assets/templates/adr.md` to
+   `<project>/tools/templates/adr.md` and `assets/templates/decisions-AGENTS.md` to
+   `<project>/docs/decisions/AGENTS.md`. Then the generation steps of `SKILL.md §4`: 2a (line endings, ignores), 3 (tokens,
+   an existing README or `AGENTS.md`) and 4a (the ADR backfill) as written. Nothing else is
+   generated: no docs map, workflow file, glossary, milestone files, plans or evidence folder.
+   `<project>/docs/OPEN-QUESTIONS.md` is always there, since the agent instructions and the
+   roadmap both send questions to it: copy `assets/templates/OPEN-QUESTIONS.md` if no question
+   has arisen yet, and have each row's *Blocks* name the roadmap line it blocks.
+4. **Lint.** From the project root, `python tools/check_docs.py --root . --fix`. At lite it
+   writes one file, `<project>/docs/decisions/README.md`, and that file is what tells the linter
+   and the Stop hook that generation has run: from then on a citation to a missing file is an
+   error, not `W007`.
+5. **End.** Commit, and end with the review-gate line for `<project>/AGENTS.md` and the roadmap,
+   the Stop hook question of `SKILL.md §4` step 2, and the ADRs awaiting acceptance. Offer neither the
+   tracker nor the project-build skill: both need milestone files. On the user's reply, open the
+   pull request (`SKILL.md §1a`) and end with the session report, naming the roadmap's first unticked line
+   as what comes next. There is nothing to claim: at lite a feature is done when its line is
+   ticked on its evidence.

@@ -13,7 +13,8 @@ export const meta = {
 //   recheck                                    '' on the first close; on the second, what was reopened and fixed, to be checked again
 //   rules, trailer                             the project's own rules as text; the last line of commit messages; or ''
 //   models                                     { close }; absent means the lead's model
-// Returns { milestone, stoppedAt, reason, close }. stoppedAt: null (closed), 'reopen', 'stopped' or 'arguments'.
+// Returns { milestone, stoppedAt, reason, close }. stoppedAt: null (closed), 'reopen', 'stopped', 'arguments',
+//   or 'close' when the agent returned nothing (the close died: run it again from the start).
 const a = args || {}
 const models = a.models || {}
 function opts(o) {
