@@ -1,7 +1,7 @@
 {
   "name": "project-bootstrap",
   "displayName": "Project Bootstrap",
-  "version": "2.20.1",
+  "version": "2.21.0",
   "description": "Three skills for agent-driven projects: idea-to-design turns a raw idea into a design in docs/vision; project-bootstrap turns a design into docs-as-contract — design docs, milestones, plans, ADRs, and a linter that keeps them true; project-build builds the project a milestone at a time with multi-agent workflow runs.",
   "author": { "name": "NSpotGames", "url": "https://github.com/NSpot-Games" },
   "homepage": "https://github.com/NSpot-Games/project-bootstrap",

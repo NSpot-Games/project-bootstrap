@@ -48,12 +48,71 @@ A repository with no code but with documents already in it — vision notes, res
 
 Docs-first replaces the brainstorm (C1) with a reconciliation pass and adds a classification step before it; everything from C2 on is greenfield's.
 
-**1. Inventory and classify.** Read every existing document and classify each file or folder as one of three: *contract* — it describes what will be built and becomes, or feeds, one of the profile's design docs; *history* — a dated record of thinking (a vision note, a journal, a research write-up), kept as written, never edited, cited as history; *external reference* — material from outside the project (a standard, a vendor doc, a paper). Research write-ups are history. Hold the classification in the scratch list; at generation it is written into `<project>/DOCS.md §1`, one line per file, with the class the bootstrap gave it and the design doc that supersedes it. A contract is frozen the day its design doc is written and keeps the class *contract* on its line, so a reader knows which notes the design docs came from; a contract for a later phase is superseded by nothing yet, and its line names the phase.
+A docs-first run reads this section in full at classification, before its first commit:
+steps 1, 2 and 5 act in that commit.
 
-**2. Rename and relink first.** If any file will be renamed or moved to fit the naming convention decided in C0, do every rename and fix every inbound link in one commit before any design doc is written. History lives under `<project>/docs/history/` unless it already has a folder of its own; a plain-text mention of a moved file is an inbound link and becomes a citation. A design doc that cites a path which then moves is a broken citation on day one.
+1. **Inventory and classify** every existing document as *contract* (it becomes, or feeds, a
+   design doc), *history* (a dated record of thinking: vision notes, journals, research;
+   frozen, never edited, cited as history), or *external reference* (someone else's material).
+   A pre-existing README is none of these: it is merged at `SKILL.md §4` step 3. Research is history. A
+   contract stays *contract* on its map line after its design doc supersedes it; one whose
+   design docs belong to a later phase is superseded by nothing yet, and the line names the
+   phase. Hold the classification in the scratch list; it is written into `<project>/DOCS.md §1`
+   at `SKILL.md §4` step 3a, in these three classes and no other.
+2. **Fix names and inbound links first**, in one commit, if any file will be renamed or moved,
+   so no later doc cites a path that then changes. History goes under `<project>/docs/history/`
+   unless it already has a folder of its own, keeping each file's name unless it breaks the
+   naming convention, in which case a kebab-case name for what the file is
+   (`<project>/docs/history/first-conversations.md`, `<project>/docs/history/market-notes.md`),
+   never a date prefix. A renamed file keeps its title even when the title repeats the old
+   number: history is relinked, never edited. A plain-text mention of a moved file counts as an
+   inbound link: relink it as a citation; the words around it may change only as far as the
+   citation needs (a number becomes a path), never the sentence. This commit is the first on the
+   bootstrap branch, carries the starting-SHA subject (`SKILL.md §1a`) and the linter config of step 5, and
+   may share a session with step 3, since it writes no design doc.
+3. **Reconcile instead of brainstorming from blank.** C1 becomes a reconciliation pass over the
+   history: the decisions already taken (with their dates — an undated note's decisions take the
+   note's commit date), the questions still open, and every contradiction between documents.
+   Each contradiction is a decision the user makes before the design doc that depends on it is
+   written; put them to the user one per message, hardest constraint first, as C1 would, unless
+   the user batches. When the user takes your recommendation on a contradiction, the result is
+   an *owner* decision, not a recommendation; a contradiction settled before `<project>/docs/OPEN-QUESTIONS.md` exists needs
+   no row. With no contradictions, lead with C1's hardest technical constraint. Settle the stack here too, as `SKILL.md §3`(a) says.
+4. **Derive, and say what supersedes what.** Each design doc is derived from the history with
+   citations back to it, and its first paragraph states what it supersedes ("supersedes
+   `<project>/docs/history/<file>.md` for <topic>"). History is never edited to match.
+5. **Keep the linter off frozen prose.** History folders go into `citation_exclude` in
+   `<project>/docs/.check_docs.toml`, written in the relink commit with the tier pinned
+   `minimal` (`SKILL.md §1a`), so an anchor that no longer resolves in a dated note never forces a rewrite
+   of the record. A folder that mixes contract and history is excluded whole. The questions the
+   reconciliation leaves open go into `<project>/docs/OPEN-QUESTIONS.md` in the same commit or
+   the next; the rule that the file travels with a design doc (`SKILL.md §3`(b)) applies once there is one.
 
-**3. Reconcile.** Instead of brainstorming from blank, read the history for three things and write them into the scratch list: the decisions already taken, each with its date (an undated note's decisions take the note's commit date) and the file that records it; the questions the history leaves open; and every contradiction between documents — two notes that disagree about the same thing. Each contradiction is a decision the user has to make before the design doc that depends on it is written, so put the contradictions to the user first, starting with the one that shapes the architecture most, exactly as C1 pushes on the hardest technical constraint first. Decisions already taken become ADRs at generation (`§2`, step 4, the same backfill brownfield does), dated as they were decided.
+Three things the steps rest on:
 
-**4. Derive the design docs.** Write the profile's docs as C2 through C7 describe, one per session, each derived from the history with citations back to the notes it came from. Each design doc's first paragraph states what it supersedes ("supersedes `<project>/docs/vision/<file>.md` for <topic>"); from then on the design doc is the contract and the note is the record of how it was reached. History is never edited to agree with the design doc; where they differ, the difference is a decision, recorded in the design doc's changelog and, if hard to reverse, an ADR.
+- Decisions already taken become ADRs at generation (`§2`, step 4, the same backfill brownfield
+  does), dated as they were decided.
+- The tier stays pinned `minimal` until the roadmap exists, `lite` from then, and the chosen
+  tier at generation, so the read-only lint after every commit reports only what the bootstrap
+  wrote. A dated note may cite a section since renumbered or a file since moved; the note is
+  right for its date, and the linter must not pressure anyone into rewriting it.
+- Where a design doc and the history differ, the difference is a decision, recorded in the
+  design doc's changelog and, if hard to reverse, an ADR.
 
-**5. Keep the linter off frozen prose.** Add the history folders to `citation_exclude` in `<project>/docs/.check_docs.toml` in the rename-and-relink commit, with the tier pinned `minimal` until the roadmap exists (`lite` from then, the chosen tier at generation), so the read-only lint after every commit reports only what the bootstrap wrote. A dated note may cite a section that has since been renumbered or a file that has since moved; the note is right for its date, and the linter must not pressure anyone into rewriting it.
+Then continue with `SKILL.md §3`(b): the profile's design docs, one per session, each behind its
+gate.
+
+**When the documents are a design from the idea-to-design skill** — a vision folder whose README
+carries a hook, a purpose, pillars, a decided table, a still-to-design table, a verdict and a
+"Parked for later" list — read each part for what it is, and say so in the announcement:
+
+| In the vision folder | Here |
+|---|---|
+| The README and the area files | *contract*: they feed the design docs, which supersede them |
+| The alternatives file | *history*: cited for why an option was not taken, never edited |
+| Hook and purpose | the opening of the primary design doc |
+| Pillars | carried into the primary design doc word for word; each is proposed as a non-negotiable rule at generation |
+| The decided table | step 3's decisions already taken: *owner*, dated by the commit that recorded each |
+| Still-to-design rows marked open | rows in `<project>/docs/OPEN-QUESTIONS.md`; a row that could change a decided rule is asked in step 3 |
+| "Parked for later" | the agenda for settling the stack in step 3: each parked question is put to the user there |
+| The verdict | its riskiest assumption and smallest version are proposed as M0's goal and exit at the roadmap gate; a verdict of "rework the hook" is put to the user before C0's second question |
