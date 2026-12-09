@@ -58,7 +58,7 @@ idea in one page and follow `skills/project-bootstrap/references/core/adoption.m
 
 **Building a bootstrapped project.** Tell your agent to build the project, or its next
 milestone. `project-build` runs one milestone per run as three sittings in separate contexts, so
-that nobody marks their own work: a fresh agent grounds the milestone and writes every feature's
+that the plan, the code and the verdict on the milestone come from different agents: a fresh agent grounds the milestone and writes every feature's
 plan, which other agents review; your session leads workflow runs in which other agents write
 the code and review each feature's diff; a fresh agent that implemented nothing closes the
 milestone against its exit. Checking is lean by default: a task's writer runs its check, a second

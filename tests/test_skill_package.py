@@ -575,6 +575,17 @@ def test_lean_task_is_one_writer_and_passes_on_its_own_reported_check():
     assert out["result"]["stoppedAt"] is None
     assert out["calls"] == ["M0-01 T1 write", "M0-01 review"], "no checker, no lead re-run inside the script"
     assert out["result"]["results"][0]["passed"] is True and out["result"]["results"][0]["checks"] == []
+    reported = out["result"]["results"][0]["work"]["verification"]
+    assert reported == [{"command": "pytest", "summaryLine": "3 passed", "asExpected": True}], "what the lead ticks on"
+
+
+@needs_node
+def test_a_tests_stage_is_not_judged_by_the_lean_rule():
+    stages = [{"id": "T1", "role": "tests", "check": False, "task": "the tests"},
+              {"id": "T1", "role": "tests-check", "check": False, "task": "the tests"},
+              {"id": "T2", "role": "code", "check": True, "task": "the code"}]
+    out = _mock("feature.js", "lean-red", {**FEATURE_ARGS, "stages": stages, "maxAgents": 10})
+    assert out["result"]["stoppedAt"] is None, "tests that fail before the code exists are as the plan wants them"
 
 
 @needs_node

@@ -154,7 +154,7 @@ for (const st of (a.stages || [])) {
   if (!st.check) {
     // No checker follows: the writer's own report is the evidence the lead ticks on.
     const ran = work.verification || []
-    const off = ran.find(v => v && v.asExpected === false)
+    const off = alone && ran.find(v => v && v.asExpected === false)
     if (off) return stop(st.id, `the writer's own check did not come out as expected: ${off.command}: ${off.summaryLine}`, results)
     if (alone && !ran.length) return stop(st.id, 'no checker follows this task and its writer reported no check', results)
     entry.passed = true

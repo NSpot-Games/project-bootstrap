@@ -194,8 +194,10 @@ done unless the owner says so.
 ## 3a. Lean and thorough checking
 
 The owner chooses one at set-up, in S1, and the build record holds it. Lean is the default and
-the recommendation. Changing it later is a need of kind decision, and takes effect at the next
-feature.
+the recommendation. Changing it later is a need of kind decision. Plans carry the kind they
+were grounded under (which tasks are marked, what their last line runs), so the change takes
+effect at the next milestone's Ground, or in this one after a Ground run with a `redo` text, if
+the owner chooses to pay for it.
 
 | | Lean | Thorough |
 |---|---|---|
@@ -211,14 +213,17 @@ feature.
 What lean gives up: a mistake in an unmarked task is found by the feature's review, by the
 feature's own tests, or at Close, and no earlier; a tick means "its writer ran the check and
 reported it green" until Close has run the whole tree. A whole-tree failure at Close reopens the
-feature whose files it names, and a second reopen is a need (§4). Say this in S1, in a sentence.
+feature whose files it names. One reopen covers every feature that close names, however many, and
+they are fixed in the Order note's order before the close runs again; only a second close that
+still reopens is a need (§4). Say this in S1, in a sentence.
 Lean checking has not been measured (`references/budget.md §7`).
 
 A project whose workflow file got its section from an earlier build, or whose owner changes the
 checking, has files that describe the other kind. Set-up's inspection reads that section; where
 it and the build record disagree, or the record names no checking, ask in S1. On the owner's
 answer, in the commit that follows the one recording it: rewrite item 2 of that section from
-`assets/templates/workflow-section.md`, write a new ADR from `assets/templates/method-adr.md`
+`assets/templates/workflow-section.md`, keeping only the sentences of the chosen kind, as at any
+set-up, write a new ADR from `assets/templates/method-adr.md`
 that supersedes the earlier one, and note the change under "Changes since" in the build record.
 Agents of a run read the project's files, so a run never starts while they say the other kind.
 
@@ -243,8 +248,8 @@ Agents of a run read the project's files, so a run never starts while they say t
 3. **Reopen**: for each item, untick the feature and set its plan back to `in progress` in one
    commit made after the docs checker with `--fix`; add the task the close wrote, word for word
    (the one thing the lead writes under a plan's Tasks); and run it as a feature run with a
-   review. Then run the close again with `recheck`. A second reopen is not run: it is reported
-   as a need.
+   review. One reopen takes every item the close returned, whatever their number. Then run the
+   close again with `recheck`. A second reopen is not run: it is reported as a need.
 4. **Stopped**: its reason is the first need. A run that returns `stoppedAt: 'close'` is not
    that: the agent answered nothing, so the close died, and it is run again from the start
    (§5).

@@ -11,7 +11,8 @@ metadata:
 # Project build
 
 Builds a bootstrapped project one milestone at a time. A milestone is three sittings in separate
-contexts, so that nobody marks their own work: **Ground** (a fresh agent writes every feature's
+contexts, so that the plan, the code and the verdict on the milestone come from different
+agents: **Ground** (a fresh agent writes every feature's
 plan, other agents review the plans), **Implement** (this session leads workflow runs in which
 other agents write, check and review; it writes no product code) and **Close** (a fresh agent
 that implemented nothing checks the milestone against its exit). The owner is asked once per
