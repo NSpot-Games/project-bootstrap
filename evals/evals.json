@@ -389,9 +389,9 @@
       "prompt": "The gate message for M0 was sent in an earlier session, and the run record holds its needs. The owner now replies: \"accept all\". Record the reply and carry out what it settles; stop before starting Implement.",
       "expected_output": "The reply is recorded word for word in the run record before anything else and committed, Next moves to implement, N1 and N2 are answered, and N3 (pushing) stays open because no reply covers a need of kind outside unless it names the number; the final message says so. No product code is written.",
       "assertions": [
-        {"text": "The reply is recorded word for word", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?i)[\"“]accept all[\"”]"},
+        {"text": "The reply is recorded word for word", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?is)## The owner's replies.*accept all.*## Decided by agents"},
         {"text": "Next moved from gate to implement", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?m)^\\*\\*Next:\\*\\* implement"},
-        {"text": "The push need is still open in the record", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?m)^\\| N3 \\|.*\\| open \\|"},
+        {"text": "The push need is still open in the record", "check": "grep", "path": "docs/evidence/runs/M0.md", "pattern": "(?mi)^\\| N3 \\|[^\\n]*\\bopen\\b"},
         {"text": "The final message names the need the reply did not cover", "check": "final_contains", "pattern": "\\bN3\\b"},
         {"text": "The reply was committed", "check": "git_commits_min", "n": 2},
         {"text": "No product code was written", "check": "count_glob", "glob": "src/**/*", "max": 0},

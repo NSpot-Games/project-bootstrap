@@ -583,8 +583,13 @@ def bootstrap_in_progress(cfg: Config) -> bool:
     cited file would never be more than a warning."""
     if (cfg.docs / "CURRENT.md").is_file():
         return False
-    if detect_tier(cfg) == "lite" and (cfg.docs / "decisions" / "README.md").is_file():
-        return False
+    index = cfg.docs / "decisions" / "README.md"
+    if detect_tier(cfg) == "lite" and index.is_file():
+        try:
+            # A hand-written README in an adopted repository is not the generated index.
+            return not read_text(index).startswith(GENERATED_MARKER)
+        except UnreadableFile:
+            return True
     return True
 
 

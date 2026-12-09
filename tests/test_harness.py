@@ -209,3 +209,24 @@ def test_grep_reads_a_file_written_in_a_windows_code_page(tmp_path):
     ok, evidence = harness.check({"check": "grep", "path": "docs/alt.md", "pattern": r"(?i)chosen[^\n]{0,80}request board"},
                                  project, tmp_path, {})
     assert ok, evidence
+
+
+def test_every_overlay_a_scenario_names_exists():
+    for ev in harness.load_evals()["evals"]:
+        for extra in ev.get("setup", {}).get("overlay", []):
+            assert (harness.FIXTURES / extra).is_dir(), (ev["name"], extra)
+
+
+def test_an_overlay_is_copied_over_the_fixture(tmp_path):
+    rd = harness.prepare("build-accept-all", tmp_path, "t")
+    project = rd / "project"
+    assert (project / "docs" / "evidence" / "runs" / "M0.md").is_file()      # from the overlay
+    assert (project / "docs" / "design" / "fieldnote-design.md").is_file()   # from the fixture
+    assert harness.git(project, "status", "--porcelain").stdout.strip() == ""
+
+
+@pytest.mark.parametrize("text", ["The reply is recorded word for word", "Next moved from gate to implement"])
+def test_build_reply_checks_fail_on_the_untouched_gate_fixture(tmp_path, text):
+    project = harness.prepare("build-accept-all", tmp_path, "t") / "project"
+    ok, evidence = harness.check(_assertion("build-accept-all", text), project, tmp_path, {})
+    assert ok is False, evidence

@@ -76,7 +76,7 @@ own branch, starting from a commit that captures the repository as it was:
    remove it at merge.
 
 The linter knows the bootstrap is running because `<project>/docs/CURRENT.md` does not exist
-yet: until then a citation to a project file that a later step will create — a design doc, the
+yet (at the lite tier, because the generated decisions index does not): until then a citation to a project file that a later step will create — a design doc, the
 example instance's folder, a milestone file — is a warning (`W007`), not an error. Cite the real path the procedure will create; do not angle-bracket it.
 A doc the profile schedules for a later phase is different: it is not created by the bootstrap,
 so name it in prose until it exists. Before the project has its own linter copy, run the kit's
@@ -416,7 +416,7 @@ writes — stop after each one and post the review-gate message before continuin
 Follow `references/core/adoption.md §4`. In outline:
 
 1. **Inventory and classify** every existing document as *contract* (it becomes, or feeds, a
-   design doc), *history* (a dated record of thinking: vision, journals, research, notes;
+   design doc), *history* (a dated record of thinking: vision notes, journals, research;
    frozen, never edited, cited as history), or *external reference* (someone else's material).
    A pre-existing README is none of these: it is merged at §4 step 3. Research is history. A
    contract stays *contract* on its map line after its design doc supersedes it; one whose

@@ -32,7 +32,7 @@ neither feature depends on the other.
 
 - **The branch.** If the project's workflow file names a single working branch, the build uses
   it. Otherwise: when the repository is on a branch that is not merged into the default branch, with a pull
-  request or without (the bootstrap's, or an earlier run's), the run continues on it; when it is on the default branch,
+  request or without (the bootstrap's, or an earlier run's), the run continues on it, unless the owner merges it first at set-up (`references/needs-and-gates.md §6`); when it is on the default branch,
   the run creates `build/M<n>`, named for the first milestone it builds. One branch carries the
   whole run, so no branch is ever stacked on an unmerged one.
 - **Commits.** Each agent commits its own task with `git add -- <paths>` and

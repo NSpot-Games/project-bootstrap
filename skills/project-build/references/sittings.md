@@ -59,7 +59,10 @@ Done once per project, and its inspection repeated at the start of every run.
    after Ground, before any of Implement's or Close's tokens are spent.
 4. **The branch.** Put the tree on the run's branch as `references/order-and-parallel.md §2`
    gives it, creating `build/M<n>` when the repository is on the default branch. No commit of a
-   build is made on the default branch.
+   build is made on the default branch. When the owner answers S6 by merging the open pull
+   request first, wait for their word that it is merged, then fetch, switch to the default
+   branch, bring it up to date, and create `build/M<n>` from it; the build record's Branch line
+   says what it was cut from.
 5. **Write the method into the project**, on the yes to S4, as one commit, "build: how a
    milestone is built". On a no the build does not start: every agent of a run reads the
    project's own files, and the run records need the checker's exclusions; say that and stop.

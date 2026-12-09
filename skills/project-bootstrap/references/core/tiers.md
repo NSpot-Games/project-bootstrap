@@ -15,7 +15,7 @@ The linter runs at every tier (`tools/check_docs.py`); what it checks scales wit
 
 ## 2. Lite in detail
 
-Lite carries three files: `<project>/AGENTS.md` (from `assets/templates/AGENTS-lite.md`), a single `<project>/docs/design.md`, and `<project>/docs/decisions/` for ADRs, beside the linter under `<project>/tools/`, its config, and `<project>/docs/OPEN-QUESTIONS.md` while a question is open. Layered on top is `<project>/docs/roadmap.md`, written from `assets/templates/roadmap-lite.md`, which — uniquely at this tier — carries checkboxes directly under its one phase: there is no separate `<project>/docs/milestones/` directory, because the roadmap *is* the milestone. This fits a solo project with one phase and under ten features, where a full `<project>/docs/plans/` tree and generated indexes would be more process than the work needs.
+Lite carries three files: `<project>/AGENTS.md` (from `assets/templates/AGENTS-lite.md`), a single `<project>/docs/design.md`, and `<project>/docs/decisions/` for ADRs, beside the linter under `<project>/tools/`, its config, and `<project>/docs/OPEN-QUESTIONS.md`. Layered on top is `<project>/docs/roadmap.md`, written from `assets/templates/roadmap-lite.md`, which — uniquely at this tier — carries checkboxes directly under its one phase: there is no separate `<project>/docs/milestones/` directory, because the roadmap *is* the milestone. This fits a solo project with one phase and under ten features, where a full `<project>/docs/plans/` tree and generated indexes would be more process than the work needs.
 
 At this tier the linter runs `E001`, `E002`, `E004`, and `E005`, and generates the decisions index only — it skips milestone and plan checks entirely, since there is nothing at those layers to check. A project is auto-detected as `lite` when `<project>/docs/milestones/` is absent (`tools/check_docs.py`, the `tier` key in `<project>/docs/.check_docs.toml`). A lite project never gets `<project>/docs/CURRENT.md`, so the generated decisions index is what marks its bootstrap as over: until `--fix` has written `<project>/docs/decisions/README.md`, a citation to a file not yet written is `W007`, and the Stop hook does not block; after it, the same citation is `E001`. The procedure for bootstrapping at this tier is `§6`. Neither the tracker mirror nor the project-build skill works at lite: both read milestone files.
 
@@ -56,8 +56,9 @@ The bootstrap procedure (`SKILL.md §1` through `§3`) runs as written with the 
    `<project>/docs/decisions/AGENTS.md`. Then the generation steps of `SKILL.md §4`: 2a (line endings, ignores), 3 (tokens,
    an existing README or `AGENTS.md`) and 4a (the ADR backfill) as written. Nothing else is
    generated: no docs map, workflow file, glossary, milestone files, plans or evidence folder.
-   `<project>/docs/OPEN-QUESTIONS.md` stays if it has rows, each row's *Blocks* naming the
-   roadmap line it blocks.
+   `<project>/docs/OPEN-QUESTIONS.md` is always there, since the agent instructions and the
+   roadmap both send questions to it: copy `assets/templates/OPEN-QUESTIONS.md` if no question
+   has arisen yet, and have each row's *Blocks* name the roadmap line it blocks.
 4. **Lint.** From the project root, `python tools/check_docs.py --root . --fix`. At lite it
    writes one file, `<project>/docs/decisions/README.md`, and that file is what tells the linter
    and the Stop hook that generation has run: from then on a citation to a missing file is an

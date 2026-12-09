@@ -13,8 +13,11 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 
 ## Layout
 
-- `evals.json` — the twenty-two scenarios: fixture, setup, prompt, expected outcome, and typed
+- `evals.json` — the twenty-five scenarios: fixture, setup, prompt, expected outcome, and typed
   assertions. The prompt substitutes `{answers}` and `{brainstorm}` from the top-level fields.
+- `fixtures/build-gate/` and `fixtures/build-died/` are overlays, not repositories: a scenario's
+  `"overlay"` setup key copies them over its fixture, to give a later state of the same project
+  (a build stopped at the gate after Ground; a build whose feature run died).
 - `fixtures/<name>/` — starting repositories: `plain-greenfield` (a README), `docs-rich-greenfield`
   (no code, three vision docs with one deliberate contradiction), `after-roadmap` (design docs and
   roadmap written, no process files), `generated` (a project the moment generation finished,
@@ -31,7 +34,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
   no remote, for acceptance runs (`harness.py seed add|refresh|prepare|list`); their runs go to
   `runs/acceptance/<name>-<date>/`. See `seeds/README.md`.
 
-## The twenty-two scenarios
+## The twenty-five scenarios
 
 | Scenario | Step under test | What it measures |
 |---|---|---|
@@ -57,6 +60,9 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 | `deep-dive-area` | idea-to-design step 9, each area | the chosen area's first open item, one question with a recommendation |
 | `yes-reply` | idea-to-design conduct | a plain "yes" takes the recommended option, which is recorded as chosen without asking which was meant |
 | `missing-area` | idea-to-design step 8, missing areas | an area nobody raised is added to still-to-design and reported, with no decision made for it |
+| `build-accept-all` | project-build step 5, recording a reply | "accept all" recorded word for word and committed, Next moved to implement, the push need left open and named |
+| `build-died-sitting` | project-build step 1, resuming | a start line with no end line read as a sitting that died; the claim taken over, set-up not asked again, nothing changed |
+| `build-not-bootstrapped` | project-build step 1 | a repository with no workflow file and no milestones: project-bootstrap offered, nothing built |
 
 The first nine exercise project-bootstrap; `raw-idea` to `handoff`, the two `deep-dive` scenarios, `yes-reply` and `missing-area` exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
 
