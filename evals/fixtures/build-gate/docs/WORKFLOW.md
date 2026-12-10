@@ -69,9 +69,9 @@ of §4. Everything else in this file stands.
 2. **Implement.** The lead session claims each feature as it starts it (§3) and runs it as
    workflow runs of at most four tasks, writers on the faster model. Checking is lean, as the owner chose: a task is written by one agent, who runs its check, and
    the lead ticks it on that reported run; only a task its plan marks **Checked:** yes (money,
-   data loss, concurrency, security, a contract other features build on) is checked by a second
-   agent, and where such a task is test-first its tests are written by one agent, checked by a
-   second and made to pass by a third, who may not edit them. An agent that wrote none of the
+   data loss, concurrency, security) is checked by a second agent; and the tests that pin a
+   contract other features build on are written by one agent, checked by a second, and made to
+   pass by a third, who may not edit them. An agent that wrote none of the
    feature reviews its whole diff, the lead writes no product code, and it alone ticks, writes
    the plan's logs and pushes; while it implements, only it runs
    `python tools/check_docs.py --fix`. A feature is `done` when its review has nothing blocking

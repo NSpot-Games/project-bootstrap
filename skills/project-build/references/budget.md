@@ -51,10 +51,10 @@ Until the project has a run record of its own:
 |---|---|---|
 | A task by a writer and a checker, one after the other | 0.4M a task (measured 0.23M to 0.63M by run; 0.36M over 13 tasks) | 11 a task (147 minutes of runs over 13 tasks) |
 | A test-first pair of plan tasks, the tests and the code that passes them: tests, their checker, code, the code's checker | 0.6M a pair (measured 0.11M to 0.24M a task on a lighter script: no checker after the code, a tests' checker in two features of four, every agent on the faster model; raised for the checkers this script adds) | 10 a pair (78 minutes of runs over 18 tasks on that lighter script; not raised, so expect more) |
-| Under lean checking, a task by its writer alone | 0.2M a task (not measured as such; the nearest reading is 0.11M to 0.24M a task on the reference build's lighter script, every agent on the faster model) | 6 a task (a guess) |
+| Under lean checking, a task by its writer alone | 0.2M a task (not measured apart from the review that shares its run; in the one lean build, §9, three features estimated at this rate used 57%, 100% and 58% of their estimates) | 6 a task (that build: 34 minutes of runs over 7 tasks, reviews included) |
 | The review of a feature's diff | 0.15M a feature (one reading of 0.14M) | 5 (not measured) |
-| Ground, with its review | 0.3M a plan (one trial, §8: 0.94M for three plans) | 15 a plan (that trial: 47 minutes for three plans; as sessions without the review workflow, 33 minutes for 4 plans and 27 for 7) |
-| Close | 0.3M a milestone (a guess: the one close ran as a session and reported no run tokens; the trial of §8, which closed nothing, used 0.15M) | 10 |
+| Ground, with its review | 0.3M a plan (0.94M for three plans in the trial of §8; 0.92M and 0.78M in the builds of §9) | 15 a plan (that trial: 47 minutes for three plans; as sessions without the review workflow, 33 minutes for 4 plans and 27 for 7) |
+| Close | 0.3M a milestone (0.21M and 0.18M in the builds of §9, on a milestone of three small features; before them a guess: the one close ran as a session and reported no run tokens; the trial of §8, which closed nothing, used 0.15M) | 10 |
 
 A feature's estimate is its tasks at those rates plus its review. Under lean checking an
 unmarked task takes the lean row, and a task marked **Checked:** yes the first row or the second
@@ -115,17 +115,19 @@ reached the second milestone's grounding, which is why its ceilings were guesses
 Say so wherever one of these decides something:
 
 - Ground and Close run as workflow agents (the reference build ran each as a session of its own),
-  and at high effort (its sessions ran at a lower one), beyond the single trial of §8;
+  and at high effort (its sessions ran at a lower one), beyond the trial of §8 and the two small
+  builds of §9;
 - the plan review as a workflow (there, a stronger read inside the grounding session), beyond
   that trial;
 - the feature run as shipped, which joins a writer-and-checker loop from the first milestone with
-  the test stages and diff review of the second, beyond that trial;
+  the test stages and diff review of the second, beyond that trial and the builds of §9;
 - a set-up feature run as a workflow (there, the lead wrote it alone in a few minutes, and a
   review followed);
 - the four-task run, the agent cap and the usage threshold, none of which the reference build
   had;
-- lean checking as a whole: no build has run with it. Its rate is a guess, and nobody has seen
-  whether what the close's first whole-tree run finds costs more than the per-task checks saved;
+- lean checking beyond the one small build of §9: no lean build has had a remote, so the saving
+  in pipeline runs is unmeasured; none has had a task marked for money, data, concurrency or
+  security; and none has had a close whose first whole-tree run failed;
 - one message per milestone, with the next Ground run on the close's recommended answers;
 - any milestone whose features wait on the owner's judgement;
 - a project with a tracker, and a project with no remote.
@@ -149,3 +151,24 @@ by a run.
 Against §3, that feature's estimate was 1.15M and 26 minutes, and its ceiling 2.3M: it used 62%
 of the estimate. Three runs are not a basis for changing the rates.
 
+## 9. One lean build and one thorough build
+
+One milestone of the kit's example project, three features, built twice from identical copies
+on 2026-12-09, once under each kind (`evals/lean-vs-thorough-2026-12-09.md` has the table and
+the limits). One run a kind, each with its own Ground, and the thorough build ran every agent on
+the faster model while lean kept the strongest for planning, checking, review and Close: read
+the figures as one reading, not a rate.
+
+| | Lean | Thorough |
+|---|---|---|
+| Ground | 0.92M, 36 minutes: 7 tasks, 1 marked | 0.78M, 24 minutes: 9 tasks, all checked |
+| Implement | 1.42M, 34 minutes, 13 agents, against 2.05M estimated | 2.29M, 28 minutes, 23 agents, against 3.45M estimated |
+| Close | 0.21M, 14 minutes; nothing reopened | 0.18M, 9 minutes; nothing reopened |
+| The milestone | 2.55M | 3.24M |
+
+Neither build had a send-back: thorough's six task checkers passed every task. The stage that
+changed the work was the tests' checker, which rewrote the tests in all four places it ran. Each had one blocking finding, from the review of a feature's
+diff, fixed inside its run. Lean's close ran the first whole-tree check since the first feature
+and found it green. Before the mark was narrowed (`references/sittings.md §3a`), the same lean
+Ground marked seven tasks of nine and estimated 3.05M for Implement where the narrowed rule
+estimated 2.05M.

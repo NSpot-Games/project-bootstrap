@@ -17,9 +17,9 @@ of §4. Everything else in this file stands.
    workflow runs of at most four tasks, writers on the faster model. Checking is
    <lean | thorough>, as the owner chose. Lean: a task is written by one agent, who runs its check, and
    the lead ticks it on that reported run; only a task its plan marks **Checked:** yes (money,
-   data loss, concurrency, security, a contract other features build on) is checked by a second
-   agent, and where such a task is test-first its tests are written by one agent, checked by a
-   second and made to pass by a third, who may not edit them. Thorough: every task is checked
+   data loss, concurrency, security) is checked by a second agent; and the tests that pin a
+   contract other features build on are written by one agent, checked by a second, and made to
+   pass by a third, who may not edit them. Thorough: every task is checked
    that way, and the lead re-runs each check before it ticks. Under both, an agent that wrote
    none of the feature reviews its whole diff, the lead writes no product code, and it alone
    ticks, writes the plan's logs and pushes; while it implements, only it runs
