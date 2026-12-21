@@ -273,3 +273,41 @@ def test_the_prototype_is_short_throwaway_and_ends_in_a_verdict():
     assert "next free ID" in flat
     assert "stop after its close" in flat
     assert "long-term retention" in flat
+
+
+def _project_prototype_rules():
+    text = _text(GAME_TEMPLATES / "workflow-planning.md")
+    return text[text.index("### 11.3 "):text.index("### 11.4 ")]
+
+
+def _assert_verdict_actions(text):
+    bullets = {label.lower(): " ".join(body.split()) for label, body in
+               re.findall(r"^- \*(\w+)\*: (.*?)(?=^- |^\S|\Z)", text, re.M | re.S)}
+    assert list(bullets) == ["continue", "change", "stop"]
+    actions = {"continue": ["the next milestone may start", "promotes the next sketch"],
+               "change": ["next free ID", "corrects the documents", "where one exists, depend on it",
+                          "A verdict follows its close under these same rules"],
+               "stop": ["to `dropped`", "with an ADR that says why", "The prototype milestone stays `done`"]}
+    for label, phrases in actions.items():
+        for phrase in phrases:
+            assert phrase in bullets[label], (label, phrase)
+            assert not any(phrase in body for other, body in bullets.items() if other != label), (label, phrase)
+
+
+def test_each_verdict_has_its_own_action_in_the_kit_and_in_the_project():
+    for text in (_text(GAME_REFS / "prototype.md"), _project_prototype_rules()):
+        _assert_verdict_actions(text)
+    assert "`references/profiles/game/prototype.md`" in _section(_text(GAME_REFS / "planning.md"), 5)
+
+
+def test_the_project_carries_the_rules_for_building_a_prototype():
+    kit, project = _flat(GAME_REFS / "prototype.md"), " ".join(_project_prototype_rules().split())
+    for rule in ("one after another", "drop the goal first", "Never cut the pack",
+                 "Ask when the toys feature closes", "The choice binds the prototype only",
+                 "No credits are spent before the verdict *continue*",
+                 "only when a review approves that part by name", "it never judges whether the game is fun",
+                 "A reached pass line is the recommendation to continue, never the verdict itself",
+                 "The feature that develops the kept toy corrects", "long-term retention",
+                 "The close sets the prototype milestone `done` when its features are ticked and the playtest "
+                 "pack opens; the evidence file lists the verdict and the pass line as not checked yet"):
+        assert rule in kit and rule in project, rule

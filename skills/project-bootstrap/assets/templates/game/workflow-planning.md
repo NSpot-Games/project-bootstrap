@@ -23,19 +23,31 @@ Three: `slice`, `release` and `later`. In a `small` game `slice` and `release` a
 
 `docs/design/production-plan.md` outlines the milestones to the end of the horizon. The roadmap review reads that outline when it promotes a sketch. The roadmap owns the order and the goals: where the two disagree, correct the outline in the same commit.
 
-### 11.3 The prototype's verdict
-A prototype answers one question, against a pass line written before it is built. It is planned feature work, committed under `prototypes/`, and is not a spike. Product code never imports from it.
-The milestone that builds it ends with everything a playtest needs: a build, a link or a file to open, the question, the pass line, and a sheet for what players do. The playtest happens after the milestone's close, so that close records the verdict as not given yet and promotes no sketch.
-Until then a row in `docs/OPEN-QUESTIONS.md` asks for the verdict and blocks the first planning milestone, in the form below. A project that is only a prototype has no such milestone and no row.
+### 11.3 The prototype and its verdict
+A prototype answers one question, against a pass line written before it is built. It is planned feature work, committed under `prototypes/`, and is not a spike. These rules hold for every prototype milestone, a later one that a *change* adds included:
+- **Exit criteria**, in the milestone file: "The owner's verdict on the question <question>, against the pass line <pass line>."
+- **Features:** three to five, built one after another in two to five days: two or three rival toys, each a different answer to the question; the kept toy, with feel; one goal and a five-minute loop; the playtest pack.
+- **When the days run short,** drop the goal first; the loop then joins the kept toy's feature, and three features remain. Never cut the pack.
+- **The toy to keep** is the owner's choice. Ask when the toys feature closes. With no answer when the next feature is to start, keep the one that shows the question best, record that default in `docs/OPEN-QUESTIONS.md`, and leave the others playable.
+- **The core rules:** a toy may depart from them. The feature that develops the kept toy corrects their document in the same commit.
+- **Technology:** whatever is quickest to run and show. Use the game's final engine only when feel, physics or looks are the question. The choice binds the prototype only.
+- **Assets:** placeholder or free, each free one with its row in the register (§11.8). No credits are spent before the verdict *continue*.
+- **Code:** each prototype has its own folder, a later one for the same question too. Its code is throwaway, and product code never imports from it. A part enters the product only when a review approves that part by name; a planned feature then moves it into the product's source. Its rules and data may be kept.
+- **The playtest:** players get the build and no explanation. An agent that plays the prototype can report defects; it never judges whether the game is fun.
+- **What it cannot answer:** long-term retention, the economy, the cost of content, the load on servers. Never cite the verdict as evidence for any of them, and say so in the evidence file beside the verdict.
+
+The playtest pack holds a build, a link or a file that opens without a developer; the question; the pass line; and a sheet with a line for each player: what they tried first, where they got stuck, when they stopped, whether they asked to play again.
+The playtest happens after the milestone's close. The close sets the prototype milestone `done` when its features are ticked and the playtest pack opens; the evidence file lists the verdict and the pass line as not checked yet. It promotes no sketch, and the build stops there.
+Until the verdict a row in `docs/OPEN-QUESTIONS.md` asks for it and blocks the first planning milestone, in the form below. A project that is only a prototype has no such milestone and no row.
 
 | Question | Raised in | Blocks | Owner | Needed by |
 |---|---|---|---|---|
 | What is the prototype's verdict? | `docs/milestones/M0.md` | M1 | the owner | before M1 starts |
 
-The owner gives the verdict. Write it into that milestone's evidence file under the heading "Verdict", with what was seen, and delete the row: the evidence file holds the answer, and *continue* needs no ADR. Then act on it:
+The verdict is always the owner's. A reached pass line is the recommendation to continue, never the verdict itself. When it is not reached, or too few people could play, the owner's own judgement decides. Write the verdict into that milestone's evidence file under the heading "Verdict", with what was seen, and delete the row: the evidence file holds the answer, and *continue* needs no ADR. Then act on it:
 - *continue*: the next milestone may start, and the roadmap review promotes the next sketch. Where the prototype is the whole project, the owner first chooses the larger size to grow to, recorded as an ADR.
-- *change*: add a new prototype milestone with the next free ID, placed next in the roadmap, and make the milestone that follows depend on it. Its first feature corrects the documents the verdict made wrong. It is followed by a verdict in the same way: where a planning milestone waits, a new row in the open questions names the new prototype and blocks that same milestone.
-- *stop*: set the remaining milestones to `dropped`, with an ADR that says why. A dropped sketch keeps its goal, and its line for an undecided exit is deleted.
+- *change*: add a new prototype milestone with the next free ID, placed next in the roadmap, and make the milestone that follows, where one exists, depend on it. Its first feature corrects the documents the verdict made wrong. A verdict follows its close under these same rules: where a planning milestone waits, a new row in the open questions names the new prototype and blocks that same milestone.
+- *stop*: set the remaining milestones to `dropped`, with an ADR that says why. The prototype milestone stays `done`; where no other milestone remains, the ADR is all there is to write. A dropped sketch keeps its goal, and its line for an undecided exit is deleted.
 
 A planning milestone is not grounded until the verdict is *continue*, even when it is already `planned`. No large amount of content is planned before then.
 
