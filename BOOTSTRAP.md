@@ -61,7 +61,9 @@ and Close, including the Close checklist and the two escape hatches named above.
 **Long-horizon rules** (`skills/project-bootstrap/references/core/long-horizon.md`) — a rolling wave keeps only the current and next
 milestone `planned`; everything further out is a one-sentence `sketch` until a phase review
 promotes it. `<project>/docs/CURRENT.md` is generated and held under forty lines so a session's
-read cost never grows with the project's history.
+read cost never grows with the project's history. Full planning, which the `game` profile turns on,
+designs everything in the scope being built before building it, with a playable prototype first
+(`skills/project-bootstrap/references/core/long-horizon.md §1a`).
 
 **Parallel agents** (`skills/project-bootstrap/references/core/parallel-agents.md`) — a feature is claimed by setting its plan
 `in progress` and stamping a session line; four index files are generated, never hand-edited,

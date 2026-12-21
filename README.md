@@ -96,7 +96,7 @@ built-in workflow, so no CI or stored token is needed. It needs the GitHub CLI l
 - `skills/project-bootstrap/SKILL.md` — the guided procedure.
 - `skills/project-bootstrap/references/core/` — document kinds, layers, lifecycle,
   long-horizon rules, parallel agents, tiers, economy, document quality, adoption, lessons.
-- `skills/project-bootstrap/references/profiles/` — seven project profiles and how to pick one.
+- `skills/project-bootstrap/references/profiles/` — eight project profiles and how to pick one.
 - `skills/project-bootstrap/assets/templates/` — the files a project copies in.
 - `skills/project-bootstrap/scripts/` — `check_docs.py` and hook snippets.
 - `tests/` — the linter's test suite and fixture project.

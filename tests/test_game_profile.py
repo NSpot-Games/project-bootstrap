@@ -372,3 +372,39 @@ def test_product_names_live_only_in_the_dated_table():
     for number in (1, 2, 4, 5):
         for name in PRODUCTS:
             assert not re.search(rf"\b{re.escape(name)}\b", _section(technology, number)), (number, name)
+
+
+PROFILE = SKILL_DIR / "references" / "profiles" / "game.md"
+
+
+def test_the_profile_is_short_and_points_at_its_four_references():
+    text = _text(PROFILE)
+    assert len(text.splitlines()) <= 110
+    for name in ("documents", "planning", "prototype", "technology"):
+        assert f"references/profiles/game/{name}.md" in text, name
+
+
+def test_the_profile_gives_every_size_a_tier_an_m0_and_its_documents():
+    text = _text(PROFILE)
+    five, two = _section(text, 5), _section(text, 2)
+    for size in SIZES:
+        assert f"`{size}`" in five and f"`{size}`" in two, size
+    assert "never lite" in five
+    assert "test harness" in five, "M0 when a prototype with a verdict already exists"
+
+
+def test_games_go_to_the_game_profile_and_nobody_is_moved():
+    readme = _text(SKILL_DIR / "references" / "profiles" / "README.md")
+    data = _text(SKILL_DIR / "references" / "profiles" / "data-driven-product.md")
+    assert "`references/profiles/game.md`" in _section(readme, 1)
+    flat = " ".join(data.split())
+    assert "Anything that is played goes to `references/profiles/game.md`" in flat
+    assert "A project already on this profile stays on it" in flat
+    assert "eight project profiles" in _text(ROOT / "README.md")
+
+
+def test_a_game_owns_its_server_and_security_documents():
+    readme = _text(SKILL_DIR / "references" / "profiles" / "README.md")
+    composing = readme[readme.index("## 3a."):readme.index("## 4.")]
+    assert "A `game` project borrows neither" in " ".join(composing.split())
+    assert "The `game` profile also takes a size" in " ".join(_section(readme, 4).split())

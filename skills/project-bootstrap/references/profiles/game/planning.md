@@ -269,4 +269,4 @@ A repository that already holds vision notes or design documents takes the docs-
 A document classed as *contract* that settles its part becomes the design document for it as it is;
 add only the header, the Decisions section and the changelog it lacks, and the owner's answers from
 step 2. When no playable build exists, M0 is still the prototype. When a playable prototype already
-has the owner's verdict, M0 is the test harness instead.
+has the owner's verdict, M0 is the test harness instead (`references/profiles/game.md §5`).

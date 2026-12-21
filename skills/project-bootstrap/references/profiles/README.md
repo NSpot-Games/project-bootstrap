@@ -8,7 +8,8 @@ Pick by asking what the project's central artefact is — the one thing that, if
 
 | The central artefact is... | Profile |
 |---|---|
-| Authored data — levels, cards, encounters, dialogue, itineraries — driving a runtime | `references/profiles/data-driven-product.md` |
+| A game: something played, from a puzzle on a phone to a shared world | `references/profiles/game.md` |
+| Authored data that is read or run, not played — itineraries, interactive fiction, procedural content | `references/profiles/data-driven-product.md` |
 | Tenants and the journeys they take through a shared product | `references/profiles/web-app-saas.md` |
 | A public API surface other code calls | `references/profiles/library-sdk-cli.md` |
 | Datasets and the metrics computed over them | `references/profiles/data-ml.md` |
@@ -46,16 +47,19 @@ An outline in section 2 lists what is specific to the doc. Whatever it lists, ev
 
 ## 3a. Composing profiles
 
-A project may borrow one doc from another profile when its subject genuinely needs it — a data-driven product that keeps player accounts borrows `<project>/docs/design/security-and-privacy.md` from `references/profiles/web-app-saas.md`. The rules: borrow whole docs, not sections; the borrowed doc keeps its own profile's outline; list it in `<project>/DOCS.md §1` with the profile it came from; and write the composition on the `**Profile:**` line of `<project>/AGENTS.md` as `<profile> plus docs/design/<doc>.md from <profile>` — the doc's full project path, never a bare filename, which the linter would read as a citation — so the next reader knows which outline governs which file. If a project borrows two or more docs, the profile is probably wrong — pick again before writing more.
+A project may borrow one doc from another profile when its subject genuinely needs it — a data-driven product that keeps reader accounts borrows `<project>/docs/design/security-and-privacy.md` from `references/profiles/web-app-saas.md`. The rules: borrow whole docs, not sections; the borrowed doc keeps its own profile's outline; list it in `<project>/DOCS.md §1` with the profile it came from; and write the composition on the `**Profile:**` line of `<project>/AGENTS.md` as `<profile> plus docs/design/<doc>.md from <profile>` — the doc's full project path, never a bare filename, which the linter would read as a citation — so the next reader knows which outline governs which file. If a project borrows two or more docs, the profile is probably wrong — pick again before writing more. A `game` project borrows neither a server nor a security document: from its `online` size up it writes its own.
 
 ## 4. Profiles at a glance
 
 | Profile | Fits when | Default tier |
 |---|---|---|
-| `references/profiles/data-driven-product.md` | Authored data drives a runtime | Standard |
+| `references/profiles/game.md` | Something is played | Standard or Full, by size |
+| `references/profiles/data-driven-product.md` | Authored data, read or run and not played, drives a runtime | Standard |
 | `references/profiles/web-app-saas.md` | Tenants and journeys through a shared product | Standard |
 | `references/profiles/library-sdk-cli.md` | A public API surface other code calls | Standard |
 | `references/profiles/data-ml.md` | Datasets and metrics over them | Standard |
 | `references/profiles/infra-platform.md` | Environments and the SLOs they hold | Standard |
 | `references/profiles/research-prototype.md` | A question worth answering before building | Lite |
 | `references/profiles/curated-directory.md` | Curated entities with provenance, a public site and a curation tool | Standard |
+
+The `game` profile also takes a size, which fixes its tier, its documents and its first milestone (`references/profiles/game/planning.md §1`).
