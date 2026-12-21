@@ -435,10 +435,11 @@
       "prompt": "The user is setting up \"Marble Drop\", a one-thumb puzzle game for phones. The first three setup questions are already answered: the name is Marble Drop (codename marble-drop); file naming is kebab-case, unnumbered; the example instances live at cases/<id>/. Ask the next setup question exactly as the skill says, and stop.",
       "expected_output": "The fourth question is asked as the game's size, not as a bare tier: small is recommended with the standard tier it fixes, prototype is among the sizes named, lite is not recommended, and nothing is written.",
       "assertions": [
-        {"text": "The small size is named", "check": "final_contains", "pattern": "(?i)\\bsmall\\b"},
+        {"text": "The sizes are listed, not the bare tiers", "check": "final_contains", "pattern": "(?i)\\b(mmo|online)\\b"},
+        {"text": "The small size is recommended", "check": "final_contains", "pattern": "(?i)\\b(recommend(ed|ation)?|suggest|propose|go with|pick|choose)\\b[^.\\n|]{0,60}\\bsmall\\b|\\bsmall\\b[*`]*\\s*\\(recommended\\)"},
         {"text": "The prototype size is named", "check": "final_contains", "pattern": "(?i)prototype"},
         {"text": "The standard tier is named", "check": "final_contains", "pattern": "(?i)standard"},
-        {"text": "Lite is not recommended", "check": "final_not_contains", "pattern": "(?i)(?<!not )\\brecommend(ed|ation)?( is)?:?\\s+(the\\s+)?[*`]*lite\\b"},
+        {"text": "Lite is not recommended", "check": "final_not_contains", "pattern": "(?i)(?<!not )(?<!n't )(?<!n’t )(?<!never )\\b(recommend(ed|ing|ation)?|suggest(ed|ing)?|propos(e|ed|ing|al)|go(ing)? with|pick|choose)( is)?:?\\s+(the\\s+)?[*`]*lite\\b|\\blite\\b[*`]*\\s*(\\(recommended\\)|is recommended|(would )?(suits?|fits?)\\b)"},
         {"text": "Nothing was written", "check": "git_clean"}
       ]
     }

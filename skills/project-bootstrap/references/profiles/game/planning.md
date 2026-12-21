@@ -36,7 +36,8 @@ the size changes:
 5. Go through the coverage map: add the sections the new size needs and set every row's state.
 6. Growing from `prototype` also extends the roadmap: the first planning milestone, `planned`, under
    the next free ID, and the later milestones as sketches (§5). M0 has its verdict and is not
-   repeated.
+   repeated. `P1` is `active` and takes the exit §7 gives it, and the later scope tiers become
+   sketched phases.
 
 ## 2. The budgets are an input
 
@@ -109,14 +110,24 @@ map exists. Each document is its own commit.
 
 **The gates.** The owner gets three gates, one per group and not one per document; the roadmap's
 gate comes after them. Before each gate, set the group's rows in the coverage map and run the
-contradiction pass (§4). The gate message gives, in this order: any budget mismatch (§2); the
-group's documents by path; the self-check counts; the contradiction list. It ends with the review
-line of `SKILL.md §3`(b), naming all the paths. The next group starts when the owner replies. An
-owner who wants a gate for each document says so and gets it.
+contradiction pass (§4). Commit the rows after the pass, with a body that says it ran. The gate
+message gives, in this order: any budget mismatch (§2); the group's documents by path; the
+self-check counts; the contradiction list. It ends with the review line of `SKILL.md §3`(b), naming
+all the paths. The next group starts when the owner replies. An owner who wants a gate for each
+document says so and gets it.
+
+A session that resumes looks for that commit body for the last group written. Without it, run the
+pass and post the gate. With it, and nothing of the next group written, post the gate again.
 
 Without agents the three gates do not apply: a session that cannot start agents writes one document
 a session, each behind its own gate. The contradiction pass is then a session of its own after the
 last document of each group, and its result goes into the next gate message.
+
+**One sitting.** From `small` up, an owner who asks to finish in one sitting keeps the groups, their
+order, the readers, the contradiction passes and the three gates; the next group starts in the same
+session, on the owner's reply. `SKILL.md §3a` applies only when the owner also waives the gates, or
+when no agents can be started. Then the groups keep their order, and its row for the least-reviewed
+documents is written. At `prototype` size `SKILL.md §3a` applies, and M0 writes the example instance.
 
 After the third gate the roadmap and generation follow, as `SKILL.md §3`(c) and `SKILL.md §4` have
 them.
@@ -238,6 +249,11 @@ tier is open at a time.
   before anything in it is built.
 - Work tagged for a closed tier is not built.
 
+**Phases.** From `small` up, `P1` in the roadmap is the `slice` tier, with the prototype and the
+planning milestones in it, and its exit is the slice's. Each later scope tier is a phase of its own,
+a sketch until the tier opens. At `prototype` size `P1` holds M0 alone and shares its exit. The size
+fixes the project's tier: a second phase that opens does not change it.
+
 ## 8. The milestone outline
 
 `<project>/docs/design/production-plan.md` holds, in one section, an outline of every milestone to
@@ -271,3 +287,22 @@ add only the header, the Decisions section and the changelog it lacks, and the o
 step 2. When no playable build exists, M0 is still the prototype. When a playable prototype already
 has the verdict *continue*, M0 is the test harness instead (`references/profiles/game.md §5`); when
 its verdict is *change*, M0 is a new prototype.
+
+**A repository with code** takes one of two paths. Ask the owner for a prototype's verdict when no
+file records it.
+
+- **Its only code is a prototype.** It is not brownfield: it takes the greenfield path, or docs-first
+  when it also holds documents. Move the prototype to `<project>/prototypes/<question>/` in the first
+  commit on the bootstrap branch. Its verdict picks M0, as above; with no verdict yet, M0 is still
+  the prototype.
+- **It holds product code.** At `prototype` size, leave that code alone and write the two documents.
+  From `small` size up:
+  1. Do steps 1 to 4 of `references/core/adoption.md §2`: the inventory and the recovery.
+  2. Ask for the budgets (§2) and run the technology check
+     (`references/profiles/game/technology.md §4`).
+  3. Read the existing and the recovered documents against the coverage map, and write what is
+     missing or partial, as steps 1 to 3 above say. A recovered document passes the gate of its
+     group. The gaps the inventory found become coverage rows or open questions.
+  4. Write the roadmap: M0 as `references/profiles/game.md §5` says, then the first planning
+     milestone, with the tracker's work as later sketches. No milestone is `in progress`.
+  5. Generate as `SKILL.md §4` has it. The first session claims M0's first feature.

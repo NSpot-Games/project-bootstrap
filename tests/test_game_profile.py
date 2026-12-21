@@ -492,9 +492,50 @@ def test_generation_copies_what_a_game_project_needs():
     assert "never copy the blank templates over" in four
     for name in ("workflow-planning.md", "system.md", "content-manifest.csv", "asset-register.csv"):
         assert f"assets/templates/game/{name}" in four, name
-    assert "`prototypes` in `exclude`" in four
-    assert "the prototype's verdict" in four and "`<project>/docs/OPEN-QUESTIONS.md`" in four
-    assert "unless the verdict *continue* already exists" in four, "no row once the prototype is settled"
+    assert "never over a file the bootstrap already wrote" in four[:four.index("1a.")], "the guard comes before the copying"
+    step = four[four.index("1a."):four.index(" 2. Copy")]
+    every, larger = step.split("From `small` up:")
+    for held in ("workflow-planning.md", "asset-register.csv", "`prototypes` in `exclude`", "`game (<size>)`"):
+        assert held in every and held not in larger, held
+    for held in ("system.md", "content-manifest.csv", "Notes line", "the prototype's verdict",
+                 "unless the verdict *continue* already exists", "`<project>/docs/OPEN-QUESTIONS.md`"):
+        assert held in larger and held not in every, held
+    assert "At `prototype` size M0 is the only milestone: write no next one" in three
+
+
+def test_a_roadmap_with_m0_alone_lints_clean(tmp_path):
+    project = tmp_path / "project"
+    shutil.copytree(ROOT / "tests" / "fixture" / "valid", project)
+    docs = project / "docs"
+    before = _lint(project)
+    text = _text(docs / "roadmap.md")
+    (docs / "roadmap.md").write_text(text[:text.index("### M1 ")] + text[text.index("## Explicitly deferred"):], encoding="utf-8")
+    (docs / "milestones" / "M1.md").unlink()
+    shutil.rmtree(docs / "plans" / "M1")
+    (docs / "plans" / "M0" / "M0-02-old-thing.md").unlink()
+    m0 = _text(docs / "milestones" / "M0.md").replace(
+        "- ~~M0-02 — Old thing~~ moved to M1-02", "- [ ] M0-02 — The kept toy\n- [ ] M0-03 — The playtest pack")
+    m0 = m0.replace("**Status:** done", "**Status:** in progress").replace("[x]", "[ ]")
+    (docs / "milestones" / "M0.md").write_text(m0, encoding="utf-8")
+    plan = docs / "plans" / "M0" / "M0-01-fold-schema-gaps.md"
+    plan.write_text(_text(plan).replace("**Status:** done", "**Status:** grounding"), encoding="utf-8")
+    questions = _text(docs / "OPEN-QUESTIONS.md")
+    (docs / "OPEN-QUESTIONS.md").write_text(questions[:questions.index("| How many")], encoding="utf-8")
+    subprocess.run([sys.executable, str(SKILL_DIR / "scripts" / "check_docs.py"), "--root", str(project), "--fix"],
+                   capture_output=True)
+    after = _lint(project)
+    assert "M1" not in _text(docs / "CURRENT.md") and set(after) <= set(before), after
+
+
+def test_a_game_with_code_and_a_one_sitting_request_have_one_rule_each():
+    planning = _text(GAME_REFS / "planning.md")
+    nine, three, seven = (" ".join(_section(planning, n).split()) for n in (9, 3, 7))
+    assert "Its only code is a prototype.** It is not brownfield" in nine and "It holds product code." in nine
+    assert "keeps the groups, their order, the readers, the contradiction passes and the three gates" in three
+    assert "`P1` in the roadmap is the `slice` tier" in seven
+    skill = _text(SKILL_DIR / "SKILL.md")
+    for start, end, cited in (("## 1. ", "## 1a.", "§9"), ("## 3a.", "## 4.", "§3"), ("## 6. ", "## 6a.", "§9")):
+        assert f"`references/profiles/game/planning.md {cited}`" in skill[skill.index(start):skill.index(end)], start
 
 
 def test_an_existing_game_design_is_read_against_the_coverage_map():
