@@ -25,12 +25,18 @@ owner's decision, recorded as an ADR. It keeps every document and never changes 
 the size changes:
 
 1. Correct the `**Profile:**` line, and the tier in `<project>/docs/.check_docs.toml`.
-2. Write the documents the new size adds, and extend the ones it asks more of, in the groups of §3.
+2. Growing from `prototype` first adds what that size left out: `assets/templates/game/coverage.md`,
+   the other subsections of `assets/templates/game/workflow-planning.md`,
+   `assets/templates/game/system.md` and `assets/templates/game/content-manifest.csv`.
+3. Move each section that `references/profiles/game/documents.md §1` or its §3 now makes a file into
+   that file. Leave its heading where it was, with one line that points to the new place, so that
+   citations still hold.
+4. Write the documents the new size adds, and extend the ones it asks more of, in the groups of §3.
    A group with nothing to write is skipped.
-3. Go through the coverage map again: add the sections the new size needs and set every row's state.
-4. Growing from `prototype` also adds what that size left out: the coverage map, the other
-   subsections of `assets/templates/game/workflow-planning.md`, `assets/templates/game/system.md`
-   and `assets/templates/game/content-manifest.csv`.
+5. Go through the coverage map: add the sections the new size needs and set every row's state.
+6. Growing from `prototype` also extends the roadmap: the first planning milestone, `planned`, under
+   the next free ID, and the later milestones as sketches (§5). M0 has its verdict and is not
+   repeated.
 
 ## 2. The budgets are an input
 
@@ -60,10 +66,12 @@ From `small` up the documents are written in three groups, in this order:
 2. **Core:** `<project>/docs/design/core-rules.md`,
    `<project>/docs/design/controls-and-interface.md`, and
    `<project>/docs/design/example-<instance>.md` with its example folder. The core rules are written
-   in full: they pass the buildable check (§6) before this group's gate, except its line on
-   manifests, which waits for pass two.
+   in full: the rules of the core loop pass the buildable check (§6) before this group's gate,
+   except its line on manifests, which waits for pass two. The controls are written in full for the
+   core loop. The example covers the core loop only: it names the other systems it meets and does
+   not resolve them.
 3. **Shape:** one page for every system in scope; `<project>/docs/design/look-and-sound.md`, as
-   direction only; `<project>/docs/design/architecture.md`;
+   direction only; `<project>/docs/design/architecture.md`, in full except the performance budgets;
    `<project>/docs/design/production-plan.md`, with rough counts.
 
 **A system is in scope** when the game is to have it in any scope tier, `later` included. The
@@ -85,14 +93,16 @@ part the game will not have is a coverage row set to `out`, with the reason.
 
 From `mid` up the page is a file made from `assets/templates/game/system.md`, status `draft`, with
 all ten headings; a heading this list does not fill reads "Left to pass two." At `small` it is a
-section of `<project>/docs/design/core-rules.md` with the same points in the same order.
+section of `<project>/docs/design/core-rules.md` with the same points in the same order, and one
+agent writes all of these sections.
 
 **Who writes.** Each document is written by one fresh agent, which runs the self-check of
-`references/core/doc-quality.md §1`, and read by a different one, which reads it against its entry
-in `references/profiles/game/documents.md` and the documents it cites. The writer fixes what the
-reader finds. Agents write in parallel inside a group only after the shared numbers and the glossary
-exist, and at `mmo` no system page is started before the system map exists. Each document is its own
-commit.
+`references/core/doc-quality.md §1`, and read by a different one, which reads it with the documents
+it cites. The reader checks what this section asks of the document in pass one, using its entry in
+`references/profiles/game/documents.md` for what each item means; what is left to pass two is not a
+finding. The writer fixes what the reader finds. Agents write in parallel inside a group only after
+the shared numbers and the glossary exist, and at `mmo` no system page is started before the system
+map exists. Each document is its own commit.
 
 **The gates.** The owner gets three gates, one per group and not one per document; the roadmap's
 gate comes after them. Before each gate, set the group's rows in the coverage map and run the
@@ -110,8 +120,9 @@ them.
 
 ## 4. The contradiction pass
 
-A fresh agent that wrote none of the documents reads the whole set and everything it cites. It
-lists, with the path and section of both sides:
+A fresh agent that wrote none of the documents reads the set and everything it cites. The set is one
+group in pass one, and every document of the open tier (§6) at the end of pass two. The agent lists,
+with the path and section of both sides:
 
 - every word used with two meanings;
 - every number with two values;
@@ -125,9 +136,22 @@ planning milestone.
 
 ## 5. Pass two
 
-M0 is built between the passes. It is a prototype: a playable build that answers one question and
-ends in the owner's verdict. Pass two starts on the verdict *continue*, and no planning milestone is
-grounded before it. Pass two runs again each time a scope tier opens (§7), for that tier only.
+M0 is built between the passes. It is a prototype: a playable build that answers one question. The
+owner's verdict follows its close. Pass two starts on the verdict *continue*, and no planning
+milestone is grounded before it. Pass two runs again each time a scope tier opens (§7), for that
+tier only.
+
+From `small` up the wait for the verdict is also a row in `<project>/docs/OPEN-QUESTIONS.md`,
+written at bootstrap, so that `<project>/docs/CURRENT.md` shows it beside the milestone it blocks:
+
+| Question | Raised in | Blocks | Owner | Needed by |
+|---|---|---|---|---|
+| What is the prototype's verdict? | `<project>/docs/milestones/M0.md` | M1 | the owner | before M1 starts |
+
+*Blocks* is the first planning milestone. Delete the row when the verdict is recorded: the evidence
+file holds the answer, and *continue* needs no ADR. On *change*, a new row names the new prototype
+milestone and blocks the same planning milestone. Where a verdict already exists (§9), no row is
+written.
 
 Pass two is one or more **planning milestones**: milestones whose features are documents.
 
@@ -152,8 +176,11 @@ operations. A size with fewer milestones keeps the order and joins neighbours.
   `tune in play`. It stops only for scope, money, a licence or a pillar.
 
 Together the planning milestones of a tier cover, for that tier: every system document in full; the
-content manifest; the asset register; area or level plans; the economy tables; the first session;
-the look and sound; the performance budgets; from `online` up, the server plan.
+content manifest; the asset register; area or level plans, as sections of the levels or zones
+document; the economy tables, as sections of the economy document; the example, extended to every
+system in the `slice` tier; the controls and screens of the tier's systems; the first session; the
+look and sound; the performance budgets, in the architecture document; from `online` up, the server
+plan.
 
 **From page to document.** Pass two completes the page of §3 in place: every heading that reads
 "Left to pass two." is filled, the outline of the rules becomes numbered rules, and the data record
@@ -171,20 +198,26 @@ Planning of the open tier is complete when all five hold. It is never judged by 
 documents.
 
 1. No coverage row needed by the open tier is `missing` or `partial`.
-2. Every document the open tier cites passes the buildable check.
+2. Every document of the open tier passes the buildable check.
 3. The content manifest gives each item of the open tier its id, type, area, dependencies and state,
    and the counts times the cost per unit fit the budgets of §2.
 4. The contradiction pass (§4) over all of these documents returns nothing.
 5. No open question blocks the next two milestones.
 
-**The buildable check** is done by an agent that wrote none of the document:
+The documents of the open tier are those named in its coverage rows, and the design documents those
+cite.
+
+**The buildable check** is done by an agent that wrote none of the document. Without a second agent,
+a new session that did not write it does the check, and the same holds for the contradiction pass.
+
+The checker confirms that:
 
 - every actor has decision rules;
 - every number has a value, a formula or the mark `tune in play`;
 - every quantity taken from another document is defined there;
 - every count has a manifest;
-- the checker works one example through by hand without inventing a rule. Whatever it had to invent
-  is the finding.
+- one example can be worked through by hand without inventing a rule. Whatever had to be invented is
+  the finding.
 
 **The freeze.** When planning is complete the open tier is frozen. Changing a frozen rule takes an
 ADR, and the change edits every document it touches in the same commit. Changing a value marked
@@ -222,11 +255,13 @@ A repository that already holds vision notes or design documents takes the docs-
 
 1. Read the existing documents against `assets/templates/game/coverage.md`. The result is
    `<project>/docs/design/coverage.md`.
-2. Run the contradiction pass (§4) over them.
+2. Run the contradiction pass (§4) over them, for its list only. Never edit a document classed as
+   *history*. Put each contradiction to the owner as step 3 of `references/core/adoption.md §4`
+   says, and write the answer into the new design documents.
 3. Write only what the map shows as `missing` or `partial`, in the groups of §3 and behind their
    gates.
 
-A document that settles its part becomes the design document for it as it is; add only the header,
-the Decisions section and the changelog it lacks. When no playable build exists, M0 is still the
-prototype. When a playable prototype already has the owner's verdict, M0 is the test harness
-instead.
+A document classed as *contract* that settles its part becomes the design document for it as it is;
+add only the header, the Decisions section and the changelog it lacks. When no playable build
+exists, M0 is still the prototype. When a playable prototype already has the owner's verdict, M0 is
+the test harness instead.

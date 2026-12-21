@@ -189,7 +189,10 @@ def test_pass_one_has_three_gates_and_a_fallback_without_agents():
 
 
 def test_planning_is_complete_on_five_conditions_not_on_a_count():
-    for text in (_section(_text(GAME_REFS / "planning.md"), 6), _text(GAME_TEMPLATES / "workflow-planning.md")):
+    project = _text(GAME_TEMPLATES / "workflow-planning.md")
+    project = project[project.index("### 11.5 "):project.index("### 11.6 ")]
+    for text in (_section(_text(GAME_REFS / "planning.md"), 6), project):
+        assert re.findall(r"^(\d+)\. ", text, re.M) == list("12345")
         flat = " ".join(text.split())
         for condition in ("is `missing` or `partial`", "passes the buildable check", "content manifest",
                           "contradiction pass", "blocks the next two milestones"):
@@ -233,3 +236,26 @@ def test_the_outline_exception_is_written_where_the_rule_is():
     for p in (SKILL_DIR / "references" / "core" / "doc-kinds.md", SKILL_DIR / "assets" / "templates" / "DOCS.md"):
         line = next(ln for ln in _text(p).splitlines() if ln.startswith("- Something to build"))
         assert "Never a design doc" in line and "provisional milestone outline" in line, p.name
+
+
+def test_the_planning_section_a_prototype_keeps_lints_clean_and_stands_alone(tmp_path):
+    head, *parts = re.split(r"^(?=### )", _text(GAME_TEMPLATES / "workflow-planning.md"), flags=re.M)
+    kept = ["11.3", "11.7", "11.8"]
+    parts = [p for p in parts if p.split()[1] in kept]
+    assert [p.split()[1] for p in parts] == kept
+    assert set(re.findall(r"§(11\.\d)", "".join(parts))) <= set(kept), "no pointer to a subsection left out"
+    project = tmp_path / "project"
+    shutil.copytree(ROOT / "tests" / "fixture" / "valid", project)
+    before = _lint(project)
+    workflow = project / "docs" / "WORKFLOW.md"
+    workflow.write_text(_text(workflow) + "\n" + head.splitlines()[0] + "\n\n" + "".join(parts), encoding="utf-8")
+    assert _lint(project) == before
+
+
+def test_the_one_page_system_document_says_what_it_holds():
+    text = _section(_text(GAME_REFS / "planning.md"), 3)
+    page = text[text.index("**The page for a system** holds:"):text.index("**Who writes.**")]
+    items = [" ".join(i.split()) for i in re.findall(r"^- (.*?)(?=^- |^\S|\Z)", page, re.M | re.S)]
+    for item, held in zip(items, ["owns", "takes and gives", "must keep", "rules in outline", "data record",
+                                  "scope tier", "decisions"], strict=True):
+        assert held in item, held

@@ -166,11 +166,13 @@ lists the questions the Rules section must answer.
 - **Crafting:** What goes in and what comes out? Where and how long does it take? Can it fail, and
   what is lost? Where is a recipe learned?
 - **Economy:** Which currencies exist? What creates each, what removes it, and at what rate per hour
-  of play? What is the cap? How long does each main purchase take to earn?
+  of play? What is the cap? How long does each main purchase take to earn? The economy tables are
+  `###` sections under its Rules.
 - **Shop and monetisation:** What is sold, at what price, and what does it change in play? What is
   never sold? Which odds are shown? How do refunds, spending limits, minors and advertising work?
 - **Levels or zones:** What is one made of, and how large is it? What opens it and what completes
-  it? What does it hold, by count? What returns after the player leaves, and when?
+  it? What does it hold, by count? What returns after the player leaves, and when? The plan of each
+  area or level is a `###` section under its Rules.
 - **Traversal:** Which ways of moving exist, with speed, height and cost? What stops movement? What
   can never be reached, and what happens to a player who gets stuck or falls out?
 - **Quests and events:** What starts, advances, fails and ends one? What does it give? What happens
