@@ -259,3 +259,17 @@ def test_the_one_page_system_document_says_what_it_holds():
     for item, held in zip(items, ["owns", "takes and gives", "must keep", "rules in outline", "data record",
                                   "scope tier", "decisions"], strict=True):
         assert held in item, held
+
+
+def test_the_prototype_is_short_throwaway_and_ends_in_a_verdict():
+    flat = _flat(GAME_REFS / "prototype.md")
+    assert "Two to five days" in flat
+    assert "`<project>/prototypes/<question>/`" in flat
+    assert "add `prototypes` to `exclude`" in flat, "free asset packs carry Markdown the linter would read"
+    assert "not a spike" in flat
+    assert "No credits are spent before the verdict" in flat
+    for verdict in ("*Continue*", "*Change*", "*Stop*"):
+        assert verdict in flat
+    assert "next free ID" in flat
+    assert "stop after its close" in flat
+    assert "long-term retention" in flat

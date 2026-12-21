@@ -55,7 +55,8 @@ Pass one is the bootstrap's design step. A studio's own playbook, when the owner
 before anything is written, and wins over this profile's general advice.
 
 At `prototype` size the groups below do not apply: its two one-page documents follow
-`SKILL.md §3`(b), each behind its own gate.
+`SKILL.md §3`(b), each behind its own gate, and M0 follows
+`references/profiles/game/prototype.md`.
 
 From `small` up the documents are written in three groups, in this order:
 
@@ -136,10 +137,10 @@ planning milestone.
 
 ## 5. Pass two
 
-M0 is built between the passes. It is a prototype: a playable build that answers one question. The
-owner's verdict follows its close. Pass two starts on the verdict *continue*, and no planning
-milestone is grounded before it. Pass two runs again each time a scope tier opens (§7), for that
-tier only.
+M0 is built between the passes. It is a prototype: a playable build that answers one question, under
+the rules of `references/profiles/game/prototype.md`. The owner's verdict follows its close. Pass two
+starts on the verdict *continue*, and no planning milestone is grounded before it. Pass two runs
+again each time a scope tier opens (§7), for that tier only.
 
 From `small` up the wait for the verdict is also a row in `<project>/docs/OPEN-QUESTIONS.md`,
 written at bootstrap, so that `<project>/docs/CURRENT.md` shows it beside the milestone it blocks:
