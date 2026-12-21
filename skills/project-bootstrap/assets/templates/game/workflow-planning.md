@@ -29,7 +29,7 @@ A prototype answers one question, against a pass line written before it is built
 - **Exit criteria**, in the milestone file: "The owner's verdict on the question <question>, against the pass line <pass line>."
 - **Features:** three to five, built one after another in two to five days: two or three rival toys, each a different answer to the question; the kept toy, with feel; one goal and a five-minute loop; the playtest pack.
 - **When the days run short,** drop the goal first; the loop then joins the kept toy's feature, and three features remain. Never cut the pack.
-- **The toy to keep** is the owner's choice. Ask when the toys feature closes. With no answer when the next feature is to start, keep the one that shows the question best, record that default in `docs/OPEN-QUESTIONS.md`, and leave the others playable.
+- **The toy to keep** is the owner's choice, and the work stops for it. Ask when the toys feature closes: say how to open each toy and which one you recommend. Only when the owner has said not to wait, keep the recommended toy and record that default in `docs/OPEN-QUESTIONS.md`. The other toys stay playable.
 - **The core rules:** a toy may depart from them. The feature that develops the kept toy corrects their document in the same commit.
 - **The example:** where the prototype is the whole project, the feature that builds the loop saves its playable instance in the example folder.
 - **Technology:** whatever is quickest to run and show. Use the game's final engine only when feel, physics or looks are the question. The choice binds the prototype only.
@@ -47,8 +47,8 @@ Until the verdict a row in `docs/OPEN-QUESTIONS.md` asks for it and blocks the f
 | What is the prototype's verdict? | `docs/milestones/M0.md` | M1 | the owner | before M1 starts |
 
 The verdict is always the owner's. A reached pass line is the recommendation to continue, never the verdict itself. When it is not reached, or too few people could play, the owner's own judgement decides. Write the verdict into that milestone's evidence file under the heading "Verdict", with what was seen, and delete the row: the evidence file holds the answer, and *continue* needs no ADR. Then act on it:
-- *continue*: the next milestone may start, and the roadmap review promotes the next sketch. Where the prototype is the whole project, the owner first chooses the larger size to grow to, recorded as an ADR.
-- *change*: add a new prototype milestone with the next free ID, placed next in the roadmap, and make the milestone that follows, where one exists, depend on it. Its first feature corrects the documents the verdict made wrong. A verdict follows its close under these same rules: where a planning milestone waits, a new row in the open questions names the new prototype and blocks that same milestone.
+- *continue*: the next milestone may start, and the roadmap review promotes the next sketch. Where the prototype is the whole project, ask the owner whether to grow it and to which larger size, and stop. Growing is set-up work, recorded as an ADR; no milestone is added before it.
+- *change*: add a new prototype milestone, `planned`, with the next free ID, placed next in the roadmap, and make the milestone that follows, where one exists, depend on it. Its first feature corrects the documents the verdict made wrong. Its question, pass line and features come from the owner's reply; propose what the reply does not say, and have the owner's answer before any of its plans is written. A verdict follows its close under these same rules: where a planning milestone waits, a new row in the open questions names the new prototype and blocks that same milestone.
 - *stop*: set the remaining milestones to `dropped`, with an ADR that says why. The prototype milestone stays `done`; where no other milestone remains, the ADR is all there is to write. A dropped sketch keeps its goal, and its line for an undecided exit is deleted.
 
 A planning milestone is not grounded until the verdict is *continue*, even when it is already `planned`. No large amount of content is planned before then.
@@ -75,7 +75,7 @@ All five hold for the open tier. The number of documents is never the measure.
 The documents of the open tier are those named in its rows of the coverage map, and the design documents those cite. A cited page of a system whose scope tier is not open is not one of them: the contradiction pass reads it, and it does not take the buildable check.
 
 ### 11.6 The freeze
-When planning is complete the open tier is frozen, `docs/design/core-rules.md` included. Changing a frozen rule takes an ADR, and the change edits every document it touches in the same commit. Changing a value marked `tune in play` does not.
+When planning is complete the open tier is frozen, `docs/design/core-rules.md` included. Changing a frozen rule takes an ADR. While it is `proposed`, the frozen documents stay as they are and work goes on from the rule as it stands. The commit that records the owner's acceptance in the ADR also edits every document the change touches. Changing a value marked `tune in play` does not.
 
 ### 11.7 Technology
 The engine, the tools and the services were chosen from dated sources, and the choice is an ADR. Check it again before the first milestone that builds the `slice` tier, and again before release. A project that is only a prototype does not check it again.

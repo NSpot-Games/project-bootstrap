@@ -241,8 +241,9 @@ The checker confirms that:
   the finding.
 
 **The freeze.** When planning is complete the open tier is frozen. Changing a frozen rule takes an
-ADR, and the change edits every document it touches in the same commit. Changing a value marked
-`tune in play` does not.
+ADR. While it is `proposed`, the frozen documents stay as they are and work goes on from the rule as
+it stands. The commit that records the owner's acceptance in the ADR also edits every document the
+change touches. Changing a value marked `tune in play` takes no ADR.
 
 ## 7. Scope tiers
 

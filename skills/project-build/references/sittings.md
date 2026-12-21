@@ -93,9 +93,9 @@ Done once per project, and its inspection repeated at the start of every run.
 
 ## 2. Ground
 
-1. Create `<project>/docs/evidence/runs/M<n>.md` from `assets/templates/milestone-record.md`.
-   Write the sitting's start line (the time from the clock, the head commit, the models) and
-   commit it.
+1. Create `<project>/docs/evidence/runs/M<n>.md` from `assets/templates/milestone-record.md`, unless
+   a *change* already did (§4, item 6). Write the sitting's start line (the time from the clock, the
+   head commit, the models) and commit it.
 2. Run `assets/workflows/ground.js`. Besides the four common arguments: the milestone and its
    file; `features`, the features that are unticked and have no plan with a ticked task, each
    with the path its plan has or will have (`docs/plans/M<n>/M<n>-<nn>-<slug>.md`); `built`,
@@ -110,7 +110,8 @@ Done once per project, and its inspection repeated at the start of every run.
    in `redo` and only that plan's feature in `features`.
 4. Write into the run record: the end line with the run's tokens, minutes and agents; how many
    problems the reviewers found (`findings`) and how many were judged mistaken
-   (`corrected.rejected`); the needs, numbered, from `corrected.needs`, which is the whole list;
+   (`corrected.rejected`); the needs, numbered, from `corrected.needs`, which is the whole list,
+   leaving out one that asks for a prototype's verdict, since the close asks for it;
    the milestone's estimate and ceiling (`references/budget.md §4`) as a need of kind decision;
    "decided by agents, not yet seen by the owner"; "not confirmed". Add the open-questions rows
    (`references/needs-and-gates.md §1`). Set Next to `gate`. Run the docs checker with `--fix`
@@ -131,7 +132,8 @@ thorough checking alike:
 - **Ground** gets `planning: true`. Every task that writes a document comes back marked
   **Checked:** yes, whatever §3a says about marks being rare, and no reason per mark is owed.
 - **Implement** stages every such task with role `write` and `check: true`: the document has a
-  writer, and a different agent makes the buildable check. The feature's own check at its end is
+  writer, and a different agent makes the buildable check. For the contradiction pass, that agent
+  runs the pass again instead. The feature's own check at its end is
   `python tools/check_docs.py --root .` with no errors.
 - **`rules`**, in each of its feature runs, ends with this paragraph, word for word:
 
@@ -139,10 +141,15 @@ thorough checking alike:
   > something open, choose, and mark the choice *recommended, not confirmed*, or `tune in play` for
   > a value that only play can settle. Return stopped only for scope, money, a licence or a pillar.
   > Where another rule of this brief sends any other open question to the owner, this paragraph
-  > wins; a change to a rule of a frozen scope tier is still proposed as an ADR. A checker or a
-  > reviewer does not report a choice for being marked so.
+  > wins. A change to a rule of a frozen scope tier is written as an ADR with status proposed:
+  > leave the frozen document as it is, write your document on the rule as it stands, and go on.
+  > A document's Verify is the buildable check, or for the contradiction pass that pass run again,
+  > and the checker makes it. The writer, and an agent that fixes the document, work it through
+  > once as a draft check and report it as that; it is not the evidence for the tick. A checker or
+  > a reviewer does not report a choice for being marked so.
 
-Without the Workflow tool (§6) the same paragraph goes into each prompt or brief.
+Without the Workflow tool (§6) the same paragraph goes into each prompt or brief of Implement; the
+Ground and Close briefs already hold what differs.
 
 ## 3. Implement
 
@@ -210,6 +217,15 @@ For each feature, in the Order note's order:
    close. A reviewer's blocking finding that you judge mistaken is never
    overruled silently: it is recorded with your reason and listed for the owner under Findings;
    only a finding you judge right blocks the feature.
+9. **A prototype's rival toys.** Which toy to keep is the owner's choice, and the build stops for
+   it. When the feature that builds the toys is `done` and no other feature is ready to run, write
+   one need of kind decision: how to open each toy, which one you recommend keeping, and why. Set
+   Next to `owner`, send that need alone and end the turn. The reply sets Next back to `implement`;
+   a plan that rests on another toy than the one chosen is corrected first
+   (`references/needs-and-gates.md §3`). Only an owner who has said not to wait, at set-up or in a
+   reply, gets the recommended toy without the stop, recorded as the default in
+   `<project>/docs/OPEN-QUESTIONS.md`; choosing one message per milestone does not say that. The
+   other toys stay playable.
 
 When every feature is `done`, or `blocked` with its need written: set Next to `close` if all are
 done; otherwise to `owner`, and send the gate message. Close does not start with a feature not
@@ -301,6 +317,8 @@ Agents of a run read the project's files, so a run never starts while they say t
      > opens. In the roadmap review promote nothing before the verdict; a roadmap with no later
      > milestone is not a finding. Under needs, ask for the verdict as kind external reading.
 
+     Without the Workflow tool the Close brief already says this; a Close prompt ends with the
+     paragraph.
    - **The need.** The verdict is a need of kind external reading, never covered by "accept all".
      Unlike other external readings it holds the build: its meanwhile is "nothing; the build stops
      here", and it blocks the next milestone, where there is one. Its recommendation is *continue*
@@ -313,10 +331,20 @@ Agents of a run read the project's files, so a run never starts while they say t
      sets Next to `done`. Run the docs checker with `--fix` before it. A verdict another session
      has already written into the evidence file counts: do whatever of this is still missing.
    - **What it asks** is in the project's workflow file, in its section on the prototype and its
-     verdict. *Continue* needs no ADR: the next milestone may start, and you promote the next
-     sketch, which the close held back, where there is one; as after any close, the promotion is a
-     need of kind scope at the next gate. *Change* adds a new prototype milestone
-     and, where a planning milestone waits, a new row that blocks it. *Stop* drops the remaining milestones, with an ADR.
+     verdict.
+     - *Continue* needs no ADR: the next milestone may start. Promote the next sketch, which the
+       close held back, where there is one and its goal lets you write a real exit, reading the
+       production plan's milestone outline if the project has one; as after any close, the
+       promotion is a need of kind scope at the next gate. Where no milestone follows, ask the
+       owner in the same message whether to grow the project and to which size, and stop. Growing
+       is set-up work, with an ADR, and not this build's: add no milestone.
+     - *Change* adds a new prototype milestone, `planned`, with the next free ID and next in the
+       roadmap's order. Its first feature corrects the documents the verdict made wrong. Take its
+       question, pass line and features from the owner's reply. What the reply does not say,
+       propose: create the new milestone's run record with Next `owner` and one need of kind scope
+       that gives the proposal, send it, and do not run Ground before the answer, which sets Next to
+       `ground`. Where a planning milestone waits, add a new row that blocks it.
+     - *Stop* drops the remaining milestones, with an ADR.
 
 ## 5. Resuming
 

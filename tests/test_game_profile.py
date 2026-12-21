@@ -304,7 +304,8 @@ def test_each_verdict_has_its_own_action_in_the_kit_and_in_the_project():
 def test_the_project_carries_the_rules_for_building_a_prototype():
     kit, project = _flat(GAME_REFS / "prototype.md"), " ".join(_project_prototype_rules().split())
     for rule in ("one after another", "drop the goal first", "Never cut the pack",
-                 "Ask when the toys feature closes", "The choice binds the prototype only",
+                 "Ask when the toys feature closes", "the work stops for it", "Only when the owner has said not to wait",
+                 "propose what the reply does not say", "ask the owner whether to grow", "The choice binds the prototype only",
                  "No credits are spent before the verdict *continue*",
                  "only when a review approves that part by name", "it never judges whether the game is fun",
                  "A reached pass line is the recommendation to continue, never the verdict itself",
@@ -313,6 +314,13 @@ def test_the_project_carries_the_rules_for_building_a_prototype():
                  "The close sets the prototype milestone `done` when its features are ticked and the playtest "
                  "pack opens; the evidence file lists the verdict and the pass line as not checked yet"):
         assert rule in kit and rule in project, rule
+
+
+def test_a_frozen_document_changes_only_with_the_owners_acceptance():
+    for path in (GAME_REFS / "planning.md", GAME_TEMPLATES / "workflow-planning.md"):
+        text = _flat(path)
+        assert "While it is `proposed`, the frozen documents stay as they are" in text, path.name
+        assert "The commit that records the owner's acceptance in the ADR also edits every document" in text, path.name
 
 
 CAPABILITIES = ["engine", "server", "concept art", "mesh", "rig", "motion", "sound", "music", "voice", "maps",

@@ -21,12 +21,21 @@ Every question for the owner is a **need** with a number that is never reused wi
 |---|---|---|
 | decision, scope, source | yes | the build goes on with the recommendation |
 | ADR | yes, for the ADRs the list names | the ADR stays `proposed`; work goes on unless it is marked blocking |
-| external reading (a CI result, a page behind a sign-in) | no: it is a fact only the owner can give | work goes on; the line it proves stays unticked |
+| external reading (a CI result, a page behind a sign-in) | no: it is a fact only the owner can give | work goes on, except for the owner's verdict on a prototype (below); the line it proves stays unticked |
 | access, money, outside (anything that leaves the repository) | **never** | nothing happens; it waits for a yes that names its number |
 
 One need of kind scope does not go on with its recommendation: behaviour the close found that
 nobody asked for stays as built until the owner answers, even where the close recommends taking
 it out (`references/sittings.md §4`).
+
+Three needs of a prototype hold the build:
+
+- **the verdict** its milestone exits on, of kind external reading: its meanwhile is "nothing; the
+  build stops here", it blocks the next milestone where there is one, and no recommendation stands
+  in for it (`references/sittings.md §4`, item 6);
+- **which toy to keep**, of kind decision (`references/sittings.md §3`, item 9);
+- **what is proposed for a new prototype after *change***, of kind scope (`references/sittings.md §4`,
+  item 6).
 
 A need of kind decision, scope or source is also a row in `<project>/docs/OPEN-QUESTIONS.md`,
 with the need's number in the question and the recommendation written as the row's default: that
@@ -60,13 +69,18 @@ clock, the words as given, the needs they were read to answer and how, and anyth
 refers to (a commit, a run's number). A secret in a reply is written as `[secret removed]`. The
 entry is committed by its path alone, with a message "M1: the owner's answers recorded". That
 commit, and no other, moves the record's Next line: from `gate` to `implement`; from `owner` to
-`ground` when Ground had stopped, to `implement` when the reply unblocks a feature, to `close`
-when the owner says to close with a feature not done, and to `done` when it answers a close's
-needs. Its hash is written beside the needs it answers, and on the Ceiling line, in the commit
-that follows: a commit cannot hold its own hash, and nobody amends.
+`ground` when Ground had stopped or waited for what a new prototype was to be, to `implement` when
+the reply unblocks a feature, to `close` when the owner says to close with a feature not done, and
+to `done` when it answers a close's needs. Where the milestone's exit is the owner's verdict, only
+the reply that gives the verdict moves Next to `done`; any other reply leaves it at `owner`. That
+reply is also the one not committed by its path alone: its commit carries out what the verdict asks
+(`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs it
+answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash, and
+nobody amends.
 
 Then the answers are carried out where the kit keeps them: an accepted ADR gets its status, its
-deciders and the date; an open-questions row is deleted; a plan that rested on a recommendation
+deciders and the date, and one that changes a frozen rule brings, in that commit, the edits to every
+document it touches; an open-questions row is deleted; a plan that rested on a recommendation
 loses its "rests on" note. If the owner chose otherwise, the plan is corrected by one more run of
 `assets/workflows/ground.js` with only that feature in `features` and the owner's answer, word for
 word, in `redo`; the conductor writes no plan, and the feature is not started before that run's
@@ -98,6 +112,9 @@ already there: an anonymous request, or a command-line tool the owner has signed
 command you ran). The build never signs in anywhere, never drives the owner's browser sessions,
 never uses a token it finds on the machine, and never works around a refusal through a mirror or
 an archive unless the owner says to.
+
+The owner's verdict on a prototype is not such a thing. It is asked for once, at the milestone's
+close (`references/sittings.md §4`, item 6), and neither at set-up nor after Ground.
 
 What cannot be read becomes one need of kind access: the owner signs the tool in themselves (the
 host's own command-line login, for instance), never by pasting a secret into the conversation.

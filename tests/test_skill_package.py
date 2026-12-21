@@ -643,8 +643,9 @@ def test_lean_contract_pair_checks_the_tests_and_not_the_code():
 # --------------------------------------------------------------------------- project-build: planning milestones and the verdict
 
 @needs_node
-def test_a_planning_milestones_documents_are_marked_and_reviewers_accept_it():
-    out = _mock("ground.js", "plain", {**GROUND_ARGS, "planning": True})
+@pytest.mark.parametrize("checking", ["lean", "thorough"])
+def test_a_planning_milestones_documents_are_marked_and_reviewers_accept_it(checking):
+    out = _mock("ground.js", "plain", {**GROUND_ARGS, "planning": True, "checking": checking})
     assert out["result"]["stoppedAt"] is None
     ground, review = out["prompts"][0], out["prompts"][1]
     assert 'every task that writes a document ends with "**Checked:** yes"' in ground
@@ -653,6 +654,10 @@ def test_a_planning_milestones_documents_are_marked_and_reviewers_accept_it():
     assert "runs this feature's own tests" not in ground, "documents have no tests of their own"
     assert "the mark is right on every task that writes a document" in review
     assert "a task that needs a decision nobody has made" not in review
+    assert "a planning milestone has no tests of its own" in ground
+    assert "you do not edit design docs" in ground, "the documents have their own writer and checker"
+    assert "The Verify of a contradiction-pass task is that pass run again" in ground
+    assert "only scope, money, a licence or a pillar needs the owner" in out["prompts"][-1]
 
 
 @needs_node
@@ -675,3 +680,30 @@ def test_a_planning_milestone_and_a_verdict_are_written_where_a_build_reads_them
     assert "never covered by \"accept all\"" in flat and "milestone outline" in flat
     for text in (flat, skill, " ".join(_text(ROOT / "README.md").split())):
         assert "has not been measured" not in text
+
+
+def test_the_waits_of_a_prototype_read_the_same_in_every_file_of_the_build():
+    skill, sittings, needs, order = (" ".join(_text(BUILD_DIR / p).split()) for p in (
+        "SKILL.md", "references/sittings.md", "references/needs-and-gates.md", "references/order-and-parallel.md"))
+    assert "that a recorded *change* added" in skill, "or the new prototype could never be grounded"
+    assert "highest-numbered" not in skill and "latest in the roadmap's order" in skill
+    assert "Next stays `owner` until the verdict is recorded" in sittings
+    assert "only the reply that gives the verdict moves Next to `done`" in needs
+    assert "except for the owner's verdict on a prototype" in needs
+    assert "neither at set-up nor after Ground" in needs
+    assert "send that need alone and end the turn" in sittings, "the toy to keep is a stop"
+    for text in (skill, needs, order):
+        assert "`references/sittings.md §3`, item 9" in text
+    assert "do not run Ground before the answer" in sittings and "add no milestone" in sittings
+    assert "leave the frozen document as it is" in sittings
+    assert "it is not the evidence for the tick" in sittings
+
+
+def test_the_projects_own_section_and_the_briefs_know_planning_milestones_and_verdicts():
+    section, briefs, record = (" ".join(_text(BUILD_DIR / "assets" / "templates" / n).split()) for n in (
+        "workflow-section.md", "briefs.md", "milestone-record.md"))
+    assert "7. **A planning milestone**" in section
+    for text in (section, briefs):
+        assert "every task that writes a document is marked **Checked:** yes" in text.replace("Every task", "every task")
+        assert "*recommended, not confirmed* or `tune in play`" in text and "promote" in text
+    assert "`owner` moves to `done` only on the verdict" in record

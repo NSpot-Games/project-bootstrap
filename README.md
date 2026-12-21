@@ -68,7 +68,7 @@ one push wait for the close; choose thorough checking at set-up to have every ta
 and one at each gate (one message a milestone is the aim, and is not yet measured), and anything that spends money or leaves the
 repository waits for a yes of its own. Every answer and every run's measured tokens and minutes
 are committed under `<project>/docs/evidence/runs/`. It is built for Claude Code's Workflow
-tool. In the one build measured so far, the one milestone taken through all three sittings (four
+tool. In the reference build, the one milestone taken through all three sittings (four
 features, 21 tasks) took about three and a half hours of machine time, and nearly six with the
 owner's answers, under thorough checking (`skills/project-build/references/budget.md §1`);
 lean checking has been measured on one small build (`skills/project-build/references/budget.md §9`).

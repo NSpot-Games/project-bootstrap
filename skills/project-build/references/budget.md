@@ -130,6 +130,8 @@ Say so wherever one of these decides something:
   security; and none has had a close whose first whole-tree run failed;
 - one message per milestone, with the next Ground run on the close's recommended answers;
 - any milestone whose features wait on the owner's judgement;
+- a planning milestone, whose tasks are all checked documents, and a milestone whose exit is the
+  owner's verdict;
 - a project with a tracker, and a project with no remote.
 
 ## 8. One trial of the scripts

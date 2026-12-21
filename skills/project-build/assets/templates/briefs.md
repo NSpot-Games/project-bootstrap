@@ -19,7 +19,12 @@ feature's line, an exit criterion of the milestone or a sentence of a cited desi
 the feature will use, and every new dependency with why what is there does not do it; an Order note in the
 milestone's Notes; a token ceiling as the last line of each plan's "Stop and ask if", twice your
 estimate, from <the figures to estimate from>. Propose ADRs; do not edit design docs; write no
-product code; claim nothing. Then have the plans reviewed by an agent that did not write them,
+product code; claim nothing. In a planning milestone (its Notes say so) the task is to decide: where the
+design has a hole, the plan picks a value and says how the document marks it, *recommended, not
+confirmed* or `tune in play`, and only scope, money, a licence or a pillar becomes a need; every
+task that writes a document is marked **Checked:** yes, with the buildable check of the workflow
+file as its check, or for the contradiction pass that pass run again; and each plan's last line is
+the docs checker at no errors. Then have the plans reviewed by an agent that did not write them,
 correct them, and set them `planned`. Done looks like: every plan `planned`, the docs checker at
 no errors, one commit "<M-n>: grounded", the run record holding your start and end lines and the
 numbered needs with a recommendation each, Next set to `gate`, and a report with "Needs from you"
@@ -40,7 +45,9 @@ Thorough: every task checked by an agent that did not write it, tests and code b
 agents; re-run each check yourself before you tick; run the whole-tree check at the feature's
 end. Under both, have the feature's whole diff reviewed by an agent that wrote none of it, then
 set the plan `done`. Record each run's tokens and minutes in the run record. Stop a feature at
-its ceiling, at a check that fails three times, and at any "Stop and ask if" line. Do not close
+its ceiling, at a check that fails three times, and at any "Stop and ask if" line. When a
+prototype's rival toys are built, stop and ask the owner which to keep, unless they have said not to
+wait. Do not close
 the milestone. Done looks like: every plan `done` or `blocked` with its need written, the record's
 Next set to `close` or `owner`, and a report with "Needs from you" first.
 
@@ -52,7 +59,9 @@ record; without it, stop. Run the whole-tree check and every slow check once. Re
 <base commit> against the design docs: correct a false sentence in a document; report a defect in
 code as a reopened feature, and do not fix it. Check each exit criterion and write the evidence
 file at <evidence path> from the project's evidence template, with a "Not checked" list. Run the
-roadmap review checklist; propose a re-order or a split, do not make it. List every `proposed` ADR in two groups: this milestone's, each with
+roadmap review checklist; propose a re-order or a split, do not make it. Where the exit is the
+owner's verdict, report the verdict and the pass line as not checked, in the evidence file too,
+promote nothing, and ask for the verdict under "Needs from you". List every `proposed` ADR in two groups: this milestone's, each with
 what accepting it decides, and the older ones by number. Accept none, push nothing and open no
 pull request without the yes recorded in `docs/evidence/runs/build.md`. Done looks like: the
 milestone `done` or its features reopened, the docs checker at no errors, the record's Next set to

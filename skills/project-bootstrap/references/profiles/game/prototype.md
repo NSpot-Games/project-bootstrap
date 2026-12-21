@@ -35,9 +35,10 @@ the project-build skill, its features one after another and never many at once. 
 
 - **When the days run short,** drop the goal first: it only gives players a reason to keep playing.
   The loop then joins the kept toy's feature, and three features remain. Never cut the pack.
-- **The toy to keep** is the owner's choice. Ask when the toys feature closes. With no answer when
-  the next feature is to start, keep the one that shows the question best, record that default in
-  `<project>/docs/OPEN-QUESTIONS.md`, and leave the others playable.
+- **The toy to keep** is the owner's choice, and the work stops for it. Ask when the toys feature
+  closes: say how to open each toy and which one you recommend. Only when the owner has said not to
+  wait, keep the recommended toy and record that default in `<project>/docs/OPEN-QUESTIONS.md`. The
+  other toys stay playable.
 - **The core rules:** a toy may depart from `<project>/docs/design/core-rules.md`. The feature that
   develops the kept toy corrects that document in the same commit.
 - **The example:** at `prototype` size the feature that builds the loop saves its playable instance
@@ -84,11 +85,13 @@ heading "Verdict", with what was seen. From `small` up, also delete its row in t
 (`references/profiles/game/planning.md §5`). Then act on it:
 
 - *Continue*: the next milestone may start, and the roadmap review promotes the next sketch. At
-  `prototype` size the owner first chooses the size to grow to
-  (`references/profiles/game/planning.md §1`).
-- *Change*: add a new prototype milestone with the next free ID, placed next in the roadmap, and make
-  the milestone that follows, where one exists, depend on it. Its first feature corrects the
-  documents the verdict made wrong. A verdict follows its close under these same rules. From `small`
+  `prototype` size, ask the owner whether to grow the project and to which size, and stop: growing is
+  set-up work (`references/profiles/game/planning.md §1`), and no milestone is added before it.
+- *Change*: add a new prototype milestone, `planned`, with the next free ID, placed next in the
+  roadmap, and make the milestone that follows, where one exists, depend on it. Its first feature
+  corrects the documents the verdict made wrong. Its question, pass line and features come from the
+  owner's reply; propose what the reply does not say, and have the owner's answer before any of its
+  plans is written. A verdict follows its close under these same rules. From `small`
   up, a new row in the open questions names it and blocks the same planning milestone.
 - *Stop*: set the remaining milestones to `dropped`, with an ADR that says why. The prototype
   milestone stays `done`; where no other milestone remains, the ADR is all there is to write. A

@@ -46,11 +46,13 @@ Close's tokens are spent.
 Read `<project>/docs/CURRENT.md`, the current milestone, and `<project>/docs/evidence/runs/` if
 it exists. Then say, in the first message, which of these applies:
 
-- **A run record exists** for a milestone (with several, take the highest-numbered). Act on its
-  **Next** line: `ground` → step 4, `gate` or `owner` → step 5, `implement` → step 6, `close` →
-  step 7, `done` → the next `planned` milestone: repeat set-up's inspection, then step 4; with no
-  milestone left, say so and stop, since adding one is the owner's. A start line with no end line
-  is a sitting that died: `references/sittings.md §5`.
+- **A run record exists** for a milestone. With several, take the one latest in the roadmap's order
+  among those whose Next is not `done`, or among all when every one is; a milestone that a *change*
+  added has a higher number than those after it. Act on its **Next** line: `ground` → step 4, `gate`
+  or `owner` → step 5, `implement` → step 6, `close` → step 7, `done` → the next `planned` milestone
+  in the roadmap's order: repeat set-up's inspection, then step 4; with no milestone left, say so,
+  with the last verdict if there is one, and stop, since adding one is the owner's. A start line
+  with no end line is a sitting that died: `references/sittings.md §5`.
 - **The build record exists and the current milestone has no record**: set-up is done. Ask
   nothing again; repeat only its inspection and go to step 4.
 - **No record at all, and the current milestone is `planned`**, or `in progress`: set-up,
@@ -114,7 +116,8 @@ milestone, whose Notes say so, is grounded and implemented as `references/sittin
 
 Do not ground a milestone while the one before it exits on the owner's verdict and its evidence
 file does not record *continue*: ask for the verdict and stop, whatever the gate style. The one
-exception is the new prototype milestone that a recorded *change* added.
+exception is the new prototype milestone that a recorded *change* added, once the owner has
+answered what was proposed for it (`references/sittings.md §4`, item 6).
 
 ## 5. The gate
 
@@ -214,7 +217,8 @@ that they open a new session and say "continue the build". The record carries ev
 
 - Plain words. A need is written for someone who has not read the plans: what is being decided,
   what each answer changes, what the recommendation is and why.
-- One message at a gate, needs first. Nothing is asked between gates that a default can carry.
+- One message at a gate, needs first. Nothing is asked between gates that a default can carry,
+  except which toy a prototype keeps (`references/sittings.md §3`, item 9).
 - Every time is read from the clock with a command; every token figure is a run's reported
   figure. Neither is estimated after the fact.
 - Where a step rests on nothing measured (`references/budget.md §7`), say so when it matters.

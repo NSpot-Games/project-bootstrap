@@ -73,7 +73,8 @@ Some features cannot be checked by a machine: artwork that must look right, copy
 well, a claim a person must verify. Ground marks them in the Order note with the gate ("M2-03:
 the owner approves each screen's artwork before the next is made"). The lead runs
 every machine-checkable feature first, then these one at a time, stopping at each gate with what
-there is to judge and a recommendation. A step that spends money or credits is a need of kind
+there is to judge and a recommendation. A prototype's rival toys are not left for last, because the
+features after them depend on the choice: `references/sittings.md §3`, item 9. A step that spends money or credits is a need of kind
 money, costed, every time. After a yes that names the need's number, the step goes into a
 feature run with that yes quoted in `rules`: "the owner approved, as N<k> in commit <hash>,
 exactly this spend: <the step and its cost>; the ban holds for everything else." The lead never

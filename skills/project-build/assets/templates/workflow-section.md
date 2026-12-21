@@ -32,7 +32,9 @@ of §4. Everything else in this file stands.
    claim that is not the run's stays under §3's 24-hour rule.
 3. **Close.** A fresh agent that implemented nothing runs the slow checks, reads the milestone's
    diff against the design docs, writes the exit evidence, and runs the roadmap review of §10, proposing a re-order or a split
-   to the owner and making neither. It
+   to the owner and making neither. Where the milestone's exit is the owner's verdict, the close
+   leaves it not checked and promotes nothing, and no later milestone is grounded before the verdict
+   is recorded. It
    corrects a false sentence in a document; a defect in code reopens the feature and goes back to
    Implement.
 4. **One tree, one branch.** A run works on one branch and keeps one linear history. Two features
@@ -45,3 +47,8 @@ of §4. Everything else in this file stands.
    minutes of every run.
 6. **An agent started by a build run** follows its brief: it claims nothing, stamps nothing, ticks
    nothing, edits no generated file by hand, and regenerates them only where its brief says to.
+7. **A planning milestone**, whose Notes carry `- **Planning milestone:** yes`, differs in two ways,
+   under lean and thorough checking alike. A hole in the design is decided in the document and marked
+   *recommended, not confirmed* or `tune in play`; only scope, money, a licence or a pillar becomes a
+   question for the owner. Every task that writes a document is marked **Checked:** yes and is
+   checked by an agent that did not write it.
