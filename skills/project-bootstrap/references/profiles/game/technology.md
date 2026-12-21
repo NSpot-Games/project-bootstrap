@@ -102,6 +102,9 @@ Every capability of §2 had a candidate on that day. Not read, so search before 
 dedicated servers of Unreal and Unity, Unity's tools for ads and purchases, and Blender, whose pages
 refused the reader and which may suit models built from simple shapes.
 
+The test tools for Godot did not yet list version 4.8: read the Godot rows of unit test and play driver
+before pinning the engine's version.
+
 ## 4. The technology check
 
 **When.** Three times: in the brainstorm, before the first milestone that builds the `slice` tier,
