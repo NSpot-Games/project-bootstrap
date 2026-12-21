@@ -319,7 +319,22 @@ CAPABILITIES = ["engine", "server", "concept art", "mesh", "rig", "motion", "sou
                 "strings", "unit test", "play driver", "visual check", "simulator", "load bots",
                 "crash reports", "telemetry", "release"]
 PRODUCTS = ("Godot", "Unity", "Unreal", "Phaser", "Three.js", "Babylon", "Svelte", "Colyseus", "Nakama",
-            "SpacetimeDB", "Blender", "Tripo", "Meshy", "ElevenLabs", "Higgsfield", "Sentry", "Playwright")
+            "SpacetimeDB", "Blender", "Tripo", "Meshy", "ElevenLabs", "Higgsfield", "Sentry", "Playwright",
+            "TypeScript", "Capacitor", "PixiJS", "PlayCanvas", "MonoGame", "GDScript", "Node.js", "Redis",
+            "PostgreSQL", "World of ClaudeCraft", "OpenAI", "FLUX", "TRELLIS", "SkinTokens", "Quaternius",
+            "Stable Audio", "ACE-Step", "VoxCPM2", "Tiled", "Terrain3D", "Gettext", "Translate Toolkit", "i18next",
+            "Vitest", "GdUnit4", "GUT", "Gauntlet", "godot-e2e", "AltTester", "pixelmatch", "BugSplat", "PostHog",
+            "GameAnalytics", "butler", "itch.io", "Steam", "SteamPipe", "fastlane")
+
+
+def _candidate_rows(section):
+    return [ln for ln in section.splitlines() if ln.startswith("| ") and "https://" in ln]
+
+
+def _without_a_candidate(rows):
+    """The capabilities no row's first cell names: `rig`, `engine: 2D PC`, `engine and server: MMO`."""
+    named = {part.strip() for r in rows for part in r.split("|")[1].split(":")[0].lower().split(" and ")}
+    return [name for name in CAPABILITIES if name not in named]
 
 
 def test_every_capability_says_when_it_is_needed_and_what_proves_it():
@@ -332,16 +347,18 @@ def test_every_capability_says_when_it_is_needed_and_what_proves_it():
 
 def test_every_candidate_carries_a_source_and_the_day_it_was_checked():
     section = _section(_text(GAME_REFS / "technology.md"), 3)
-    rows = [ln for ln in section.splitlines() if ln.startswith("| ") and "https://" in ln]
+    rows = _candidate_rows(section)
     kinds = " ".join(r.split("|")[1].lower() for r in rows)
     for kind in ("puzzle", "2d browser", "mobile", "3d browser", "stylised 3d", "realistic 3d", "sessions", "mmo"):
         assert kind in kinds, kind
-    for name in CAPABILITIES:
-        assert name in section.lower(), name
+    assert _without_a_candidate(rows) == []
+    assert _without_a_candidate([r for r in rows if not r.startswith("| rig |")]) == ["rig"], "the check sees a gap"
     table = [ln for ln in section.splitlines() if ln.startswith("| ") and not ln.startswith("| For")]
     assert table == rows, "a row without a source"
     for r in rows:
-        dt.date.fromisoformat(r.strip().strip("|").split("|")[-1].strip())
+        *_, source, checked = [c.strip() for c in r.strip().strip("|").split("|")]
+        assert source.startswith("https://"), r
+        assert dt.date.fromisoformat(checked) <= dt.date.today(), "a row checked in the future"
     assert "older than 60 days" in " ".join(section.split())
 
 
