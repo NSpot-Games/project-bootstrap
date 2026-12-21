@@ -153,8 +153,8 @@ written at bootstrap, so that `<project>/docs/CURRENT.md` shows it beside the mi
 
 *Blocks* is the first planning milestone. Delete the row when the verdict is recorded: the evidence
 file holds the answer, and *continue* needs no ADR. On *change*, a new row names the new prototype
-milestone and blocks the same planning milestone. Where a verdict already exists (§9), no row is
-written.
+milestone and blocks the same planning milestone. Where the verdict *continue* already exists
+(§9), no row is written.
 
 Pass two is one or more **planning milestones**: milestones whose features are documents.
 
@@ -269,4 +269,5 @@ A repository that already holds vision notes or design documents takes the docs-
 A document classed as *contract* that settles its part becomes the design document for it as it is;
 add only the header, the Decisions section and the changelog it lacks, and the owner's answers from
 step 2. When no playable build exists, M0 is still the prototype. When a playable prototype already
-has the owner's verdict, M0 is the test harness instead (`references/profiles/game.md §5`).
+has the verdict *continue*, M0 is the test harness instead (`references/profiles/game.md §5`); when
+its verdict is *change*, M0 is a new prototype.

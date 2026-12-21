@@ -384,13 +384,66 @@ def test_the_profile_is_short_and_points_at_its_four_references():
         assert f"references/profiles/game/{name}.md" in text, name
 
 
+def _rows(section, start="| `"):
+    return [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in section.splitlines() if ln.startswith(start)]
+
+
+def _profile_tiers(text):
+    return {size.strip("`"): (tier, m0) for size, tier, m0 in _rows(_section(text, 5))}
+
+
+def _profile_sizes(text):
+    """Each document's sizes: those at which it is a file, and those the cell says are held elsewhere."""
+    found = {}
+    for file, _, cell, _ in _rows(_section(text, 2)):
+        own, _, elsewhere = cell.partition(";")
+        named = re.findall(r"`(\w+)`", own)
+        sizes = SIZES if own.strip() == "all" else SIZES[SIZES.index(named[0]):] if own.strip().endswith(" up") else named
+        for doc in re.findall(r"`<project>/docs/design/([^`]+)`", file):
+            found[doc] = (sizes, re.findall(r"`(\w+)`", elsewhere))
+    return found
+
+
+def _profile_mismatches(text):
+    """What the profile says differently from planning.md §1 and documents.md §1, §3, §4 and §5."""
+    planned = {r[0].strip("`"): r[2] for r in _rows(_section(_text(GAME_REFS / "planning.md"), 1))}
+    tiers, sizes = _profile_tiers(text), _profile_sizes(text)
+    wrong = [s for s in SIZES if s not in tiers or tiers[s][0] != planned[s] or "the prototype" not in tiers[s][1]]
+    expected = {"systems/<system>.md": SIZES[2:]}
+    expected |= {doc: SIZES[3:] for doc in ONLINE.values()}
+    expected |= {doc: SIZES[4:] for doc in MMO.values() if doc != "systems/economy.md"}
+    held = {}
+    for doc, *cells in _rows(_section(_text(GAME_REFS / "documents.md"), 1), "| `<project>"):
+        doc = doc.strip("`").removeprefix("<project>/docs/design/")
+        expected[doc] = [s for s, c in zip(SIZES, cells) if c == "file"]
+        held[doc] = [s for s, c in zip(SIZES, cells) if c.startswith("section of")]
+    wrong += [d for d in expected if d not in sizes or sizes[d][0] != expected[d]]
+    wrong += [d for d in held if d in sizes and not set(held[d]) <= set(sizes[d][1])]
+    return wrong + [d for d in sizes if d not in expected]
+
+
 def test_the_profile_gives_every_size_a_tier_an_m0_and_its_documents():
     text = _text(PROFILE)
-    five, two = _section(text, 5), _section(text, 2)
-    for size in SIZES:
-        assert f"`{size}`" in five and f"`{size}`" in two, size
+    assert [t for t, _ in _profile_tiers(text).values()] == ["Standard", "Standard", "Full", "Full", "Full"]
+    assert _profile_mismatches(text) == []
+    five = " ".join(_section(text, 5).split())
     assert "never lite" in five
-    assert "test harness" in five, "M0 when a prototype with a verdict already exists"
+    assert "already has the verdict *continue*, M0 is the test harness" in five
+
+
+def test_the_profile_check_sees_a_wrong_tier_m0_or_size():
+    text = _text(PROFILE)
+    first = next(ln for ln in text.splitlines() if "first-session.md` |" in ln)
+    for old, new, found in (("| `online` | Full |", "| `online` | Standard |", "online"),
+                            ("| `mid` | Full | the prototype |", "| `mid` | Full |  |", "mid"),
+                            (first, first.replace("`small` up", "`mmo`"), "first-session.md")):
+        assert text.count(old) == 1 and old != new
+        assert _profile_mismatches(text.replace(old, new)) == [found]
+
+
+def test_the_profile_contract_allows_the_passes_of_full_planning():
+    item = next(ln for ln in _text(PROFILE.parent / "README.md").splitlines() if ln.startswith("2. **Design docs**"))
+    assert "size column" in item and "pass one" in item and "pass two" in item
 
 
 def test_games_go_to_the_game_profile_and_nobody_is_moved():

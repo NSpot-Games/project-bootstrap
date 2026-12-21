@@ -118,7 +118,8 @@ the document also settles what the Larger line names.
   (`references/profiles/game/technology.md §4`); the rules core, kept apart from the picture; saves;
   the performance budget for each device class; the test harness; the CI budget
   (`references/core/economy.md §3`); the telemetry events, while telemetry has no document of its
-  own.
+  own; below `online` size, in a section of its own, what the game stores or sends about its players:
+  which data, why, where, for how long, and how it is deleted.
 - **Small:** one line per module, one save record, one reference device with its frame time, memory
   and download size.
 - **Larger:** the interfaces between modules; save versions and how an old save is migrated; a

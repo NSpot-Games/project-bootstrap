@@ -4,7 +4,7 @@ For products built around a large body of authored or generated data driving a r
 
 ## 1. Fits when
 
-The central artefact is authored data that is read or run, not played — itineraries, interactive fiction, recipes, procedural content — and the runtime is mostly a machine that turns that data into behaviour. Anything that is played goes to `references/profiles/game.md`. A project already on this profile stays on it, a game included.
+The central artefact is authored data that is read or run, not played — itineraries, interactive fiction, recipes, procedural content — and the runtime is mostly a machine that turns that data into behaviour. Anything that is played goes to `references/profiles/game.md`, a story the reader can win or fail included. A level editor on its own belongs here; one that lives in a game's repository is part of that game. A project already on this profile stays on it, a game included.
 
 ## 2. Design docs
 
