@@ -296,7 +296,10 @@ Agents of a run read the project's files, so a run never starts while they say t
    commit made after the docs checker with `--fix`; add the task the close wrote, word for word
    (the one thing the lead writes under a plan's Tasks); and run it as a feature run with a
    review. One reopen takes every item the close returned, whatever their number. Then run the
-   close again with `recheck`. A second reopen is not run: it is reported as a need.
+   close again with `recheck`. A second reopen is not run: it is reported as a need,
+   and Next is `owner`. When the owner wants the defect fixed again, the reply sets Next to
+   `implement` and you do as for the first reopen; when the owner says to close without that, it
+   sets Next to `close`, and the close runs again with the reply quoted in `rules`.
 4. **Stopped**: its reason is the first need, and Next is `owner`; the reply that settles it sets
    Next back to `close`. A run that returns `stoppedAt: 'close'` is not
    that: the agent answered nothing, so the close died, and it is run again from the start

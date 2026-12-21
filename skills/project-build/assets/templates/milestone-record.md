@@ -5,10 +5,12 @@
 
 Next leaves `gate` and `owner` only in the commit that records the owner's reply: `gate` to
 `implement`; `owner` to `ground` (Ground had stopped, or a new prototype's proposal is settled),
-`implement` (a feature is unblocked, or the toy to keep is chosen), `close` (the owner says to close
-with a feature not done, or what stopped the close is settled) or `done` (the close's needs are
-answered). Where the milestone's exit is the owner's verdict, `owner` moves to `done` only on the
-verdict; any other reply to that close's needs leaves it at `owner`.
+`implement` (a feature is unblocked, the toy to keep is chosen, or a defect a second reopen found is
+to be fixed again), `close` (the owner says to close with a feature not done or that defect left, or
+the reply settles the reason of a close that returned `stopped`) or `done` (the reply answers the
+needs of a close that returned `closed`). Where the milestone's exit is the owner's verdict, `owner`
+moves to `done` only on the verdict; any other reply to the needs of a close that returned `closed`
+leaves it at `owner`.
 
 ## Sittings and runs
 

@@ -691,10 +691,15 @@ def test_the_waits_of_a_prototype_read_the_same_in_every_file_of_the_build():
     assert "only the reply that gives the verdict moves Next to `done`" in needs
     record = " ".join(_text(BUILD_DIR / "assets" / "templates" / "milestone-record.md").split())
     for text in (needs, record):
-        assert "any other reply to that close's needs leaves it at `owner`" in text, "a toy or a proposal still moves it"
+        assert "any other reply to the needs of a close that returned `closed` leaves it at `owner`" in text, \
+            "a toy, a proposal or a stopped close still moves it"
+        assert "answers the needs of a close that returned `closed`" in text, "a stopped close's reply goes to `close`"
         assert "any other reply leaves" not in text
     exits = needs[needs.index("from `owner`, by what the reply answers:"):needs.index("Where the milestone's exit is")]
     assert re.findall(r"- to `(\w+)`", exits) == ["ground", "implement", "close", "done"], "one line for each way out"
+    assert "A second reopen is not run: it is reported as a need, and Next is `owner`" in sittings
+    assert "sends a defect back to be fixed again" in exits and "leaves a defect" in exits
+    assert "enum: ['closed', 'reopen', 'stopped']" in _text(BUILD_DIR / "assets" / "workflows" / "close.js")
     assert "chooses the toy to keep" in exits and "proposed for a new prototype" in exits
     assert "except for the owner's verdict on a prototype" in needs
     assert "neither at set-up nor after Ground" in needs

@@ -72,14 +72,15 @@ commit, and no other, moves the record's Next line: from `gate` to `implement`; 
 what the reply answers:
 
 - to `ground`, when Ground had stopped, or when it settles what was proposed for a new prototype;
-- to `implement`, when it unblocks a feature or chooses the toy to keep;
-- to `close`, when the owner says to close with a feature not done, or it settles what stopped the
-  close;
-- to `done`, when it answers a close's needs.
+- to `implement`, when it unblocks a feature, chooses the toy to keep, or after a second reopen
+  sends a defect back to be fixed again;
+- to `close`, when the owner says to close with a feature not done, or after a second reopen leaves
+  a defect as it is, or when it settles the reason of a close that returned `stopped`;
+- to `done`, when it answers the needs of a close that returned `closed`.
 
 Where the milestone's exit is the owner's verdict, only the reply that gives the verdict moves Next
-to `done`; any other reply to that close's needs leaves it at `owner`. The reply that gives the
-verdict is also the one not committed by its path alone: its commit carries out what the verdict asks
+to `done`; any other reply to the needs of a close that returned `closed` leaves it at `owner`. The
+reply that gives the verdict is also the one not committed by its path alone: its commit carries out what the verdict asks
 (`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs it
 answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash, and
 nobody amends.
