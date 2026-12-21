@@ -1,0 +1,2 @@
+id,type,area,source,tool,terms,terms_date,limits,budget,state,notes
+EXAMPLE-delete-me,mesh,first area,generated,<tool and version>,<link to the licence or terms>,2026-01-31,"<revenue or territory limit, or none>",2000 triangles,placeholder,"state is placeholder or final; terms_date is the day the terms were read"

@@ -1,0 +1,73 @@
+# Coverage map
+**Project:** {{Project}}  **Status:** living  **Audience:** {{audience}}
+Related: {{files}}
+
+---
+Before the first use, keep the sections this game needs and delete this paragraph. Section 1 is kept at every size that has this map; section 2 when the game takes money or lets players trade, at any size; section 3 at `online` and `mmo`; section 4 at `mmo`. A removed section leaves its number unused: the others are not renumbered.
+
+Every part a shipped game of this size needs has one row. *Scope tier* is `slice`, `release` or `later`: the first tier that needs the part. *State* is `designed` (the cited section settles the part for its scope tier), `partial` (the cited section leaves some of it undecided), `missing` (nothing is written) or `out` (left out on purpose). *Document and section* cites the file and heading that settle the part; a document not written yet is named in words, never as a path. *Reason* is required for `out`. A part the table lacks gets a new row; a row is never deleted, it is set to `out`.
+
+## 1. Every game
+| Part | Scope tier | State | Document and section | Reason |
+|---|---|---|---|---|
+| core loop | slice | missing |  |  |
+| controls and camera | slice | missing |  |  |
+| HUD and menus | slice | missing |  |  |
+| first session | slice | missing |  |  |
+| progression | slice | missing |  |  |
+| content | slice | missing |  |  |
+| difficulty and failure | slice | missing |  |  |
+| balance | slice | missing |  |  |
+| art | slice | missing |  |  |
+| animation | slice | missing |  |  |
+| effects | slice | missing |  |  |
+| audio | slice | missing |  |  |
+| story and text | slice | missing |  |  |
+| accessibility | slice | missing |  |  |
+| saves | slice | missing |  |  |
+| settings | slice | missing |  |  |
+| performance | slice | missing |  |  |
+| telemetry | slice | missing |  |  |
+| localisation | slice | missing |  |  |
+| testing | slice | missing |  |  |
+| store and launch | slice | missing |  |  |
+
+## 2. With money or trading
+| Part | Scope tier | State | Document and section | Reason |
+|---|---|---|---|---|
+| economy | slice | missing |  |  |
+| shop | slice | missing |  |  |
+| advertising | slice | missing |  |  |
+| abuse | slice | missing |  |  |
+
+## 3. Online
+| Part | Scope tier | State | Document and section | Reason |
+|---|---|---|---|---|
+| network model | slice | missing |  |  |
+| matchmaking | slice | missing |  |  |
+| disconnects | slice | missing |  |  |
+| accounts | slice | missing |  |  |
+| cheating | slice | missing |  |  |
+| moderation | slice | missing |  |  |
+| privacy | slice | missing |  |  |
+| server cost | slice | missing |  |  |
+
+## 4. A persistent world
+| Part | Scope tier | State | Document and section | Reason |
+|---|---|---|---|---|
+| social structure | slice | missing |  |  |
+| trade | slice | missing |  |  |
+| world capacity | slice | missing |  |  |
+| weekly loop | slice | missing |  |  |
+| returning players | slice | missing |  |  |
+| support tools | slice | missing |  |  |
+| live configuration | slice | missing |  |  |
+| outage plan | slice | missing |  |  |
+| live calendar and staffing | slice | missing |  |  |
+
+## 5. Decisions
+One line per decision this map rests on, such as a part set to `out`, each marked *owner*, *recovered* or *recommended, not confirmed*.
+
+Open questions: `docs/OPEN-QUESTIONS.md`.
+
+## Changelog
