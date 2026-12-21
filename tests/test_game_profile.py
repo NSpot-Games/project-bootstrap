@@ -38,6 +38,55 @@ def test_the_catalogue_has_a_column_for_each_size_and_a_row_for_each_document():
     assert own_file("prototype") == ["<product>-design.md", "core-rules.md"]
     assert len(own_file("small")) == 8, "8 to 10 documents: these, and at most two promoted systems"
     assert len(own_file("mid")) == 9
+    for doc in ALWAYS:
+        assert [rows[doc][SIZES.index(s)] for s in ("online", "mmo")] == ["file", "file"], doc
+    design = "`<project>/docs/design/"
+    pointers = {(d, s): rows[d][i] for d in ALWAYS for i, s in enumerate(SIZES) if rows[d][i] not in ("file", "–")}
+    assert pointers == {
+        ("example-<instance>.md", "prototype"): f"section of {design}core-rules.md`",
+        ("architecture.md", "prototype"): f"section of {design}<product>-design.md`",
+        ("shared-numbers.md", "small"): f"section of {design}core-rules.md`",
+    }
+
+
+HEADINGS = ["Which documents, by size", "The documents every game has", "By system", "From online up",
+            "At MMO size", "The common outline"]
+SYSTEMS = ["Enemies and AI", "Characters and builds", "Items", "Crafting", "Economy", "Shop and monetisation",
+           "Levels or zones", "Traversal", "Quests and events", "Story and cast", "Procedural generation",
+           "Player creation", "Versus play", "Side modes", "Localisation", "Live generative AI"]
+ONLINE = {"Network rules and servers": "network-and-servers.md",
+          "Accounts, privacy and moderation": "accounts-and-moderation.md",
+          "Cheating and abuse": "cheating-and-abuse.md", "Telemetry": "telemetry.md",
+          "Live operations and running cost": "live-operations.md"}
+MMO = {"System map": "system-map.md", "World capacity and zones": "world-capacity.md",
+       "Persistence, migration and restore": "persistence.md", "Social structure": "social-structure.md",
+       "Economy sources, drains and simulation": "systems/economy.md", "Content pipeline": "content-pipeline.md",
+       "Weekly and returning-player loop": "weekly-loop.md", "End of service": "end-of-service.md"}
+
+
+def _entries(section):
+    """Each `- **Name**` entry of a section, with its text collapsed to one line."""
+    found = re.findall(r"^- \*\*(.+?):?\*\*(.*?)(?=^- \*\*|^\S|\Z)", section, re.M | re.S)
+    return {name: " ".join(body.split()) for name, body in found}
+
+
+def test_the_catalogue_has_an_entry_for_every_document_and_system():
+    text = _text(GAME_REFS / "documents.md")
+    assert re.findall(r"^## (\d+)\. (.+)$", text, re.M) == [(str(i), h) for i, h in enumerate(HEADINGS, 1)]
+    assert re.findall(r"^### 2\.(\d+) `<project>/docs/design/(.+)`$", _section(text, 2), re.M) == [
+        (str(i), d) for i, d in enumerate(ALWAYS, 1)]
+    systems = _entries(_section(text, 3))
+    assert list(systems) == SYSTEMS
+    assert all("?" in body for body in systems.values()), "every system asks its questions"
+    for number, documents in ((4, ONLINE), (5, MMO)):
+        entries = _entries(_section(text, number))
+        assert list(entries) == list(documents)
+        for name, file in documents.items():
+            assert f"`<project>/docs/design/{file}`" in entries[name], name
+            assert "?" in entries[name] or name == "System map", name
+    outline = re.findall(r"^\d+\. \*\*(.+?)[:.]?\*\*", _section(text, 6), re.M)
+    template = re.findall(r"^## \d+\. (.+)$", _text(GAME_TEMPLATES / "system.md"), re.M)
+    assert outline == template
 
 
 COVERAGE = {
@@ -84,6 +133,7 @@ def test_a_filled_coverage_map_and_a_prototypes_folder_lint_clean(tmp_path):
 def _lint(project):
     r = subprocess.run([sys.executable, str(SKILL_DIR / "scripts" / "check_docs.py"), "--root", str(project)],
                        capture_output=True, text=True, encoding="utf-8")
+    assert "error(s)," in r.stdout, "the linter did not finish: " + r.stdout + r.stderr
     return [ln for ln in r.stdout.splitlines() if re.search(r"\b[EW]\d{3}\b", ln)]
 
 

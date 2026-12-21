@@ -3,9 +3,9 @@
 Related: {{files}}
 
 ---
-Before the first use, keep the sections this game needs and delete this paragraph. Section 1 is kept at every size that has this map; section 2 when the game takes money or lets players trade, at any size; section 3 at `online` and `mmo`; section 4 at `mmo`. A removed section leaves its number unused: the others are not renumbered.
+Before the first use, keep the sections this game needs and delete this paragraph. Section 1 is kept at every size that has this map; section 2 when the game takes money or lets players trade, at any size; section 3 at `online` and `mmo`; section 4 at `mmo`. A removed section leaves its number unused: the others are not renumbered. Every row starts as `slice`, which is a placeholder: set the scope tier of each row first.
 
-Every part a shipped game of this size needs has one row. *Scope tier* is `slice`, `release` or `later`: the first tier that needs the part. *State* is `designed` (the cited section settles the part for its scope tier), `partial` (the cited section leaves some of it undecided), `missing` (nothing is written) or `out` (left out on purpose). *Document and section* cites the file and heading that settle the part; a document not written yet is named in words, never as a path. *Reason* is required for `out`. A part the table lacks gets a new row; a row is never deleted, it is set to `out`.
+Every part a shipped game of this size needs has one row. *Scope tier* is `slice`, `release` or `later`: the first tier that needs the part; where `slice` and `release` are one tier, write `slice`. *State* is `designed` (the cited section settles the part for its scope tier), `partial` (the cited section leaves some of it undecided), `missing` (nothing is written) or `out` (left out on purpose). *Document and section* cites the file and heading that settle the part; a document not written yet is named in words, never as a path. *Reason* is required for `out`. A part the table lacks gets a new row; a row is never deleted, it is set to `out`.
 
 ## 1. Every game
 | Part | Scope tier | State | Document and section | Reason |

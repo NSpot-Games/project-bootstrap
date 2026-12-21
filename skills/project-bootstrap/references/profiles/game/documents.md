@@ -22,8 +22,8 @@ carries the header, the *Decisions* section, the open-questions pointer and the 
 | `<project>/docs/design/shared-numbers.md` | – | section of `<project>/docs/design/core-rules.md` | file | file | file |
 | `<project>/docs/design/coverage.md` | – | file | file | file | file |
 
-To these are added a document for each system the game has (§3), from `online` up the documents of
-§4, and at `mmo` those of §5.
+To these are added, from `mid` up, a document for each system the game has (§3; at `small` only a
+system that outgrows a page), from `online` up the documents of §4, and at `mmo` those of §5.
 
 | Size | Design documents (guess) |
 |---|---|
@@ -33,14 +33,21 @@ To these are added a document for each system the game has (§3), from `online` 
 | `online` | 16 to 24 |
 | `mmo` | 25 to 35 |
 
-Count the files under `<project>/docs/design/`, without the coverage map. The counts are guesses
-that no project has measured. They are not targets: a system the game does not have gets no
+Count the Markdown files under `<project>/docs/design/`, without the coverage map. The counts are
+guesses that no project has measured. They are not targets: a system the game does not have gets no
 document.
+
+Two CSV registers sit in the same folder and are not counted. The asset register, at every size, has
+a row for each generated or bought asset: its source, tool, terms and limits. The content manifest,
+from `small` up, has a row for each item of content: its area, scope tier, dependencies, state and
+cost per unit.
 
 ## 2. The documents every game has
 
-At `prototype` the first two are one page each. At `small` each document is short: the "small"
-sentence of an entry is a paragraph or a short table. From `mid` up an entry needs all it lists.
+At `prototype` only the first two are written, one page each, holding what their Prototype line
+names. From `small` up a document settles everything under Settles. At `small` it is short: the Small
+line says how, and an item that line does not name is settled in one or two sentences. From `mid` up
+the document also settles what the Larger line names.
 
 ### 2.1 `<project>/docs/design/<product>-design.md`
 
@@ -48,8 +55,8 @@ sentence of an entry is a paragraph or a short table. From `mid` up an entry nee
   break ties; the core loop by timescale (a moment, a session, a week); session length; business
   model; the budgets of time, owner hours, monthly spend and asset credits; non-goals; the cap on
   concepts and currencies a player must learn; success criteria by phase.
-- **Prototype:** the one question the prototype answers and its pass line, the loop, and the
-  technology choice in three lines.
+- **Prototype:** the pitch and the player in one sentence, the one question the prototype answers and
+  its pass line, the loop, and the technology choice in three lines.
 - **Small:** the loop at two timescales, a moment and a session; success criteria for the first
   release only.
 - **Larger:** the loop at every timescale the game asks players to return on, and success criteria
@@ -60,8 +67,8 @@ sentence of an entry is a paragraph or a short table. From `mid` up an entry nee
 - **Settles:** the exact rules of the core loop, numbered; the data records, with ids; at least
   three worked examples with numbers, from the starting state to the result; what the rules engine
   may and may not depend on (no graphics, no clock, chance from a seed).
-- **Prototype:** the rules of the one loop, the input that triggers each action, and the playable
-  instance as one of the worked examples. The example folder chosen in C0's third question stays
+- **Prototype:** the numbered rules of the one loop, its data records, the input that triggers each
+  action, and the three worked examples, one of them the playable instance. The example folder chosen in C0's third question stays
   empty until M0 fills it.
 - **Small:** also holds the shared numbers as its opening section, and one section for each system
   of §3 the game has.
@@ -142,9 +149,10 @@ sentence of an entry is a paragraph or a short table. From `mid` up an entry nee
 
 ## 3. By system
 
-A system gets a document only when the game has it. From `mid` up it is
+A system is written only when the game has it. From `mid` up it is
 `<project>/docs/design/systems/<system>.md`, on the outline of §6. At `small` it is a section of
-`<project>/docs/design/core-rules.md`, and moves to its own file when it outgrows a page. Each entry
+`<project>/docs/design/core-rules.md`, and moves to that same path, on the same outline, when it
+outgrows a page. At `prototype` it is only the rules the one loop needs, in the core rules. Each entry
 lists the questions the Rules section must answer.
 
 - **Enemies and AI:** What does each enemy sense, and how far? How does it choose its next action,
@@ -189,8 +197,9 @@ Each is a file of its own, on the outline of §6.
 
 - **Network rules and servers**, `<project>/docs/design/network-and-servers.md`: What does the server
   decide, and what may a client decide? What is sent, how often, and at what size? What delay is
-  allowed, and what does a player see beyond it? How are players matched? What happens on a
-  disconnect, a reconnect and a server stop?
+  allowed, and what does a player see beyond it? How does a matched group reach a server? (Who is
+  matched with whom is settled in versus play when the game has it, and here only when it does not.)
+  What happens on a disconnect, a reconnect and a server stop?
 - **Accounts, privacy and moderation**, `<project>/docs/design/accounts-and-moderation.md`: How does
   a player sign in, recover and delete an account? What personal data is kept, why, where and for
   how long? What applies to minors? What can players say or show, how is it reported, who acts, and
@@ -204,7 +213,8 @@ Each is a file of its own, on the outline of §6.
 - **Live operations and running cost**, `<project>/docs/design/live-operations.md`: How does an
   update reach players, and how is it taken back? What can change without an update? What happens in
   an outage, and what are players told? What does the game cost per month at each player count, and
-  at what cost does it stop?
+  at what cost does it stop? At `mmo` also: Which live events run, and when? Who staffs the service
+  each week? What can support staff see, restore or change for a player, and how is that recorded?
 
 ## 5. At MMO size
 
