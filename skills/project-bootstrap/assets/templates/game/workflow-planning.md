@@ -7,7 +7,7 @@ Pass two is one or more planning milestones: milestones whose features are docum
 
 - **Planning milestone:** yes
 
-A planning milestone has plans, claims, evidence and a close like any other. Its exit comes from the list in §11.5.
+A planning milestone has plans, claims, evidence and a close like any other. Its exit is taken from the conditions of §11.5, for the documents it writes. The exit of a tier's last planning milestone is all five conditions, for the whole tier.
 - Complete a system's page where it stands: fill every heading that reads "Left to pass two.", number the rules, and keep the heading numbers. A system that needs a new file starts from `tools/templates/system.md`.
 - Each document has a writer, and a different agent that runs the buildable check (§11.4) on it.
 - The task is to decide. Choose, and mark the choice *recommended, not confirmed* or `tune in play`. Stop only for scope, money, a licence or a pillar.
@@ -58,7 +58,7 @@ All five hold for the open tier. The number of documents is never the measure.
 4. The contradiction pass over all of these documents returns nothing.
 5. No open question blocks the next two milestones.
 
-The documents of the open tier are those named in its rows of the coverage map, and the design documents those cite.
+The documents of the open tier are those named in its rows of the coverage map, and the design documents those cite. A cited page of a system whose scope tier is not open is not one of them: the contradiction pass reads it, and it does not take the buildable check.
 
 ### 11.6 The freeze
 When planning is complete the open tier is frozen, `docs/design/core-rules.md` included. Changing a frozen rule takes an ADR, and the change edits every document it touches in the same commit. Changing a value marked `tune in play` does not.

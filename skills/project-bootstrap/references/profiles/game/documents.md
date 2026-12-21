@@ -154,7 +154,8 @@ A system is written only when the game has it. From `mid` up it is
 `<project>/docs/design/systems/<system>.md`, on the outline of §6. At `small` it is a section of
 `<project>/docs/design/core-rules.md`, and moves to that same path, on the same outline, when it
 outgrows a page. At `prototype` it is only the rules the one loop needs, in the core rules. Each entry
-lists the questions the Rules section must answer.
+lists the questions the Rules section must answer. Where an entry puts something in `###` sections
+under its Rules, at `small` they are `###` sections of the system's own section.
 
 - **Enemies and AI:** What does each enemy sense, and how far? How does it choose its next action,
   and what does it do when no action is possible? How does it warn the player before it acts? How

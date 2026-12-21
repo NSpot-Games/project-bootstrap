@@ -205,7 +205,8 @@ documents.
 5. No open question blocks the next two milestones.
 
 The documents of the open tier are those named in its coverage rows, and the design documents those
-cite.
+cite. A cited page of a system whose scope tier is not open is not one of them: the contradiction
+pass reads it, and it does not take the buildable check.
 
 **The buildable check** is done by an agent that wrote none of the document. Without a second agent,
 a new session that did not write it does the check, and the same holds for the contradiction pass.
@@ -257,11 +258,12 @@ A repository that already holds vision notes or design documents takes the docs-
    `<project>/docs/design/coverage.md`.
 2. Run the contradiction pass (§4) over them, for its list only. Never edit a document classed as
    *history*. Put each contradiction to the owner as step 3 of `references/core/adoption.md §4`
-   says, and write the answer into the new design documents.
+   says, and write the answer into the design documents, a *contract* document that becomes one
+   included.
 3. Write only what the map shows as `missing` or `partial`, in the groups of §3 and behind their
    gates.
 
 A document classed as *contract* that settles its part becomes the design document for it as it is;
-add only the header, the Decisions section and the changelog it lacks. When no playable build
-exists, M0 is still the prototype. When a playable prototype already has the owner's verdict, M0 is
-the test harness instead.
+add only the header, the Decisions section and the changelog it lacks, and the owner's answers from
+step 2. When no playable build exists, M0 is still the prototype. When a playable prototype already
+has the owner's verdict, M0 is the test harness instead.
