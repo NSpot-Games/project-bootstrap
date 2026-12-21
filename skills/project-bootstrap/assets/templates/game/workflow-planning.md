@@ -30,6 +30,7 @@ A prototype answers one question, against a pass line written before it is built
 - **When the days run short,** drop the goal first; the loop then joins the kept toy's feature, and three features remain. Never cut the pack.
 - **The toy to keep** is the owner's choice. Ask when the toys feature closes. With no answer when the next feature is to start, keep the one that shows the question best, record that default in `docs/OPEN-QUESTIONS.md`, and leave the others playable.
 - **The core rules:** a toy may depart from them. The feature that develops the kept toy corrects their document in the same commit.
+- **The example:** where the prototype is the whole project, the feature that builds the loop saves its playable instance in the example folder.
 - **Technology:** whatever is quickest to run and show. Use the game's final engine only when feel, physics or looks are the question. The choice binds the prototype only.
 - **Assets:** placeholder or free, each free one with its row in the register (§11.8). No credits are spent before the verdict *continue*.
 - **Code:** each prototype has its own folder, a later one for the same question too. Its code is throwaway, and product code never imports from it. A part enters the product only when a review approves that part by name; a planned feature then moves it into the product's source. Its rules and data may be kept.
@@ -77,8 +78,9 @@ When planning is complete the open tier is frozen, `docs/design/core-rules.md` i
 
 ### 11.7 Technology
 The engine, the tools and the services were chosen from dated sources, and the choice is an ADR. Check it again before the first milestone that builds the `slice` tier, and again before release. A project that is only a prototype does not check it again.
-Search current sources and compare the options in a short table: the source and its date, the licence, a fallback, a recommendation. A source older than 60 days is a lead to check, not an answer. When two options remain, propose a time-boxed trial. The owner accepts the result as an ADR. New evidence against an accepted choice is reported as a finding; the choice is never reopened silently.
+Search current sources and compare the options in a short table in the architecture document: the source and its date, the licence and limits, a fallback, a recommendation. Before release, read again the terms and the price of everything in the build and every service it calls. A source older than 60 days is a lead to check, not an answer. When two options remain, propose a time-boxed trial. The owner accepts the result as an ADR. New evidence against an accepted choice is reported as a finding, a row in `docs/OPEN-QUESTIONS.md` for the owner; the choice is never reopened silently.
+A person opens every account, accepts every licence or terms, signs in for the first time and pays. An agent never does: it says what is needed, what it costs and what the terms limit, then waits.
 
 ### 11.8 Assets and release
-Every asset that is generated, bought or taken from a free source has a row in `docs/design/asset-register.csv` from the day it enters the repository: its source, tool, terms and the day they were read, revenue or territory limits, and whether it is a placeholder or final.
+Every asset that is generated, bought or taken from a free source has a row in `docs/design/asset-register.csv` from the day it enters the repository: its source, tool, terms and the day they were read, revenue or territory limits, and whether it is a placeholder or final. One whose limits rule out how the game will be sold is replaced before release.
 Before a release, compare the assets in the build with the register. An asset with no row, whether generated, bought or taken from a free source, stops the release until it has one or is removed.

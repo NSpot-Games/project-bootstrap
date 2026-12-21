@@ -1,5 +1,6 @@
 """The game profile: its sizes, its documents, and the templates a game project copies."""
 import csv
+import datetime as dt
 import re
 import shutil
 import subprocess
@@ -308,6 +309,49 @@ def test_the_project_carries_the_rules_for_building_a_prototype():
                  "only when a review approves that part by name", "it never judges whether the game is fun",
                  "A reached pass line is the recommendation to continue, never the verdict itself",
                  "The feature that develops the kept toy corrects", "long-term retention",
+                 "the feature that builds the loop saves its playable instance in the example folder",
                  "The close sets the prototype milestone `done` when its features are ticked and the playtest "
                  "pack opens; the evidence file lists the verdict and the pass line as not checked yet"):
         assert rule in kit and rule in project, rule
+
+
+CAPABILITIES = ["engine", "server", "concept art", "mesh", "rig", "motion", "sound", "music", "voice", "maps",
+                "strings", "unit test", "play driver", "visual check", "simulator", "load bots",
+                "crash reports", "telemetry", "release"]
+PRODUCTS = ("Godot", "Unity", "Unreal", "Phaser", "Three.js", "Babylon", "Svelte", "Colyseus", "Nakama",
+            "SpacetimeDB", "Blender", "Tripo", "Meshy", "ElevenLabs", "Higgsfield", "Sentry", "Playwright")
+
+
+def test_every_capability_says_when_it_is_needed_and_what_proves_it():
+    rows = [ln for ln in _section(_text(GAME_REFS / "technology.md"), 2).splitlines() if ln.startswith("| ")]
+    body = {r.split("|")[1].strip().lower(): r for r in rows}
+    for name in CAPABILITIES:
+        assert name in body, name
+        assert all(c.strip() for c in body[name].strip("|").split("|")), name
+
+
+def test_every_candidate_carries_a_source_and_the_day_it_was_checked():
+    section = _section(_text(GAME_REFS / "technology.md"), 3)
+    rows = [ln for ln in section.splitlines() if ln.startswith("| ") and "https://" in ln]
+    kinds = " ".join(r.split("|")[1].lower() for r in rows)
+    for kind in ("puzzle", "2d browser", "mobile", "3d browser", "stylised 3d", "realistic 3d", "sessions", "mmo"):
+        assert kind in kinds, kind
+    for name in CAPABILITIES:
+        assert name in section.lower(), name
+    table = [ln for ln in section.splitlines() if ln.startswith("| ") and not ln.startswith("| For")]
+    assert table == rows, "a row without a source"
+    for r in rows:
+        dt.date.fromisoformat(r.strip().strip("|").split("|")[-1].strip())
+    assert "older than 60 days" in " ".join(section.split())
+
+
+def test_product_names_live_only_in_the_dated_table():
+    profile = SKILL_DIR / "references" / "profiles" / "game.md"
+    files = [GAME_REFS / n for n in ("documents.md", "planning.md", "prototype.md")] + ([profile] if profile.exists() else [])
+    for p in files + sorted(GAME_TEMPLATES.iterdir()):
+        for name in PRODUCTS:
+            assert not re.search(rf"\b{re.escape(name)}\b", _text(p)), (p.name, name)
+    technology = _text(GAME_REFS / "technology.md")
+    for number in (1, 2, 4, 5):
+        for name in PRODUCTS:
+            assert not re.search(rf"\b{re.escape(name)}\b", _section(technology, number)), (number, name)

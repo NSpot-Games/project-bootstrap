@@ -40,8 +40,8 @@ document.
 
 Two CSV registers sit in the same folder and are not counted. The asset register, at every size, has
 a row for each asset that is generated, bought or taken from a free source: its source, tool, terms
-and limits. The content manifest, from `small` up, has a row for each item of content: its area, scope
-tier, dependencies, state and cost per unit.
+and limits (`references/profiles/game/technology.md §5`). The content manifest, from `small` up, has
+a row for each item of content: its area, scope tier, dependencies, state and cost per unit.
 
 ## 2. The documents every game has
 
@@ -114,8 +114,9 @@ the document also settles what the Larger line names.
 
 ### 2.7 `<project>/docs/design/architecture.md`
 
-- **Settles:** the engine and stack; the rules core, kept apart from the picture; saves; the
-  performance budget for each device class; the test harness; the CI budget
+- **Settles:** the engine and stack, with the comparison they were chosen from
+  (`references/profiles/game/technology.md §4`); the rules core, kept apart from the picture; saves;
+  the performance budget for each device class; the test harness; the CI budget
   (`references/core/economy.md §3`); the telemetry events, while telemetry has no document of its
   own.
 - **Small:** one line per module, one save record, one reference device with its frame time, memory

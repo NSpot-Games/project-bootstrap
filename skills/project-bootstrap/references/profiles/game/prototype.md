@@ -44,6 +44,7 @@ the project-build skill, its features one after another and never many at once. 
   in the example folder.
 - **Technology:** whatever is quickest to run and show, usually a browser. Use the game's final
   engine only when feel, physics or looks are the question. The choice binds the prototype only.
+  `references/profiles/game/technology.md §3` lists places to start.
 - **Assets:** placeholder or free. No credits are spent before the verdict *continue*. Each free
   asset gets its row in `<project>/docs/design/asset-register.csv` on the day it enters the
   repository.

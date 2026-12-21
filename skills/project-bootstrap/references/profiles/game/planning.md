@@ -72,7 +72,9 @@ From `small` up the documents are written in three groups, in this order:
    core loop. The example covers the core loop only: it names the other systems it meets and does
    not resolve them.
 3. **Shape:** one page for every system in scope; `<project>/docs/design/look-and-sound.md`, as
-   direction only; `<project>/docs/design/architecture.md`, in full except the performance budgets;
+   direction only; `<project>/docs/design/architecture.md`, in full except the performance budgets,
+   with the comparison of technology made in the brainstorm
+   (`references/profiles/game/technology.md §4`);
    `<project>/docs/design/production-plan.md`, with rough counts.
 
 **A system is in scope** when the game is to have it in any scope tier, `later` included. The
