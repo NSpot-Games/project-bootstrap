@@ -116,18 +116,24 @@ self-check counts; the contradiction list. It ends with the review line of `SKIL
 all the paths. The next group starts when the owner replies. An owner who wants a gate for each
 document says so and gets it.
 
-A session that resumes looks for that commit body for the last group written. Without it, run the
-pass and post the gate. With it, and nothing of the next group written, post the gate again.
+A session that resumes first finishes a part-written group: the documents still missing, and the
+reader for each one that has had none. Then it looks for that commit body for the last finished
+group. Without it, run the pass and post the gate. With it, and nothing of the next group written,
+post the gate again.
 
 Without agents the three gates do not apply: a session that cannot start agents writes one document
 a session, each behind its own gate. The contradiction pass is then a session of its own after the
-last document of each group, and its result goes into the next gate message.
+last document of each group, and its result goes into the next gate message. A session that resumes
+writes the next missing document of a part-written group; when the last group is finished and no
+commit body says its pass ran, the pass is this session's work.
 
 **One sitting.** From `small` up, an owner who asks to finish in one sitting keeps the groups, their
 order, the readers, the contradiction passes and the three gates; the next group starts in the same
 session, on the owner's reply. `SKILL.md §3a` applies only when the owner also waives the gates, or
 when no agents can be started. Then the groups keep their order, and its row for the least-reviewed
-documents is written. At `prototype` size `SKILL.md §3a` applies, and M0 writes the example instance.
+documents is written. With agents, the readers and the contradiction pass after each group still run,
+gates or none. Without agents, the passes are left to a later session, and that row says so. At
+`prototype` size `SKILL.md §3a` applies, and M0 writes the example instance.
 
 After the third gate the roadmap and generation follow, as `SKILL.md §3`(c) and `SKILL.md §4` have
 them.
@@ -284,17 +290,22 @@ A repository that already holds vision notes or design documents takes the docs-
 
 A document classed as *contract* that settles its part becomes the design document for it as it is;
 add only the header, the Decisions section and the changelog it lacks, and the owner's answers from
-step 2. When no playable build exists, M0 is still the prototype. When a playable prototype already
+step 2.
+
+When no playable build exists, M0 is still the prototype. When a playable prototype already
 has the verdict *continue*, M0 is the test harness instead (`references/profiles/game.md §5`); when
-its verdict is *change*, M0 is a new prototype.
+its verdict is *change*, M0 is a new prototype. At `prototype` size a verdict *continue* leaves
+nothing to build: first ask the owner for a larger size (§1), and go on at that size.
 
 **A repository with code** takes one of two paths. Ask the owner for a prototype's verdict when no
 file records it.
 
 - **Its only code is a prototype.** It is not brownfield: it takes the greenfield path, or docs-first
   when it also holds documents. Move the prototype to `<project>/prototypes/<question>/` in the first
-  commit on the bootstrap branch. Its verdict picks M0, as above; with no verdict yet, M0 is still
-  the prototype.
+  commit on the bootstrap branch. If `<project>/docs/.check_docs.toml` exists by then, add
+  `prototypes` to its `exclude` in the same commit; if not, lint reports from inside the folder are
+  expected until generation writes that file. Its verdict picks M0, as above; with no verdict yet,
+  M0 is still the prototype.
 - **It holds product code.** At `prototype` size, leave that code alone and write the two documents.
   From `small` size up:
   1. Do steps 1 to 4 of `references/core/adoption.md §2`: the inventory and the recovery.

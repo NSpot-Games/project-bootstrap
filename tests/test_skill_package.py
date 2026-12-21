@@ -638,3 +638,40 @@ def test_lean_contract_pair_checks_the_tests_and_not_the_code():
     out = _mock("feature.js", "lean", {**FEATURE_ARGS, "stages": stages, "testFiles": "tests/test_x.py", "maxAgents": 6})
     assert out["result"]["stoppedAt"] is None
     assert out["calls"] == ["M0-01 T1 tests", "M0-01 T1 tests-check", "M0-01 T2 code", "M0-01 review"]
+
+
+# --------------------------------------------------------------------------- project-build: planning milestones and the verdict
+
+@needs_node
+def test_a_planning_milestones_documents_are_marked_and_reviewers_accept_it():
+    out = _mock("ground.js", "plain", {**GROUND_ARGS, "planning": True})
+    assert out["result"]["stoppedAt"] is None
+    ground, review = out["prompts"][0], out["prompts"][1]
+    assert 'every task that writes a document ends with "**Checked:** yes"' in ground
+    assert "A task that only writes documents is never marked" not in ground
+    assert "the task is to decide" in ground
+    assert "runs this feature's own tests" not in ground, "documents have no tests of their own"
+    assert "the mark is right on every task that writes a document" in review
+    assert "a task that needs a decision nobody has made" not in review
+
+
+@needs_node
+def test_any_other_milestones_documents_stay_unmarked():
+    out = _mock("ground.js", "plain", GROUND_ARGS)
+    assert "A task that only writes documents is never marked" in out["prompts"][0]
+    assert "the task is to decide" not in out["prompts"][0]
+    assert "a task that needs a decision nobody has made" in out["prompts"][1]
+
+
+def test_a_planning_milestone_and_a_verdict_are_written_where_a_build_reads_them():
+    skill = " ".join(_text(BUILD_DIR / "SKILL.md").split())
+    sittings = _text(BUILD_DIR / "references" / "sittings.md")
+    assert "when the milestone's exit is the owner's verdict" in skill
+    assert "its evidence file does not record *continue*" in skill, "a resumed build waits too"
+    assert "## 2a. A planning milestone" in sittings
+    flat = " ".join(sittings.split())
+    assert "*recommended, not confirmed*" in flat and "`tune in play`" in flat
+    assert "promote nothing before the verdict" in flat
+    assert "never covered by \"accept all\"" in flat and "milestone outline" in flat
+    for text in (flat, skill, " ".join(_text(ROOT / "README.md").split())):
+        assert "has not been measured" not in text

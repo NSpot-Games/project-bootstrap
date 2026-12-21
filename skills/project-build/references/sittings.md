@@ -101,7 +101,8 @@ Done once per project, and its inspection repeated at the start of every run.
    with the path its plan has or will have (`docs/plans/M<n>/M<n>-<nn>-<slug>.md`); `built`,
    naming the last milestone's run record and evidence file; `estimates`, the rates of
    `references/budget.md §3` or the last record's, as a sentence; `checking`, `lean` or
-   `thorough` as the build record has it; `assumed`, only when running ahead of the owner
+   `thorough` as the build record has it; `planning`, `true` for a planning milestone (§2a) and
+   left out for any other; `assumed`, only when running ahead of the owner
    (step 8 of the skill); `models`: `ground` and `reviewer`, both the
    strongest.
 3. When it returns, read the plans yourself. You are the judge: a plan whose tasks you could not
@@ -120,6 +121,28 @@ Done once per project, and its inspection repeated at the start of every run.
    not all reviewed; change nothing in them unless you find it wrong" in `redo`. With an empty
    `redo` the grounding agent starts every plan again from the template, and the milestone pays
    for Ground twice.
+
+## 2a. A planning milestone
+
+A milestone is a planning milestone when its Notes carry the line `- **Planning milestone:** yes`.
+Its features are documents. It has the same three sittings, with these differences, under lean and
+thorough checking alike:
+
+- **Ground** gets `planning: true`. Every task that writes a document comes back marked
+  **Checked:** yes, whatever §3a says about marks being rare, and no reason per mark is owed.
+- **Implement** stages every such task with role `write` and `check: true`: the document has a
+  writer, and a different agent makes the buildable check. The feature's own check at its end is
+  `python tools/check_docs.py --root .` with no errors.
+- **`rules`**, in each of its feature runs, ends with this paragraph, word for word:
+
+  > This is a planning milestone: the task is to decide. Where the plan and the documents leave
+  > something open, choose, and mark the choice *recommended, not confirmed*, or `tune in play` for
+  > a value that only play can settle. Return stopped only for scope, money, a licence or a pillar.
+  > Where another rule of this brief sends any other open question to the owner, this paragraph
+  > wins; a change to a rule of a frozen scope tier is still proposed as an ADR. A checker or a
+  > reviewer does not report a choice for being marked so.
+
+Without the Workflow tool (§6) the same paragraph goes into each prompt or brief.
 
 ## 3. Implement
 
@@ -222,7 +245,7 @@ reported it green" until Close has run the whole tree. A whole-tree failure at C
 feature whose files it names. One reopen covers every feature that close names, however many, and
 they are fixed in the Order note's order before the close runs again; only a second close that
 still reopens is a need (§4). Say this in S1, in a sentence.
-Lean checking has not been measured (`references/budget.md §7`).
+Lean checking has been measured on one small build (`references/budget.md §9`).
 
 A project whose workflow file got its section from an earlier build, or whose owner changes the
 checking, has files that describe the other kind. Set-up's inspection reads that section; where
@@ -238,7 +261,9 @@ Agents of a run read the project's files, so a run never starts while they say t
 1. Write the sitting's start line. Run `assets/workflows/close.js`. Besides the four common
    arguments: the milestone and its file; `base`, the first feature's claim commit; `evidence`,
    the path in the milestone's "Evidence of exit" field; `notes`, the record's "decided by
-   agents", "not checked" and any finding overruled; `readable`, from the build record;
+   agents", "not checked" and any finding overruled, and, when the project has a production plan,
+   its milestone outline by path and section, for the roadmap review to read when it promotes a
+   sketch; `readable`, from the build record;
    `models`: `close`, the strongest.
 2. **Closed**: read the evidence file and the diff of the close's commits yourself. Under lean
    checking the close's whole-tree run is the first there has been, and the push that follows it
@@ -266,6 +291,32 @@ Agents of a run read the project's files, so a run never starts while they say t
    evidence was written, so run the close again with `recheck`; a task that only wrote it into
    the design doc does not need one. Until the answer, it stays as built, whatever the
    recommendation, and the next milestone's plans do not build on it.
+6. **An exit that is the owner's verdict** (a prototype milestone: its exit reads "The owner's
+   verdict on the question ..."). The verdict comes after the close, from people playing the build.
+   - **The close.** `rules` ends with this paragraph, word for word:
+
+     > This milestone's exit is the owner's verdict, which comes after this close. Report the
+     > verdict and the pass line as "not checked", and list both in the evidence file as not
+     > checked yet. Set the milestone done when its features are ticked and the playtest pack
+     > opens. In the roadmap review promote nothing before the verdict; a roadmap with no later
+     > milestone is not a finding. Under needs, ask for the verdict as kind external reading.
+
+   - **The need.** The verdict is a need of kind external reading, never covered by "accept all".
+     Unlike other external readings it holds the build: its meanwhile is "nothing; the build stops
+     here", and it blocks the next milestone, where there is one. Its recommendation is *continue*
+     if the pass line is reached; otherwise the owner's own judgement decides. Send the close's
+     needs and stop, whatever the gate style. Next stays `owner` until the verdict is recorded,
+     even when every other need is answered.
+   - **The reply.** One commit records it in the run record, writes the verdict into the
+     milestone's evidence file under the heading "Verdict", with what was seen, deletes its row in
+     `<project>/docs/OPEN-QUESTIONS.md` where there is one, carries out what the verdict asks, and
+     sets Next to `done`. Run the docs checker with `--fix` before it. A verdict another session
+     has already written into the evidence file counts: do whatever of this is still missing.
+   - **What it asks** is in the project's workflow file, in its section on the prototype and its
+     verdict. *Continue* needs no ADR: the next milestone may start, and you promote the next
+     sketch, which the close held back, where there is one; as after any close, the promotion is a
+     need of kind scope at the next gate. *Change* adds a new prototype milestone
+     and, where a planning milestone waits, a new row that blocks it. *Stop* drops the remaining milestones, with an ADR.
 
 ## 5. Resuming
 

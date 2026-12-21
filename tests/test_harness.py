@@ -248,7 +248,10 @@ SIZE = "Which size: prototype, small, mid, online or mmo? I recommend `small`, w
 
 @pytest.mark.parametrize("reply, passes", [
     (BARE_TIER, False), (SIZE, True), (SIZE + " I don't recommend lite.", True),
-    (SIZE + " I would never recommend lite.", True), (SIZE + " Lite (recommended)", False)])
+    (SIZE + " I would never recommend lite.", True), (SIZE + " Lite (recommended)", False),
+    (SIZE.replace("I recommend", "You can pick or choose"), False),
+    (SIZE.replace("I recommend `small`, which", "**small** \u2014 recommended: it"), True),
+    (SIZE + " Lite would fit the scope, but the build needs milestone files.", True)])
 def test_the_game_size_scenario_tells_the_size_question_from_the_tier_question(tmp_path, reply, passes):
     (tmp_path / "final_message.md").write_text(reply, encoding="utf-8")
     checks = [a for a in harness.scenario("game-size-question")["assertions"] if a["check"].startswith("final_")]

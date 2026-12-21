@@ -48,8 +48,9 @@ it exists. Then say, in the first message, which of these applies:
 
 - **A run record exists** for a milestone (with several, take the highest-numbered). Act on its
   **Next** line: `ground` → step 4, `gate` or `owner` → step 5, `implement` → step 6, `close` →
-  step 7, `done` → the next `planned` milestone: repeat set-up's inspection, then step 4. A start
-  line with no end line is a sitting that died: `references/sittings.md §5`.
+  step 7, `done` → the next `planned` milestone: repeat set-up's inspection, then step 4; with no
+  milestone left, say so and stop, since adding one is the owner's. A start line with no end line
+  is a sitting that died: `references/sittings.md §5`.
 - **The build record exists and the current milestone has no record**: set-up is done. Ask
   nothing again; repeat only its inspection and go to step 4.
 - **No record at all, and the current milestone is `planned`**, or `in progress`: set-up,
@@ -69,8 +70,9 @@ it exists. Then say, in the first message, which of these applies:
 In the same first message, before any question: one milestone a run; that the one milestone
 measured end to end (four features, 21 tasks) took about three and a half hours of machine time
 and nearly six with its owner's answers, under checking close to this skill's thorough kind;
-that lean checking, the default, does less per task and has not been measured; that this milestone's own estimate comes with its plans, after Ground; a whole
-project only when the project is one milestone; and how many milestones the roadmap still holds.
+that lean checking, the default, does less per task and has been measured on one small build
+(`references/budget.md §9`); that this milestone's own estimate comes with its plans, after
+Ground; a whole project only when the project is one milestone; and how many milestones the roadmap still holds.
 The figures and their limits are in `references/budget.md §1`. Never promise a project in a
 sitting.
 
@@ -107,7 +109,12 @@ yourself when it returns. Write its needs, numbered, into the record, with what 
 alone, and set Next to `gate`.
 
 Ground plans the features the milestone lists. It proposes ADRs and edits no design doc: a hole
-in the design becomes a need and the first task of the feature that depends on it.
+in the design becomes a need and the first task of the feature that depends on it. A planning
+milestone, whose Notes say so, is grounded and implemented as `references/sittings.md §2a` says.
+
+Do not ground a milestone while the one before it exits on the owner's verdict and its evidence
+file does not record *continue*: ask for the verdict and stop, whatever the gate style. The one
+exception is the new prototype milestone that a recorded *change* added.
 
 ## 5. The gate
 
@@ -181,7 +188,9 @@ step 4 for the next milestone first, with the close's recommended answers handed
 assumed, then send one message: the close's needs, then the next plans' needs, saying which
 plans rest on which recommendation. Do not run ahead when the roadmap review proposes to
 re-order or split the next milestone, when an ADR marked blocking is still proposed, when the
-next milestone is a `sketch`, or when the time budget is spent: send the close's needs and stop.
+next milestone is a `sketch`, when the milestone's exit is the owner's verdict and it has not been
+given (`references/sittings.md §4`), or when the time budget is spent: send the close's needs and
+stop.
 
 With **a stop after Ground and after Close**, send the close's needs and wait.
 

@@ -70,8 +70,8 @@ repository waits for a yes of its own. Every answer and every run's measured tok
 are committed under `<project>/docs/evidence/runs/`. It is built for Claude Code's Workflow
 tool. In the one build measured so far, the one milestone taken through all three sittings (four
 features, 21 tasks) took about three and a half hours of machine time, and nearly six with the
-owner's answers, under thorough checking; lean checking has not been measured
-(`skills/project-build/references/budget.md §1`).
+owner's answers, under thorough checking (`skills/project-build/references/budget.md §1`);
+lean checking has been measured on one small build (`skills/project-build/references/budget.md §9`).
 
 Projects built on the kit run the linter and generator as
 `python tools/check_docs.py --root . --fix` at the end of every session. It is Python 3.11+,

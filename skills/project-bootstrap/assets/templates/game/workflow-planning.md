@@ -17,6 +17,7 @@ A planning milestone has plans, claims, evidence and a close like any other. Its
 
 ### 11.2 Scope tiers
 Three: `slice`, `release` and `later`. In a `small` game `slice` and `release` are one tier. One tier is open at a time.
+- Each tier is a phase of the roadmap. `P1` is `slice`, with the prototype and the planning milestones in it, and its exit is the slice's. A later tier's phase is a sketch, and becomes `active` when the tier opens. A phase that opens does not change the project's documentation tier.
 - `slice` opens on the prototype's verdict *continue*.
 - The owner opens the next tier, at the close of the last milestone of the tier before it. Its planning milestones come first, and §11.5 must hold before anything in it is built.
 - Work tagged for a closed tier is not built. A document about it fixes only what would be costly to change later: data formats and ids, save and account data, server limits, the shape of the economy, licence rules.

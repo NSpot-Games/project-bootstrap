@@ -6,6 +6,7 @@ const [, , scriptPath, scenario] = process.argv
 const args = JSON.parse(fs.readFileSync(0, 'utf8') || 'null')
 const body = fs.readFileSync(scriptPath, 'utf8').replace('export const meta', 'const meta')
 const calls = []
+const prompts = []
 const work = { outcome: 'done', commits: ['abc1234 a commit'], verification: [], notes: 'a note', stopped: '' }
 const grounded = { outcome: 'grounded', plans: [], order: '- **Order:** one', needs: [], decidedAlone: [], notConfirmed: [], rejected: [], commits: [], stopped: '' }
 let checks = 0
@@ -13,6 +14,7 @@ let checks = 0
 async function agent(prompt, opts) {
   const label = (opts && opts.label) || ''
   calls.push(label)
+  prompts.push(prompt)
   if (/ review( 2)?$/.test(label) && !/plan review/.test(label)) {
     if (scenario === 'silent-review') return null
     if (scenario === 'blocking-review' && !/ 2$/.test(label)) return { blocking: [{ file: 'a.py', why: 'wrong', howToShowFailing: 'run it' }], nonBlocking: [], checked: '', stopped: '' }
@@ -37,5 +39,5 @@ async function agent(prompt, opts) {
 const parallel = thunks => Promise.all(thunks.map(t => t().catch(() => null)))
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 new AsyncFunction('args', 'agent', 'parallel', 'pipeline', 'phase', 'log', 'budget', body)(args, agent, parallel, null, () => {}, () => {}, { total: null })
-  .then(result => process.stdout.write(JSON.stringify({ result, calls })))
+  .then(result => process.stdout.write(JSON.stringify({ result, calls, prompts })))
   .catch(e => { process.stderr.write(String(e && e.stack || e)); process.exit(1) })
