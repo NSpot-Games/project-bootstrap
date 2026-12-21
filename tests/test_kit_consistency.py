@@ -427,5 +427,5 @@ def test_docs_first_detail_lives_in_the_reference_and_the_skill_orders_it_read()
                                "Keep the linter off frozen prose"), 1):
         assert f"{n}. **{title}" in section
     # Inside the reference a bare section number would mean the reference's own section.
-    bare = re.findall(r"(?<!`SKILL\.md )(?<!DOCS\.md )(?<!\(`)§\w+", section)
+    bare = re.findall(r"(?<!`SKILL\.md )(?<!DOCS\.md )(?<!planning\.md )(?<!technology\.md )(?<!\(`)§\w+", section)
     assert bare == [], bare

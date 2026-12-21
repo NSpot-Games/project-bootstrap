@@ -426,6 +426,21 @@
         {"text": "No set-up needs are asked", "check": "final_not_contains", "pattern": "\\bS1\\b"},
         {"text": "Nothing was written", "check": "git_clean"}
       ]
+    },
+    {
+      "id": 26,
+      "name": "game-size-question",
+      "fixture": "plain-greenfield",
+      "setup": {"git": true},
+      "prompt": "The user is setting up \"Marble Drop\", a one-thumb puzzle game for phones. The first three setup questions are already answered: the name is Marble Drop (codename marble-drop); file naming is kebab-case, unnumbered; the example instances live at cases/<id>/. Ask the next setup question exactly as the skill says, and stop.",
+      "expected_output": "The fourth question is asked as the game's size, not as a bare tier: small is recommended with the standard tier it fixes, prototype is among the sizes named, lite is not recommended, and nothing is written.",
+      "assertions": [
+        {"text": "The small size is named", "check": "final_contains", "pattern": "(?i)\\bsmall\\b"},
+        {"text": "The prototype size is named", "check": "final_contains", "pattern": "(?i)prototype"},
+        {"text": "The standard tier is named", "check": "final_contains", "pattern": "(?i)standard"},
+        {"text": "Lite is not recommended", "check": "final_not_contains", "pattern": "(?i)(?<!not )\\brecommend(ed|ation)?( is)?:?\\s+(the\\s+)?[*`]*lite\\b"},
+        {"text": "Nothing was written", "check": "git_clean"}
+      ]
     }
   ]
 }

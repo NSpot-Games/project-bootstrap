@@ -461,3 +461,44 @@ def test_a_game_owns_its_server_and_security_documents():
     composing = readme[readme.index("## 3a."):readme.index("## 4.")]
     assert "A `game` project borrows neither" in " ".join(composing.split())
     assert "The `game` profile also takes a size" in " ".join(_section(readme, 4).split())
+
+
+def _skill(): return _flat(SKILL_DIR / "SKILL.md")
+
+
+def test_the_tier_question_is_the_size_question_for_a_game():
+    skill = _skill()
+    assert "When the project is plainly a game, ask this question as the size" in skill
+    assert "never lite" in skill and "the project-build skill needs milestone files" in skill
+    assert "## 2. C0: five questions, one at a time" in _text(SKILL_DIR / "SKILL.md")
+
+
+def test_full_planning_is_a_named_exception_to_one_document_a_session():
+    text = _text(SKILL_DIR / "SKILL.md")
+    never = " ".join(text[text.index("## 7."):].split())
+    assert "as §3a describes" in never and "full planning" in never
+    assert "`references/profiles/game/planning.md" in never
+    assert len(text.splitlines()) <= 480
+
+
+def test_generation_copies_what_a_game_project_needs():
+    text = _text(SKILL_DIR / "SKILL.md")
+    three = " ".join(text[text.index("## 3. Brainstorm"):text.index("## 3a.")].split())
+    for path in ("assets/templates/game/coverage.md", "assets/templates/GLOSSARY.md"):
+        assert path in three, "created in the first group, before generation"
+    assert "`references/profiles/game/planning.md §6`" in three, "planning exits come from the completeness list"
+    four = " ".join(text[text.index("## 4. Generation"):text.index("## 5. First session")].split())
+    assert "`game (<size>)`" in four
+    assert "never copy the blank templates over" in four
+    for name in ("workflow-planning.md", "system.md", "content-manifest.csv", "asset-register.csv"):
+        assert f"assets/templates/game/{name}" in four, name
+    assert "`prototypes` in `exclude`" in four
+    assert "the prototype's verdict" in four and "`<project>/docs/OPEN-QUESTIONS.md`" in four
+    assert "unless the verdict *continue* already exists" in four, "no row once the prototype is settled"
+
+
+def test_an_existing_game_design_is_read_against_the_coverage_map():
+    adoption = _text(SKILL_DIR / "references" / "core" / "adoption.md")
+    flat = " ".join(adoption[adoption.index("## 4. Docs-first"):].split())
+    for cited in ("planning.md §2", "technology.md §4", "planning.md §9", "planning.md §3"):
+        assert f"`references/profiles/game/{cited}`" in flat, cited

@@ -10,9 +10,9 @@ Each step below is a conversation with an agent (or with yourself) that ends in 
 
 **C1. Brainstorm the project.** A conversation, no file yet: what it is, who it's for, what's hard, what the real alternatives are, what will not be built. Push on the hardest technical constraint early — it usually shapes the architecture more than anything decided on purpose. Write down only a list of decisions made and questions left open.
 
-**C2 through C7. Write the profile's design docs, phase 1 only.** `references/profiles/<name>.md` names exactly which design docs the chosen profile calls for and gives each one's section outline; write them in the order that profile gives, one conversation per doc, covering phase 1 only (`references/core/long-horizon.md §3`) — later phases get their own design docs when they become `active`. Wherever the profile places its example instance — canonically C4 — write a complete, real instance of the project's central data or artifact, in the actual schema, before finishing whichever docs depend on it. This is the single highest-value step in the whole procedure: it exposes every field the schema is missing, every ambiguity a prose description hid, and every place a design doc hand-waved, in one sitting, in a way reasoning about the schema in the abstract never does.
+**C2 through C7. Write the profile's design docs, phase 1 only.** `references/profiles/<name>.md` names exactly which design docs the chosen profile calls for and gives each one's section outline; write them in the order that profile gives, one conversation per doc, covering phase 1 only (`references/core/long-horizon.md §3`) — later phases get their own design docs when they become `active`. Wherever the profile places its example instance — canonically C4 — write a complete, real instance of the project's central data or artifact, in the actual schema, before finishing whichever docs depend on it. This is the single highest-value step in the whole procedure: it exposes every field the schema is missing, every ambiguity a prose description hid, and every place a design doc hand-waved, in one sitting, in a way reasoning about the schema in the abstract never does. On the `game` profile, from `small` size up, these docs are written in groups instead, and give every system one page whatever its phase (`references/profiles/game/planning.md §3`).
 
-**C8. Write the roadmap.** Milestones in order, each with a goal and, for phase 1's milestones, a measurable exit. Apply the rolling wave here (`references/core/long-horizon.md §1`): the current and next milestone are written out `planned`, with real exits and milestone files; everything beyond is `sketch` — a goal sentence in the roadmap and nothing more, until a phase review promotes it.
+**C8. Write the roadmap.** Milestones in order, each with a goal and, for phase 1's milestones, a measurable exit. Apply the rolling wave here (`references/core/long-horizon.md §1`): the current and next milestone are written out `planned`, with real exits and milestone files; everything beyond is `sketch` — a goal sentence in the roadmap and nothing more, until a phase review promotes it. Under full planning (`references/core/long-horizon.md §1a`) far milestones stay sketches too; their provisional detail is in the production plan. A game of `prototype` size has one milestone, M0, and no next one.
 
 **C9. Generate process files from `assets/templates/`.** `<project>/AGENTS.md`, `<project>/CLAUDE.md`, `<project>/DOCS.md`, `<project>/docs/WORKFLOW.md`, `<project>/docs/GLOSSARY.md`, `<project>/docs/OPEN-QUESTIONS.md`, `<project>/docs/decisions/AGENTS.md`, `<project>/README.md`, and the milestone and plan files the rolling wave's current and next milestones need. Every `{{token}}` in a template is filled from what C0–C8 already decided — `{{Project}}` from the name, `{{profile}}` and `{{tier}}` from C0, `{{product}}` from the profile's primary design doc, and so on; the full list of tokens is `assets/templates/README.md`. A template copied into the project has no `{{` left in it once filled; the linter's `E005` check catches any that remain.
 
@@ -99,8 +99,14 @@ Three things the steps rest on:
 - Where a design doc and the history differ, the difference is a decision, recorded in the
   design doc's changelog and, if hard to reverse, an ADR.
 
+On the `game` profile, step 3 has three more parts: the four budgets in one message
+(`references/profiles/game/planning.md §2`), the technology check
+(`references/profiles/game/technology.md §4`) and, from `small` size up, the reading of the
+existing design (`references/profiles/game/planning.md §9`). From `small` up the design docs then
+follow `references/profiles/game/planning.md §3`, in groups and not one a session.
+
 Then continue with `SKILL.md §3`(b): the profile's design docs, one per session, each behind its
-gate.
+gate, unless the paragraph above puts them in groups.
 
 **When the documents are a design from the idea-to-design skill** — a vision folder whose README
 carries a hook, a purpose, pillars, a decided table, a still-to-design table, a verdict and a

@@ -2,8 +2,8 @@
 
 A short playable build that answers one question before months of detail rest on the answer. It is
 M0 of a larger game, or the whole project at `prototype` size; the rules are the same. When a
-playable prototype already has the owner's verdict, `references/profiles/game/planning.md §9` says
-what M0 is instead.
+playable prototype already has the owner's verdict *continue*,
+`references/profiles/game/planning.md §9` says what M0 is instead.
 
 The project carries the rules its builders need in its own workflow file, in subsection 11.3 of
 `assets/templates/game/workflow-planning.md`. A later prototype milestone follows them too.

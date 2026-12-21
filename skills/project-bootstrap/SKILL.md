@@ -12,9 +12,9 @@ metadata:
 
 Runs the greenfield, docs-first or brownfield adoption procedure as a guided conversation:
 classify the project, ask the setup questions, write the design docs one per session with a
-human review gate after each, generate the process files, run the linter, and open the first
-session. Follow the sections below in order; do not skip ahead to generation before the docs it
-depends on exist.
+human review gate after each (a game: in groups), generate the process files, run the linter, and
+open the first session. Follow the sections below in order; do not skip ahead to generation before
+the docs it depends on exist.
 
 Every file this skill names lives inside its own directory: rules in `references/core/`,
 profiles in `references/profiles/`, templates in `assets/templates/`, the linter in
@@ -133,8 +133,13 @@ nothing to disk in the project yet.
    requests exist, and default to standard when nothing does. Say what lite leaves out when
    recommending it: no milestone files, no plans, no generated current-state file, no tracker
    and no build runs by the project-build skill until the project is promoted (§5a).
+   When the project is plainly a game, ask this question as the size
+   (`references/profiles/game/planning.md §1`): recommend one and say the tier it fixes, never lite,
+   since the project-build skill needs milestone files.
 5. **Profile.** Read the candidate in `references/profiles/README.md §1`, then the profile file
    itself, and recommend it naming the design docs it writes at bootstrap and what its M0 does.
+   For a game, confirm the `game` profile and say that full planning means three gates before the
+   roadmap, one per group of docs; at `prototype` size, one for each of its two docs.
 
 Do not write any file until all five are answered. The technology stack, hosting and runtime
 are not setup questions; they are brainstorm decisions (§3(a)).
@@ -150,6 +155,9 @@ the hardest technical constraint early, and settle the stack before the session 
 language, runtime, hosting, the one or two libraries the architecture doc will commit to — since
 that doc cannot be written without them and should not invent them. End the session with a list
 of decisions made and questions left open, held in the scratch list alongside C0's answers.
+For a game, first read what the opening table of `references/profiles/game.md` names; ask for the four
+budgets in one message (`references/profiles/game/planning.md §2`); and settle the stack with the
+technology check (`references/profiles/game/technology.md §4`); its result waits in the scratch list.
 
 The user may batch: answer several questions in one message, or ask to close the brainstorm and
 write the first design doc in the same session. Do so; one design doc per session still holds.
@@ -163,6 +171,11 @@ user: this skill writes at most one design doc per session, because a one-shot b
 writes several docs back to back produces shallow docs — each later one gets less scrutiny
 than the last. Write the docs the chosen profile calls for (`references/profiles/<name>.md`),
 phase 1 only, in the order the profile lists.
+
+For a game above `prototype` size, `references/profiles/game/planning.md §3` replaces this part's
+one-document rule, phase 1 limit, order and gates. Its first group also creates the coverage map
+(`assets/templates/game/coverage.md`) and the glossary (`assets/templates/GLOSSARY.md`). At
+`prototype` size only the instance differs: M0 saves it (`references/profiles/game.md §4`).
 
 The example instance (C4: the profile's seed fixture, golden example or worked instance) is
 written in the session of the doc it belongs with — the data-model doc for most profiles —
@@ -236,6 +249,10 @@ examples); everything beyond those two is `sketch` — a goal sentence and nothi
 `<project>/docs/roadmap.md` from `assets/templates/roadmap.md`. At the standard tier the roadmap
 still carries `P1` as its one phase and sketches anything after it; a single non-sketch phase is
 how the linter tells standard from full.
+For a game, M0 is the prototype, or the test harness where a playable prototype already has the
+verdict *continue* (`references/profiles/game.md §5`). From `small` up the next milestone is the first
+planning milestone, its exit written from `references/profiles/game/planning.md §6`. At `prototype`
+size M0 is the only milestone: write no next one; delete the template's others and its P2.
 
 Decide the current and next milestones' feature lines here — ID and title — ordered so that
 `M0-01` is claimable at once (no open-question row blocks it), three to ten per milestone
@@ -284,6 +301,19 @@ Once the brainstorm, phase 1's design docs, and the roadmap are all written and 
    `assets/templates/milestone.md`, `assets/templates/adr.md` and `assets/templates/evidence.md`
    unchanged to `<project>/tools/templates/`; sessions copy and fill one each time they create a
    plan, a milestone, an ADR or an evidence file.
+1a. For the `game` profile, also:
+   - At every size: append `assets/templates/game/workflow-planning.md` to
+     `<project>/docs/WORKFLOW.md` as its next free section, cut and renumbered as its first paragraph
+     says; add to its spikes section "A prototype milestone is planned work, not a spike."; copy
+     `assets/templates/game/asset-register.csv` to `<project>/docs/design/` without its example row;
+     put `prototypes` in `exclude` in step 2's config; write the `**Profile:**` line of
+     `<project>/AGENTS.md` as `game (<size>)`.
+   - From `small` up: copy `assets/templates/game/system.md` unchanged to
+     `<project>/tools/templates/`, and `assets/templates/game/content-manifest.csv` like the register;
+     keep the glossary and coverage map of pass one, and never copy the blank templates over them; in
+     step 4, give the first planning milestone its Notes line and, unless the verdict *continue*
+     already exists, write the row "the prototype's verdict" in `<project>/docs/OPEN-QUESTIONS.md`,
+     blocking that milestone (both: `references/profiles/game/planning.md §5`).
 2. Copy `scripts/check_docs.py` to `<project>/tools/check_docs.py`, and
    `assets/templates/check_docs.toml` to `<project>/docs/.check_docs.toml` with the tier
    pinned, any history folders (docs-first, §6a) in `citation_exclude`, and any vendored
@@ -327,7 +357,7 @@ Once the brainstorm, phase 1's design docs, and the roadmap are all written and 
    headings.
 3a. In docs-first and brownfield, write the pre-bootstrap document classification into
    `<project>/DOCS.md §1`: one line per file, its class, and the design doc that supersedes it.
-4. Create the milestone files for the current and next milestone from
+4. Create the milestone files for the current and next milestone, where there is one, from
    `<project>/tools/templates/milestone.md`, with the feature lines decided at the roadmap gate;
    the next milestone depends on the current one (`**Depends on:** M0`) unless the roadmap says
    otherwise; everything beyond stays `sketch` in the roadmap only. Fill `**Evidence of exit:**`
@@ -427,7 +457,7 @@ is a map of it, not a substitute. Its five steps, by the numbers this file cites
 5. **Keep the linter off frozen prose**: history folders into `citation_exclude`, in step 2's
    commit.
 
-Then continue with §3(b): the profile's design docs, one per session, each behind its gate.
+Then continue with §3(b): the profile's design docs, behind the gates it sets.
 
 **When the documents are a design from the idea-to-design skill** (a vision folder whose README
 carries a hook, a purpose, pillars, a decided table, a still-to-design table and a verdict), say
@@ -436,8 +466,9 @@ A verdict of "rework the hook" is put to the user before C0's second question.
 
 ## 7. What this skill never does
 
-- Write more than one design doc in a single session, unless the user explicitly says to —
-  and then only as §3a describes, with the least-reviewed docs recorded.
+- Write more than one design doc in a single session, unless the user explicitly says to — and
+  then only as §3a describes, with the least-reviewed docs recorded — or chose a game size above
+  `prototype`, and then only as full planning describes (`references/profiles/game/planning.md §3`).
 - Tick a box. Ticking happens in feature work, with verification evidence.
 - Accept an ADR it wrote. An ADR the bootstrap recommends moves to `accepted` by human
   decision, never by this skill. An ADR that records a decision a human made — in this
