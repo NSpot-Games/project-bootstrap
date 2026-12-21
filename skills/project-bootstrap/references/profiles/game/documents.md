@@ -2,7 +2,8 @@
 
 Which design documents a game writes at each size, and what each one must settle. Every document
 carries the header, the *Decisions* section, the open-questions pointer and the changelog of
-`references/core/doc-kinds.md §3`; the outlines below do not repeat them.
+`references/core/doc-kinds.md §3`; the outlines below do not repeat them. The sizes, and how much of
+each document is written when, are in `references/profiles/game/planning.md`.
 
 ## 1. Which documents, by size
 
@@ -38,9 +39,9 @@ guesses that no project has measured. They are not targets: a system the game do
 document.
 
 Two CSV registers sit in the same folder and are not counted. The asset register, at every size, has
-a row for each generated or bought asset: its source, tool, terms and limits. The content manifest,
-from `small` up, has a row for each item of content: its area, scope tier, dependencies, state and
-cost per unit.
+a row for each asset that is generated, bought or taken from a free source: its source, tool, terms
+and limits. The content manifest, from `small` up, has a row for each item of content: its area, scope
+tier, dependencies, state and cost per unit.
 
 ## 2. The documents every game has
 
@@ -68,8 +69,8 @@ the document also settles what the Larger line names.
   three worked examples with numbers, from the starting state to the result; what the rules engine
   may and may not depend on (no graphics, no clock, chance from a seed).
 - **Prototype:** the numbered rules of the one loop, its data records, the input that triggers each
-  action, and the three worked examples, one of them the playable instance. The example folder chosen in C0's third question stays
-  empty until M0 fills it.
+  action, and the three worked examples, one of them the playable instance. The example folder
+  chosen in C0's third question stays empty until M0 fills it.
 - **Small:** also holds the shared numbers as its opening section, and one section for each system
   of §3 the game has.
 - **Larger:** the core loop only. Each system has its own document, and this one says in which

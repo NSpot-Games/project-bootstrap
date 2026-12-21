@@ -164,3 +164,72 @@ def test_the_system_template_follows_the_common_outline():
                                      "The data record", "Limits and edge cases", "Automatic checks",
                                      "What waits for a playtest", "Scope tier", "Decisions"]
     assert "### Suggestions" in _text(GAME_TEMPLATES / "system.md")
+
+
+def test_each_size_names_its_tier_and_what_half_a_year_reaches():
+    table = _section(_text(GAME_REFS / "planning.md"), 1)
+    rows = {ln.split("|")[1].strip(" `"): ln for ln in table.splitlines() if ln.startswith("| `")}
+    assert list(rows) == SIZES
+    for size, tier in zip(SIZES, ["Standard", "Standard", "Full", "Full", "Full"]):
+        assert f"| {tier} |" in rows[size], size
+    assert "vertical slice" in rows["mmo"]
+
+
+def test_a_game_starts_at_the_size_being_built_and_growing_keeps_its_documents():
+    flat = " ".join(_section(_text(GAME_REFS / "planning.md"), 1).split())
+    assert "Choose the size being built now, not the one hoped for" in flat
+    assert "keeps every document" in flat and "never changes the profile" in flat
+
+
+def test_pass_one_has_three_gates_and_a_fallback_without_agents():
+    flat = " ".join(_section(_text(GAME_REFS / "planning.md"), 3).split())
+    assert "playbook" in flat, "a studio's own practice is read first and wins"
+    assert "three gates" in flat
+    assert "a session that cannot start agents writes one document a session, each behind its own gate" in flat
+
+
+def test_planning_is_complete_on_five_conditions_not_on_a_count():
+    for text in (_section(_text(GAME_REFS / "planning.md"), 6), _text(GAME_TEMPLATES / "workflow-planning.md")):
+        flat = " ".join(text.split())
+        for condition in ("is `missing` or `partial`", "passes the buildable check", "content manifest",
+                          "contradiction pass", "blocks the next two milestones"):
+            assert condition in flat, condition
+        assert "number of documents" in flat
+
+
+def test_the_project_carries_the_planning_rules_itself():
+    text = _text(GAME_TEMPLATES / "workflow-planning.md")
+    assert re.findall(r"^### (11\.\d) ", text, re.M) == [f"11.{i}" for i in range(1, 9)]
+    flat = " ".join(text.split())
+    assert "- **Planning milestone:** yes" in text
+    assert "is not grounded until the verdict is *continue*" in flat
+    assert "next free ID" in flat, "a change of course never reuses M0"
+    assert "is not a spike" in flat
+    assert "An asset with no row" in flat
+
+
+def test_the_copied_planning_section_and_system_outline_lint_clean(tmp_path):
+    project = tmp_path / "project"
+    shutil.copytree(ROOT / "tests" / "fixture" / "valid", project)
+    before = _lint(project)
+    stub = _fill(_text(GAME_TEMPLATES / "coverage.md")).replace("Related: Example", "Related: none")
+    for name in ("coverage", "core-rules", "architecture", "production-plan"):
+        (project / "docs" / "design" / f"{name}.md").write_text(stub, encoding="utf-8")
+    workflow = project / "docs" / "WORKFLOW.md"
+    workflow.write_text(_text(workflow) + "\n" + _text(GAME_TEMPLATES / "workflow-planning.md"), encoding="utf-8")
+    (project / "tools" / "templates").mkdir(parents=True, exist_ok=True)
+    shutil.copy(GAME_TEMPLATES / "system.md", project / "tools" / "templates" / "system.md")
+    assert _lint(project) == before
+
+
+def test_full_planning_is_opt_in_and_leaves_the_rolling_wave_alone():
+    text = _text(SKILL_DIR / "references" / "core" / "long-horizon.md")
+    section = " ".join(text[text.index("## 1a. Full planning"):text.index("## 2.")].split())
+    assert "only when the owner asks" in section
+    assert "The rolling wave of §1 is unchanged" in section
+
+
+def test_the_outline_exception_is_written_where_the_rule_is():
+    for p in (SKILL_DIR / "references" / "core" / "doc-kinds.md", SKILL_DIR / "assets" / "templates" / "DOCS.md"):
+        line = next(ln for ln in _text(p).splitlines() if ln.startswith("- Something to build"))
+        assert "Never a design doc" in line and "provisional milestone outline" in line, p.name

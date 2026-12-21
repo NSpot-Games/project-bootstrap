@@ -6,6 +6,17 @@ Rules so a project with twenty milestones is planned as honestly as one with thr
 
 At any time, the current milestone and the next one are `planned` or later: a measurable exit, features listed, the milestone file present. Everything beyond that is `sketch`: a goal in one or two sentences in the roadmap, no milestone file, no exit criteria required yet. The linter permits `TBD` inside `sketch` sections of the roadmap and nowhere else outside `<project>/docs/OPEN-QUESTIONS.md`.
 
+## 1a. Full planning
+
+Full planning designs everything in the scope being built before it is built. It has four parts, in order: pass one at the bootstrap, which settles the core in full and gives every other system one page; a playable build, on which the owner gives a verdict; pass two, one or more milestones whose features are documents; and a freeze, after which changing a rule takes an ADR.
+
+The `game` profile turns it on. A project on any other profile uses it only when the owner asks. The procedure is `references/profiles/game/planning.md`.
+
+The rolling wave of §1 is unchanged: the current milestone and the next one are `planned`, everything beyond is `sketch`, and a milestone holds three to ten features. Two things are added:
+
+- The one-page documents of pass one cover later phases too. They are `draft`, as §3 has it for any design doc written before its phase.
+- The production plan carries a provisional outline of the later milestones. The roadmap review (§4) reads it when it promotes a sketch; the roadmap still owns the order and the goals.
+
 ## 2. Phase exits
 
 Each phase states what it must prove and how that is measured. The design doc's success-criteria section is organised by phase, not by "first prototype" or similarly vague milestones. Phase 1's criteria are numeric from bootstrap, since it is the phase being built immediately (`references/core/doc-quality.md §3` gives the test an exit must pass, with examples); later phases' criteria are sketched at bootstrap and sharpened when the phase becomes `active`.

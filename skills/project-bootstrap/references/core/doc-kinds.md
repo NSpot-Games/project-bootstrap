@@ -46,7 +46,7 @@ Restated in every project's own `<project>/DOCS.md` (see `assets/templates/DOCS.
 
 - A new rule → the design doc. If it contradicts the doc, that is a design change: update it, and add an ADR if the change is hard to reverse.
 - A choice between alternatives → an ADR, plus a one-line pointer from the design doc.
-- Something to build → a milestone feature line. Never a design doc.
+- Something to build → a milestone feature line. Never a design doc. One exception: under full planning the production plan holds a provisional milestone outline, which the roadmap review reads and the roadmap overrules.
 - How it is being built → the plan. Never a design doc or an ADR.
 - A new term → the glossary, in the same change that introduces it.
 - An open question → `<project>/docs/OPEN-QUESTIONS.md`. Once answered → an ADR, and the entry is removed.
