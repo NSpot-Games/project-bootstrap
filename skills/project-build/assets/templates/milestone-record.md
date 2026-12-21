@@ -4,8 +4,11 @@
 **Ceiling:** <run tokens for the milestone, once Ground has proposed it; "accepted in <commit>" once the owner has>
 
 Next leaves `gate` and `owner` only in the commit that records the owner's reply: `gate` to
-`implement`; `owner` to `ground`, `implement`, `close` or `done`. Where the milestone's exit is the
-owner's verdict, `owner` moves to `done` only on the verdict.
+`implement`; `owner` to `ground` (Ground had stopped, or a new prototype's proposal is settled),
+`implement` (a feature is unblocked, or the toy to keep is chosen), `close` (the owner says to close
+with a feature not done, or what stopped the close is settled) or `done` (the close's needs are
+answered). Where the milestone's exit is the owner's verdict, `owner` moves to `done` only on the
+verdict; any other reply to that close's needs leaves it at `owner`.
 
 ## Sittings and runs
 

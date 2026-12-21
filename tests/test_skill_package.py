@@ -689,6 +689,13 @@ def test_the_waits_of_a_prototype_read_the_same_in_every_file_of_the_build():
     assert "highest-numbered" not in skill and "latest in the roadmap's order" in skill
     assert "Next stays `owner` until the verdict is recorded" in sittings
     assert "only the reply that gives the verdict moves Next to `done`" in needs
+    record = " ".join(_text(BUILD_DIR / "assets" / "templates" / "milestone-record.md").split())
+    for text in (needs, record):
+        assert "any other reply to that close's needs leaves it at `owner`" in text, "a toy or a proposal still moves it"
+        assert "any other reply leaves" not in text
+    exits = needs[needs.index("from `owner`, by what the reply answers:"):needs.index("Where the milestone's exit is")]
+    assert re.findall(r"- to `(\w+)`", exits) == ["ground", "implement", "close", "done"], "one line for each way out"
+    assert "chooses the toy to keep" in exits and "proposed for a new prototype" in exits
     assert "except for the owner's verdict on a prototype" in needs
     assert "neither at set-up nor after Ground" in needs
     assert "send that need alone and end the turn" in sittings, "the toy to keep is a stop"

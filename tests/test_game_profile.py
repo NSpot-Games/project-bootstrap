@@ -321,6 +321,7 @@ def test_a_frozen_document_changes_only_with_the_owners_acceptance():
         text = _flat(path)
         assert "While it is `proposed`, the frozen documents stay as they are" in text, path.name
         assert "The commit that records the owner's acceptance in the ADR also edits every document" in text, path.name
+        assert "Changing a value marked `tune in play` takes no ADR." in text, path.name
 
 
 CAPABILITIES = ["engine", "server", "concept art", "mesh", "rig", "motion", "sound", "music", "voice", "maps",

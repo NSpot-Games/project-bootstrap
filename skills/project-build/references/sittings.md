@@ -297,7 +297,8 @@ Agents of a run read the project's files, so a run never starts while they say t
    (the one thing the lead writes under a plan's Tasks); and run it as a feature run with a
    review. One reopen takes every item the close returned, whatever their number. Then run the
    close again with `recheck`. A second reopen is not run: it is reported as a need.
-4. **Stopped**: its reason is the first need. A run that returns `stoppedAt: 'close'` is not
+4. **Stopped**: its reason is the first need, and Next is `owner`; the reply that settles it sets
+   Next back to `close`. A run that returns `stoppedAt: 'close'` is not
    that: the agent answered nothing, so the close died, and it is run again from the start
    (§5).
 5. **Unrequested behaviour, once the owner has answered**: the close wrote a task for each

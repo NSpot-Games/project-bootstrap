@@ -75,7 +75,7 @@ All five hold for the open tier. The number of documents is never the measure.
 The documents of the open tier are those named in its rows of the coverage map, and the design documents those cite. A cited page of a system whose scope tier is not open is not one of them: the contradiction pass reads it, and it does not take the buildable check.
 
 ### 11.6 The freeze
-When planning is complete the open tier is frozen, `docs/design/core-rules.md` included. Changing a frozen rule takes an ADR. While it is `proposed`, the frozen documents stay as they are and work goes on from the rule as it stands. The commit that records the owner's acceptance in the ADR also edits every document the change touches. Changing a value marked `tune in play` does not.
+When planning is complete the open tier is frozen, `docs/design/core-rules.md` included. Changing a frozen rule takes an ADR. While it is `proposed`, the frozen documents stay as they are and work goes on from the rule as it stands. The commit that records the owner's acceptance in the ADR also edits every document the change touches. Changing a value marked `tune in play` takes no ADR.
 
 ### 11.7 Technology
 The engine, the tools and the services were chosen from dated sources, and the choice is an ADR. Check it again before the first milestone that builds the `slice` tier, and again before release. A project that is only a prototype does not check it again.

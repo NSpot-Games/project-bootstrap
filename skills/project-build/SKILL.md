@@ -133,7 +133,8 @@ The list ends with the line saying exactly what "accept all" covers
 by it and never has a default that proceeds: it is answered by its number or it waits.
 
 Record the reply word for word before doing anything else (`references/needs-and-gates.md §3`).
-The commit that records it is what moves Next: from `gate`, to `implement`.
+The commit that records it is what moves Next: from `gate`, to `implement`; from `owner`, to what
+`references/needs-and-gates.md §3` gives for the need it answers.
 
 ## 6. Implement
 

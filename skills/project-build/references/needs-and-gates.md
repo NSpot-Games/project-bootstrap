@@ -68,12 +68,18 @@ milestone's run record under "The owner's replies", as one appended entry: the t
 clock, the words as given, the needs they were read to answer and how, and anything the reply
 refers to (a commit, a run's number). A secret in a reply is written as `[secret removed]`. The
 entry is committed by its path alone, with a message "M1: the owner's answers recorded". That
-commit, and no other, moves the record's Next line: from `gate` to `implement`; from `owner` to
-`ground` when Ground had stopped or waited for what a new prototype was to be, to `implement` when
-the reply unblocks a feature, to `close` when the owner says to close with a feature not done, and
-to `done` when it answers a close's needs. Where the milestone's exit is the owner's verdict, only
-the reply that gives the verdict moves Next to `done`; any other reply leaves it at `owner`. That
-reply is also the one not committed by its path alone: its commit carries out what the verdict asks
+commit, and no other, moves the record's Next line: from `gate` to `implement`; and from `owner`, by
+what the reply answers:
+
+- to `ground`, when Ground had stopped, or when it settles what was proposed for a new prototype;
+- to `implement`, when it unblocks a feature or chooses the toy to keep;
+- to `close`, when the owner says to close with a feature not done, or it settles what stopped the
+  close;
+- to `done`, when it answers a close's needs.
+
+Where the milestone's exit is the owner's verdict, only the reply that gives the verdict moves Next
+to `done`; any other reply to that close's needs leaves it at `owner`. The reply that gives the
+verdict is also the one not committed by its path alone: its commit carries out what the verdict asks
 (`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs it
 answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash, and
 nobody amends.
