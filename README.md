@@ -68,10 +68,10 @@ one push wait for the close; choose thorough checking at set-up to have every ta
 and one at each gate (one message a milestone is the aim, and is not yet measured), and anything that spends money or leaves the
 repository waits for a yes of its own. Every answer and every run's measured tokens and minutes
 are committed under `<project>/docs/evidence/runs/`. It is built for Claude Code's Workflow
-tool. In the one build measured so far, the one milestone taken through all three sittings (four
+tool. In the reference build, the one milestone taken through all three sittings (four
 features, 21 tasks) took about three and a half hours of machine time, and nearly six with the
-owner's answers, under thorough checking; lean checking has not been measured
-(`skills/project-build/references/budget.md §1`).
+owner's answers, under thorough checking (`skills/project-build/references/budget.md §1`);
+lean checking has been measured on one small build (`skills/project-build/references/budget.md §9`).
 
 Projects built on the kit run the linter and generator as
 `python tools/check_docs.py --root . --fix` at the end of every session. It is Python 3.11+,
@@ -92,11 +92,11 @@ built-in workflow, so no CI or stored token is needed. It needs the GitHub CLI l
 
 - `BOOTSTRAP.md` — the idea and the machinery, one page each, with pointers into the skills.
 - `skills/idea-to-design/` — the idea-to-design skill: `SKILL.md`, the question method and the consistency pass in `references/`, the `docs/vision/` file shapes in `assets/templates/`.
-- `skills/project-build/` — the project-build skill: `SKILL.md`, the sittings, the owner's needs, parallel work and the budget in `references/`, the run records and the project's workflow section in `assets/templates/`, the three workflow scripts in `assets/workflows/`.
+- `skills/project-build/` — the project-build skill: `SKILL.md`, the sittings, the owner's needs, parallel work and the budget in `references/`, the run records and the project's workflow section in `assets/templates/`, the four workflow scripts in `assets/workflows/`.
 - `skills/project-bootstrap/SKILL.md` — the guided procedure.
 - `skills/project-bootstrap/references/core/` — document kinds, layers, lifecycle,
   long-horizon rules, parallel agents, tiers, economy, document quality, adoption, lessons.
-- `skills/project-bootstrap/references/profiles/` — seven project profiles and how to pick one.
+- `skills/project-bootstrap/references/profiles/` — eight project profiles and how to pick one.
 - `skills/project-bootstrap/assets/templates/` — the files a project copies in.
 - `skills/project-bootstrap/scripts/` — `check_docs.py` and hook snippets.
 - `tests/` — the linter's test suite and fixture project.

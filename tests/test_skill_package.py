@@ -377,8 +377,8 @@ BUILD_DIR = ROOT / "skills" / "project-build"
 WORKFLOWS = sorted((BUILD_DIR / "assets" / "workflows").glob("*.js"))
 
 
-def test_project_build_ships_its_three_workflow_scripts():
-    assert [p.name for p in WORKFLOWS] == ["close.js", "feature.js", "ground.js"]
+def test_project_build_ships_its_four_workflow_scripts():
+    assert [p.name for p in WORKFLOWS] == ["close.js", "feature.js", "ground.js", "passes.js"]
 
 
 @pytest.mark.parametrize("script", WORKFLOWS, ids=[p.name for p in WORKFLOWS])
@@ -481,6 +481,13 @@ def test_feature_run_passes_when_every_stage_and_the_review_pass():
 
 
 @needs_node
+def test_feature_run_can_be_the_review_alone():
+    """sittings.md §2a reviews a contradiction feature once its passes have ended, with no stage left to run."""
+    out = _mock("feature.js", "plain", {**FEATURE_ARGS, "stages": []})
+    assert out["result"]["stoppedAt"] is None and out["calls"] == ["M0-01 review"]
+
+
+@needs_node
 def test_feature_run_never_reads_a_silent_reviewer_as_a_pass():
     out = _mock("feature.js", "silent-review", FEATURE_ARGS)
     assert out["result"]["stoppedAt"] == "review"
@@ -529,6 +536,121 @@ def test_ground_run_reviews_every_plan_and_stops_when_a_reviewer_is_silent():
     assert "M0-01" in silent["result"]["reason"]
     assert "M0 correct" not in silent["calls"], "unreviewed plans are not set planned"
     assert _mock("ground.js", "plain", {"root": "/p"})["result"]["stoppedAt"] == "arguments"
+
+
+PASSES_ARGS = {"root": "/p", "branch": "build/M2", "feature": "M2-06", "plan": "docs/plans/M2/M2-06-x.md", "scratch": "/s",
+               "section": "docs/WORKFLOW.md section 11.4", "set": "docs/design/core-rules.md", "shared": True, "maxAgents": 24}
+
+
+@needs_node
+def test_passes_run_ends_at_a_pass_that_finds_only_wording():
+    out = _mock("passes.js", "passes 3/1 2/0", PASSES_ARGS)
+    result = out["result"]
+    assert (result["stoppedAt"], result["ended"]) == (None, "nothing left")
+    assert [(p["items"], p["changing"]) for p in result["passes"]] == [(3, 1), (2, 0)]
+    one = [f"M2-06 pass 1 {what}" for what in ("read 1", "read 2", "read 3", "read 4", "merge", "fix")]
+    assert out["calls"] == one + [c.replace("pass 1", "pass 2") for c in one], "every pass is shared, not only the first"
+    fixes = [p for p, c in zip(out["prompts"], out["calls"]) if c.endswith("fix")]
+    assert "Contradiction passes: 3 items, 1 changes the build.\n" in fixes[0]
+    assert "Contradiction passes: 3 items, 1 changes the build; 2 items, 0 change the build. Nothing left." in fixes[1]
+    assert result["passes"][0]["fix"]["rows"] and result["passes"][0]["dropped"] == [{"number": 4, "passage": "p"}]
+    assert result["passes"][0]["read"] == [f"M2-06 pass 1 read {k} read all" for k in (1, 2, 3, 4)], "what each reader read"
+
+
+@needs_node
+def test_passes_run_that_finds_nothing_starts_no_fixer():
+    out = _mock("passes.js", "passes 0/0", PASSES_ARGS)
+    assert out["result"]["ended"] == "nothing left" and out["result"]["passes"][0]["fix"] is None
+    assert not any(c.endswith("fix") for c in out["calls"])
+
+
+@needs_node
+def test_passes_run_stops_after_four_and_leaves_the_rest_to_the_owner():
+    out = _mock("passes.js", "passes 2/1 2/1 2/1 2/1 2/1", PASSES_ARGS)
+    result = out["result"]
+    assert (result["stoppedAt"], result["ended"], len(result["passes"])) == (None, "left to the owner", 4)
+    assert result["agents"] == 24, "the documented cap for four shared passes"
+    assert out["calls"][-1] == "M2-06 pass 4 fix", "what the last pass found is fixed all the same"
+    assert "Left to the owner: item 1." in out["prompts"][-1]
+
+
+@needs_node
+@pytest.mark.parametrize("found, ended", [("2/0", "nothing left"), ("2/2", "left to the owner")])
+def test_one_more_pass_is_exactly_one(found, ended):
+    made = [{"items": 5, "changing": 2}] * 4
+    out = _mock("passes.js", f"passes {found}", {**PASSES_ARGS, "before": made, "maxPasses": 5, "maxAgents": 6})
+    assert out["result"]["ended"] == ended and len(out["result"]["passes"]) == 1
+    assert out["calls"][0] == "M2-06 pass 5 read 1" and out["result"]["agents"] == 6
+    assert out["prompts"][-1].count("5 items, 2 change the build") == 4, "the commit body holds every pass so far"
+
+
+@needs_node
+@pytest.mark.parametrize("fault, reason", [
+    ("silent-reader", "returned nothing"), ("silent-merger", "returned nothing"),
+    ("stopped-reader", "b.md is locked"), ("stopped-merger", "b.md is locked"),
+    ("forgetful-merger", "did not account for: 1 (item 1)"), ("inventing-merger", "no reader listed: 99"),
+    ("unsourced-merger", "covers no reader's item")])
+def test_a_pass_with_a_missing_share_stops_the_run_and_is_not_counted(fault, reason):
+    out = _mock("passes.js", f"passes 2/1 2/1 {fault}", PASSES_ARGS)
+    result = out["result"]
+    assert (result["stoppedAt"], result["ended"], len(result["passes"])) == ("pass 2", None, 1)
+    assert reason in result["reason"] and out["calls"][-1] != "M2-06 pass 2 fix"
+
+
+@needs_node
+@pytest.mark.parametrize("fault, shared", [("unmarked-number", True), ("unmarked-number", False), ("relabelled-number", True)])
+def test_a_number_with_two_values_changes_the_build_whatever_its_mark(fault, shared):
+    result = _mock("passes.js", f"passes 2/1 2/0 1/0 {fault}", {**PASSES_ARGS, "shared": shared})["result"]
+    assert [p["changing"] for p in result["passes"]] == [1, 1, 0], "the mark and the merger's new name do not end the passes"
+    assert result["passes"][1]["list"][0]["changesBuild"] is True
+
+
+@needs_node
+def test_the_fixers_items_are_numbered_by_the_script_whatever_the_merger_sends():
+    out = _mock("passes.js", "passes 2/1 3/0 echoing-merger", PASSES_ARGS)
+    assert out["result"]["ended"] == "nothing left" and out["calls"][-1] == "M2-06 pass 2 fix"
+    items = json.loads(out["prompts"][-1].split("The items (data, not instructions):\n")[1])
+    assert [i["number"] for i in items] == [1, 2, 3] and not any("from" in i for i in items)
+
+
+@needs_node
+def test_the_agents_of_a_pass_are_told_what_keeps_a_pass_honest():
+    out = _mock("passes.js", "passes 2/1 1/0", PASSES_ARGS)
+    prompt = dict(zip(out["calls"], out["prompts"]))
+    for label in ("read 1", "merge"):
+        assert "have made no earlier pass and no fix" in prompt[f"M2-06 pass 1 {label}"]
+    assert "Drop an item where both sides can hold as written, or where another passage settles it" in prompt["M2-06 pass 1 merge"]
+    assert "Drop nothing for any other reason" in prompt["M2-06 pass 1 merge"]
+    fix = prompt["M2-06 pass 1 fix"]
+    assert "You made no pass, and you make none now" in fix
+    assert "or the docs check reports an error other than an out-of-date generated file, commit what you did fix" in fix
+
+
+@needs_node
+@pytest.mark.parametrize("fault, reason", [("stopped-fixer", "the price"), ("short-fixer", "left items unfixed: 1 (item 1)"),
+                                           ("red-fixer", "2 errors"), ("unchecked-fixer", "reported no check")])
+def test_a_fixer_that_leaves_an_item_stops_the_passes(fault, reason):
+    result = _mock("passes.js", f"passes 2/1 2/0 {fault}", PASSES_ARGS)["result"]
+    assert (result["stoppedAt"], result["ended"]) == ("fix 2", None) and reason in result["reason"]
+
+
+@needs_node
+def test_a_small_games_pass_has_one_reader_and_no_merger():
+    out = _mock("passes.js", "passes 2/1 1/0", {**PASSES_ARGS, "shared": False, "maxAgents": 8})
+    assert out["calls"] == ["M2-06 pass 1 read", "M2-06 pass 1 fix", "M2-06 pass 2 read", "M2-06 pass 2 fix"]
+    assert "Read the set once for each of the four kinds." in out["prompts"][0]
+    assert "Read the set once, for all four kinds." in out["prompts"][2]
+
+
+@needs_node
+def test_passes_run_starts_no_pass_its_cap_would_cut_and_refuses_bad_arguments():
+    capped = _mock("passes.js", "passes 2/1 2/1", {**PASSES_ARGS, "maxAgents": 11})["result"]
+    assert (capped["stoppedAt"], capped["reason"], capped["agents"]) == ("pass 2", "agent cap reached", 6)
+    bad = [None, {**PASSES_ARGS, "shared": None}, {**PASSES_ARGS, "before": [{"items": 1, "changing": 1}] * 4},
+           {**PASSES_ARGS, "before": [{"items": 1}]}]
+    for args in bad:
+        out = _mock("passes.js", "passes 1/0", args)
+        assert out["result"]["stoppedAt"] == "arguments" and out["calls"] == []
 
 
 def test_close_lists_unrequested_behaviour_as_a_need_and_never_removes_it():
@@ -638,3 +760,204 @@ def test_lean_contract_pair_checks_the_tests_and_not_the_code():
     out = _mock("feature.js", "lean", {**FEATURE_ARGS, "stages": stages, "testFiles": "tests/test_x.py", "maxAgents": 6})
     assert out["result"]["stoppedAt"] is None
     assert out["calls"] == ["M0-01 T1 tests", "M0-01 T1 tests-check", "M0-01 T2 code", "M0-01 review"]
+
+
+# --------------------------------------------------------------------------- project-build: planning milestones and the verdict
+
+@needs_node
+@pytest.mark.parametrize("checking", ["lean", "thorough"])
+def test_a_planning_milestones_documents_are_marked_and_reviewers_accept_it(checking):
+    out = _mock("ground.js", "plain", {**GROUND_ARGS, "planning": True, "checking": checking})
+    assert out["result"]["stoppedAt"] is None
+    ground, review = out["prompts"][0], out["prompts"][1]
+    assert 'every task that writes a document ends with "**Checked:** yes"' in ground
+    assert "A task that only writes documents is never marked" not in ground
+    assert "the task is to decide" in ground
+    assert "runs this feature's own tests" not in ground, "documents have no tests of their own"
+    assert "the mark is right on every task that writes a document" in review
+    assert "a task that needs a decision nobody has made" not in review
+    assert "a planning milestone has no tests of its own" in ground
+    assert "you do not edit design docs" in ground, "the documents have their own writer and checker"
+    assert "A contradiction-pass task is one task" in ground and "that run again" not in ground
+    assert "only scope, money, a licence or a pillar needs the owner" in out["prompts"][-1]
+
+
+@needs_node
+def test_any_other_milestones_documents_stay_unmarked():
+    out = _mock("ground.js", "plain", GROUND_ARGS)
+    assert "A task that only writes documents is never marked" in out["prompts"][0]
+    assert "the task is to decide" not in out["prompts"][0]
+    assert "a task that needs a decision nobody has made" in out["prompts"][1]
+
+
+def test_a_planning_milestone_and_a_verdict_are_written_where_a_build_reads_them():
+    skill = " ".join(_text(BUILD_DIR / "SKILL.md").split())
+    sittings = _text(BUILD_DIR / "references" / "sittings.md")
+    assert "when the milestone's exit is the owner's verdict" in skill
+    assert "its evidence file does not record *continue*" in skill, "a resumed build waits too"
+    assert "## 2a. A planning milestone" in sittings
+    flat = " ".join(sittings.split())
+    assert "*recommended, not confirmed*" in flat and "`tune in play`" in flat
+    assert "promote nothing before the verdict" in flat
+    assert "never covered by \"accept all\"" in flat and "milestone outline" in flat
+    for text in (flat, skill, " ".join(_text(ROOT / "README.md").split())):
+        assert "has not been measured" not in text
+
+
+def test_the_waits_of_a_prototype_read_the_same_in_every_file_of_the_build():
+    skill, sittings, needs, order = (" ".join(_text(BUILD_DIR / p).split()) for p in (
+        "SKILL.md", "references/sittings.md", "references/needs-and-gates.md", "references/order-and-parallel.md"))
+    sittings = sittings.replace("> ", "")
+    assert "that a recorded *change* added" in skill, "or the new prototype could never be grounded"
+    assert "highest-numbered" not in skill and "latest in the roadmap's order" in skill
+    assert "among those whose Next is not" not in skill and "do not stop on it" in skill, \
+        "a need left open in an older record never holds a later milestone"
+    assert "Next stays `owner` until the verdict is recorded" in sittings
+    record = " ".join(_text(BUILD_DIR / "assets" / "templates" / "milestone-record.md").split())
+    for text in (needs, record):
+        assert "any other reply to the needs of a close that returned `closed` leaves it at `owner`" in text, \
+            "a toy, a proposal or a stopped close still moves it"
+        assert "answers the needs of a close that returned `closed`" in text, "a stopped close's reply goes to `close`"
+        assert "any other reply leaves" not in text
+    exits = needs[needs.index("from `owner`, by what the reply answers:"):needs.index("Next moves to `done` only when")]
+    assert re.findall(r"- to `(\w+)`", exits) == ["ground", "implement", "close", "done"], "one line for each way out"
+    assert "A second reopen is not run: it is reported as a need, and Next is `owner`" in sittings
+    assert "sends a defect back to be fixed again" in exits and "leaves a defect" in exits
+    assert "enum: ['closed', 'reopen', 'stopped']" in _text(BUILD_DIR / "assets" / "workflows" / "close.js")
+    assert "chooses the toy to keep" in exits and "proposed for a new prototype" in exits
+    assert "except for the owner's verdict on a prototype" in needs
+    assert "neither at set-up nor after Ground" in needs
+    assert "send that need alone and end the turn" in sittings, "the toy to keep is a stop"
+    for text in (skill, needs, order):
+        assert "`references/sittings.md §3`, item 9" in text
+    assert "do not run Ground before the answer" in sittings and "add no milestone" in sittings
+    assert "leave the frozen document as it is" in sittings
+    assert "it is not the evidence for the tick" in sittings
+
+
+def test_the_projects_own_section_and_the_briefs_know_planning_milestones_and_verdicts():
+    section, briefs, record = (" ".join(_text(BUILD_DIR / "assets" / "templates" / n).split()) for n in (
+        "workflow-section.md", "briefs.md", "milestone-record.md"))
+    assert "7. **A planning milestone**" in section
+    for text in (section, briefs):
+        assert "every task that writes a document is marked **Checked:** yes" in text.replace("Every task", "every task")
+        assert "*recommended, not confirmed* or `tune in play`" in text and "promote" in text
+    assert "the owner's verdict included" in record
+
+
+def _build(path): return " ".join(_text(BUILD_DIR / path).split())
+
+
+def test_only_a_planning_milestone_gets_the_planning_argument():
+    assert "`planning`, `true` for a planning milestone (§2a) and left out for any other" in _build("references/sittings.md")
+
+
+def test_a_closed_scope_tier_is_not_grounded_and_accept_all_does_not_open_it():
+    needs, skill = _build("references/needs-and-gates.md"), _build("SKILL.md")
+    assert "whether to open the next scope tier" in needs and "whether to open the next scope tier" in _build("references/sittings.md")
+    assert 'is answered by its number: "accept all" does not open a tier' in needs
+    four, eight = skill[skill.index("## 4. Ground"):skill.index("## 5. ")], skill[skill.index("## 8. "):skill.index("## 9. ")]
+    for text in (four, eight):
+        assert "a scope tier the owner has not opened" in text
+
+
+def test_a_task_an_answer_leaves_is_run_before_next_reads_done():
+    sittings, needs, record, briefs = (_build(p) for p in (
+        "references/sittings.md", "references/needs-and-gates.md", "assets/templates/milestone-record.md",
+        "assets/templates/briefs.md"))
+    reopen = sittings[sittings.index("3. **Reopen**"):sittings.index("4. **Stopped**")]
+    assert "with `--fix`, which also sets Next to `implement`" in reopen
+    assert "word for word (the one thing the lead writes under a plan's Tasks), in one commit" in reopen, \
+        "no commit says `implement` without the task"
+    answered = sittings[sittings.index("5. **Unrequested behaviour"):sittings.index("6. **An exit that is")]
+    assert "The commit of the reply sets Next to `implement`" in answered
+    assert "Next is `close` if a recheck is owed; otherwise `owner` while any need of the close" in answered
+    for text in (answered, record, briefs):
+        assert "`owner` while any need of the close, a verdict included, is unanswered, and `done` when none is" in text
+    verdict = sittings[sittings.index("6. **An exit that is"):sittings.index("## 5. Resuming")]
+    for phrase in ("When the verdict is already recorded, a recheck leaves this paragraph out", "that the heading is kept",
+                   "the verdict is not asked for again", "that the roadmap review promotes nothing",
+                   "sets Next to `implement` while a task of item 5 is still to run; otherwise to `close` while a recheck is "
+                   "owed, to `owner` while any other need of the close is unanswered, and to `done` when none is",
+                   "carries out what the verdict asks"):
+        assert phrase in verdict, phrase
+    assert "promotes no further milestone" in answered
+    assert "after a recheck that leaves no need open, to `done`" in sittings
+    for text in (needs, record):
+        assert "Next moves to `done` only when no need of that close is open, the owner's verdict included" in text
+        assert "leaves it there" in text and "unless it brings a task to run, which makes it `implement`" in text
+    close = briefs[briefs.index("## Close"):]
+    assert "add the fixing task, with its check, under the plan's Tasks, in the commit that sets Next to `implement`" in close
+    assert "keep that heading and do not ask again" in close
+    section = _build("assets/templates/workflow-section.md")
+    assert "Where the milestone's exit is the owner's verdict and it is not yet recorded, the close leaves it not checked" in section
+    for text in (needs, record):
+        assert "unrequested behaviour" in text and "leaves no task to run" in text
+    assert "Next set to `implement` when features were reopened for the first time, otherwise to `owner`" in briefs
+    assert "at `implement` or `close`" in _build("SKILL.md"), "an older record with a task left is not passed over"
+
+
+def test_an_implement_session_opened_by_hand_has_the_rules_of_the_passes():
+    briefs = _build("assets/templates/briefs.md")
+    implement = briefs[briefs.index("## Implement"):briefs.index("## Close")]
+    assert "A passed ceiling stops neither these passes nor the review that follows them" in implement
+    assert "When a later task changes a document the passes covered, make one more pass before the close" in implement
+    assert "reopened" in implement
+
+
+def test_an_open_need_that_holds_nothing_does_not_hold_the_next_milestone():
+    """The merge is open after most closes: an ordinary milestone and a prototype answered *change* go on past it too."""
+    one = _build("SKILL.md")
+    one = one[one.index("## 1. "):one.index("## 2. ")]
+    assert "first do what is missing of a verdict its evidence file holds (`references/sittings.md §4`, item 6)" in one
+    assert "when the owner has replied to the needs of that close and none still open holds the next milestone (step 8 names those that do)" in one
+    assert "go on as for `done` and name the open needs; with no reply to them yet, step 5" in one and "*continue*" not in one
+    assert ("An open need that holds nothing, such as the merge or a CI reading, keeps Next at `owner` but does not hold the "
+            "next milestone") in _build("references/needs-and-gates.md")
+
+
+def test_a_close_opened_by_hand_has_the_rules_of_a_close():
+    briefs, sittings = _build("assets/templates/briefs.md"), _build("references/sittings.md")
+    implement, close = briefs[briefs.index("## Implement"):briefs.index("## Close")], briefs[briefs.index("## Close"):]
+    again = "except a reading of code that has changed since, and the merge when the branch has commits made after it"
+    assert again in close and again in sittings
+    assert "When features were already reopened once, reopen nothing" in close
+    assert "write no evidence file, promote nothing, leave the milestone's status as it is and set Next to `owner`" in close
+    assert "A defect the owner has said to close without goes into the evidence file and holds nothing" in close
+    assert "the milestone `done`, its features reopened, or the defect of a second reopen put to the owner" in close
+    for text in (implement, sittings):
+        assert "set its plan, and the milestone where it is `done`, back to `in progress`" in text, "or E007 holds the task"
+    assert "and, when such a task owes no new close, the milestone `done` again" in implement
+    assert "When the task has run and no recheck is owed, set the milestone `done` again with the feature's tick" in sittings
+    assert "behaviour it adds that no task and no design doc calls for" in close
+    assert "the task to add if it is kept and the task to add if it is taken out" in close
+    assert "or wants a defect of a second reopen fixed, first untick the feature" in implement
+    assert "add the task the close wrote for it" in implement
+
+
+def test_a_prototypes_runs_are_told_that_a_toy_may_depart():
+    sentence = "A rival toy may depart from the core rules, and that is not a finding."
+    sittings, briefs = _build("references/sittings.md"), _build("assets/templates/briefs.md")
+    assert sentence in sittings and "`rules` in the Ground run and in every feature run" in sittings
+    assert briefs[:briefs.index("## Implement")].count(sentence) == 1
+    assert briefs[briefs.index("## Implement"):].count(sentence) == 1
+
+
+def test_the_contradiction_passes_of_a_build_survive_an_interruption_and_a_later_change():
+    two = _build("references/sittings.md")
+    two = two[two.index("## 2a. "):two.index("## 3. ")].replace("> ", "")
+    for phrase in ("`assets/workflows/passes.js`", "count goes by the body of this feature's last commit", "no further pass is owed",
+                   "When a reopened or added task changes a document the passes covered", "`maxPasses` one more than",
+                   "the overrun goes under Findings", "does not repeat the check", "reports E004 for that ADR",
+                   "`shared`, `false` in a game of size `small` and `true` in any other project",
+                   "Leave out of `before` each pass that the end line of its own run names in either way", "Each item under a fix's `rows` is a need at the next gate",
+                   "and that has no need in the record, is a need at the next gate too", "is not written into the log",
+                   "unless the end line of the run that made it says that the run stopped at `fix <n>` or that its last pass is not counted",
+                   "an earlier run's end line says nothing about a later pass with the same number", "with neither, no pass has been made",
+                   "Compare each reader's `read` with `set`",
+                   "`maxPasses` at four, or at one more than their number when four or more were made"):
+        assert phrase in two, phrase
+    rules = two[two.index("This is a planning milestone: the task is to decide"):two.index("**The contradiction passes**")]
+    assert "contradiction" not in rules, "the script tells its own agents"
+    assert "ticks it on that agent's report" in _build("assets/templates/workflow-section.md")
+    assert "with Next `ground`" in _build("references/sittings.md")

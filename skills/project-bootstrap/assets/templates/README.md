@@ -35,6 +35,8 @@ A template file has no `{{` left when copied into a project; the linter's E005 c
 
 `AGENTS-lite.md` and `roadmap-lite.md` are the lite tier's forms of `AGENTS.md` and `roadmap.md`: a lite project gets those two in place of the standard ones (the lite procedure in the tiers reference).
 
+The `game/` folder is copied only into a project on the `game` profile; one on another profile that asked for full planning gets `game/workflow-planning.md` and `game/system.md` from it (`references/core/long-horizon.md §1a`). `game/coverage.md` is filled in as `<project>/docs/design/coverage.md` at every size but `prototype`, keeping the sections its opening paragraph names for the size. `game/system.md` is copied, tokens intact, to `<project>/tools/templates/` from `small` up, and a session copies and fills it for each system document. `game/content-manifest.csv`, from `small` up, and `game/asset-register.csv`, at every size, go to `<project>/docs/design/` without their `EXAMPLE-delete-me` row, which is there to show the form of each column. `game/workflow-planning.md` is appended to `<project>/docs/WORKFLOW.md` as its next free section, at every size; its first paragraph says what `prototype` keeps, and is deleted.
+
 Three files here are not filled in but copied as they are: `check_docs.toml` becomes
 `<project>/docs/.check_docs.toml` (every linter key, commented), `gitattributes` becomes
 `<project>/.gitattributes`, and the object templates `plan.md`, `plan-lite.md`, `milestone.md`, `adr.md` and

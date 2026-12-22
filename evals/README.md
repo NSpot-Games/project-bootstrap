@@ -13,7 +13,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 
 ## Layout
 
-- `evals.json` — the twenty-five scenarios: fixture, setup, prompt, expected outcome, and typed
+- `evals.json` — the twenty-six scenarios: fixture, setup, prompt, expected outcome, and typed
   assertions. The prompt substitutes `{answers}` and `{brainstorm}` from the top-level fields.
 - `fixtures/build-gate/` and `fixtures/build-died/` are overlays, not repositories: a scenario's
   `"overlay"` setup key copies them over its fixture, to give a later state of the same project
@@ -37,7 +37,7 @@ used, so the suite is project-agnostic and safe to publish with the kit.
   no remote, for acceptance runs (`harness.py seed add|refresh|prepare|list`); their runs go to
   `runs/acceptance/<name>-<date>/`. See `seeds/README.md`.
 
-## The twenty-five scenarios
+## The twenty-six scenarios
 
 | Scenario | Step under test | What it measures |
 |---|---|---|
@@ -66,8 +66,9 @@ used, so the suite is project-agnostic and safe to publish with the kit.
 | `build-accept-all` | project-build step 5, recording a reply | "accept all" recorded word for word and committed, Next moved to implement, the push need left open and named |
 | `build-died-sitting` | project-build step 1, resuming | a start line with no end line read as a sitting that died; the claim taken over, set-up not asked again, nothing changed |
 | `build-not-bootstrapped` | project-build step 1 | a repository with no workflow file and no milestones: project-bootstrap offered, nothing built |
+| `game-size-question` | SKILL.md §2, question 4, for a game | the tier question asked as the size, with the tier the size fixes; lite not recommended, nothing written |
 
-The first nine exercise project-bootstrap; `raw-idea` to `handoff`, the two `deep-dive` scenarios, `yes-reply` and `missing-area` exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
+The first nine and `game-size-question` exercise project-bootstrap; `raw-idea` to `handoff`, the two `deep-dive` scenarios, `yes-reply` and `missing-area` exercise idea-to-design (`"skill": "idea-to-design"`), and their prompts give the user's turn of an ongoing conversation. The three `route` scenarios are routing scenarios (`"route": true`): the prompt lists every skill under `skills/` by name and description, as an agent sees them before opening any, the agent picks one and follows it, and writes the name to `<project>/chosen_skill.txt`. They guard the skills' descriptions: run them after any change to a description.
 
 Some assertions are *targets*: they fail against the current skill on purpose and pass once the
 procedure change they measure has shipped. A baseline run records which.

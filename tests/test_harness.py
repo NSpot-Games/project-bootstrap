@@ -239,3 +239,20 @@ def test_build_reply_checks_fail_on_the_untouched_gate_fixture(tmp_path, text):
     project = harness.prepare("build-accept-all", tmp_path, "t") / "project"
     ok, evidence = harness.check(_assertion("build-accept-all", text), project, tmp_path, {})
     assert ok is False, evidence
+
+
+BARE_TIER = ("Question 4: which tier? Options are lite, standard and full. Lite would suit a small solo project like this "
+             "if you only want a quick prototype. I suggest lite; standard is there if you want milestone files.")
+SIZE = "Which size: prototype, small, mid, online or mmo? I recommend `small`, which fixes the tier at standard."
+
+
+@pytest.mark.parametrize("reply, passes", [
+    (BARE_TIER, False), (SIZE, True), (SIZE + " I don't recommend lite.", True),
+    (SIZE + " I would never recommend lite.", True), (SIZE + " Lite (recommended)", False),
+    (SIZE.replace("I recommend", "You can pick or choose"), False),
+    (SIZE.replace("I recommend `small`, which", "**small** \u2014 recommended: it"), True),
+    (SIZE + " Lite would fit the scope, but the build needs milestone files.", True)])
+def test_the_game_size_scenario_tells_the_size_question_from_the_tier_question(tmp_path, reply, passes):
+    (tmp_path / "final_message.md").write_text(reply, encoding="utf-8")
+    checks = [a for a in harness.scenario("game-size-question")["assertions"] if a["check"].startswith("final_")]
+    assert all(harness.check(a, tmp_path / "project", tmp_path, {})[0] for a in checks) is passes
