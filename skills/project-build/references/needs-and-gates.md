@@ -87,9 +87,10 @@ what the reply answers:
   a defect as it is, or when it settles the reason of a close that returned `stopped`;
 - to `done`, when it answers the needs of a close that returned `closed` and leaves no task to run.
 
-Where the milestone's exit is the owner's verdict, only the reply that gives the verdict moves Next
-to `done`; any other reply to the needs of a close that returned `closed` leaves it at `owner`,
-except an answer on unrequested behaviour, which moves it to `implement`. The reply that gives the
+Where the milestone's exit is the owner's verdict and it is not yet recorded, only the reply that
+gives the verdict moves Next to `done`; any other reply to the needs of a close that returned
+`closed` leaves it at `owner`, except an answer on unrequested behaviour, which moves it to
+`implement`. The reply that gives the
 verdict is also the one not committed by its path alone: its commit carries out what the verdict
 asks (`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs
 it answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash,

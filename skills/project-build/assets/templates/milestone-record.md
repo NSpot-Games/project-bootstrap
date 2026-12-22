@@ -9,11 +9,11 @@ Next leaves `gate` and `owner` only in the commit that records the owner's reply
 on, or a defect a second reopen found is to be fixed again), `close` (the owner says to close with a
 feature not done or that defect left, or the reply settles the reason of a close that returned
 `stopped`) or `done` (the reply answers the needs of a close that returned `closed` and leaves no
-task to run). Where the milestone's exit is the owner's verdict, `owner` moves to `done` only on the
-verdict; any other reply to the needs of a close that returned `closed` leaves it at `owner`, except
-an answer on unrequested behaviour, which moves it to `implement`. Once the task of such an answer
-has run, Next is `close` if the close is to check it again; otherwise `done`, or `owner` while the
-verdict is awaited.
+task to run). Where the milestone's exit is the owner's verdict and it is not yet recorded, `owner`
+moves to `done` only on the verdict; any other reply to the needs of a close that returned `closed`
+leaves it at `owner`, except an answer on unrequested behaviour, which moves it to `implement`. Once
+the task of such an answer has run, Next is `close` if the close is to check it again; otherwise
+`owner` while any need of the close, a verdict included, is unanswered, and `done` when none is.
 
 ## Sittings and runs
 

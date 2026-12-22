@@ -338,10 +338,10 @@ Agents of a run read the project's files, so a run never starts while they say t
    that already has an open pull request gets no second one: on that same yes, set its title and
    body to the prepared text, keeping below it whatever the body said before
    (`references/needs-and-gates.md §6`). Set Next to `owner`.
-3. **Reopen**: for each item, untick the feature and set its plan back to `in progress` in one
-   commit made after the docs checker with `--fix`, which also sets Next to `implement`; add the
-   task the close wrote, word for word (the one thing the lead writes under a plan's Tasks); and run
-   it as a feature run with a review. One reopen takes every item the close returned, whatever their
+3. **Reopen**: for each item, untick the feature, set its plan back to `in progress` and add the
+   task the close wrote, word for word (the one thing the lead writes under a plan's Tasks), in one
+   commit made after the docs checker with `--fix`, which also sets Next to `implement`; then run it
+   as a feature run with a review. One reopen takes every item the close returned, whatever their
    number. Then run the close again with `recheck`. A second reopen is not run: it is reported as a
    need, and Next is `owner`. When the owner wants the defect fixed again, the reply sets Next to
    `implement` and you do as for the first reopen; when the owner says to close without that, it
@@ -356,9 +356,9 @@ Agents of a run read the project's files, so a run never starts while they say t
    a feature run with a review, before the next milestone's Implement. A task that took behaviour
    out changed code after the evidence was written, so run the close again with `recheck`; a task
    that only wrote it into the design doc does not need one. When the task has run, Next is `close`
-   if a recheck is owed; otherwise `done`, or `owner` while a verdict is awaited. Until the answer,
-   it stays as built, whatever the recommendation, and the next milestone's plans do not build on
-   it.
+   if a recheck is owed; otherwise `owner` while any need of the close, a verdict included, is
+   unanswered, and `done` when none is. Until the answer, it stays as built, whatever the
+   recommendation, and the next milestone's plans do not build on it.
 6. **An exit that is the owner's verdict** (a prototype milestone: its exit reads "The owner's
    verdict on the question ..."). The verdict comes after the close, from people playing the build.
    - **The close.** `rules` ends with this paragraph, word for word:
@@ -370,7 +370,10 @@ Agents of a run read the project's files, so a run never starts while they say t
      > milestone is not a finding. Under needs, ask for the verdict as kind external reading.
 
      Without the Workflow tool the Close brief already says this; a Close prompt ends with the
-     paragraph.
+     paragraph. When the verdict is already recorded, a recheck leaves this paragraph out. Its
+     `rules` say instead that the verdict stands as the evidence file gives it under "Verdict", that
+     the heading is kept, and that the verdict is not asked for again; Next then moves as for any
+     other milestone.
    - **The need.** The verdict is a need of kind external reading, never covered by "accept all".
      Unlike other external readings it holds the build: its meanwhile is "nothing; the build stops
      here", and it blocks the next milestone, where there is one. Its recommendation is *continue*

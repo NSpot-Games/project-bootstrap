@@ -250,9 +250,10 @@ examples); everything beyond those two is `sketch` — a goal sentence and nothi
 `<project>/docs/roadmap.md` from `assets/templates/roadmap.md`. At the standard tier the roadmap
 still carries `P1` as its one phase and sketches anything after it; a single non-sketch phase is
 how the linter tells standard from full.
-For a game, P1 is as `references/profiles/game/planning.md §7` says, and M0 is the prototype, or the
-test harness once a prototype has the verdict *continue* (`references/profiles/game.md §5`). From
-`small` up a planning milestone comes next, its exit from `references/profiles/game/planning.md §6`.
+For a game, or full planning on request, P1 is as `references/profiles/game/planning.md §7` says, and
+M0 is the prototype, or the test harness once a prototype has the verdict *continue*
+(`references/profiles/game.md §5`). From `small` up a planning milestone comes next, its exit from
+`references/profiles/game/planning.md §6`.
 At `prototype` size M0 is the only milestone: write no next one; delete the template's others and P2.
 
 Decide the current and next milestones' feature lines here — ID and title — ordered so that

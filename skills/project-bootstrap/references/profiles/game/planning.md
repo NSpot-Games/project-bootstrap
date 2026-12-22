@@ -353,6 +353,9 @@ The checker confirms that:
   a finding, and so is any rule the checker sees to be undecided, even if the example does not reach
   it.
 
+Not findings: a heading that says it waits for a later group or for pass two, a system whose scope
+tier is not open, and a point that an open-question row holds with its assumption stated.
+
 A finding is fixed and another agent checks again; after a third check that fails, stop and put the
 finding to the owner. In pass one the check of the core rules ends as §3 says.
 

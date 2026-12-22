@@ -730,6 +730,8 @@ def test_a_buildable_check_finds_undecided_rules_and_has_an_end():
     for text in (_part(GAME_REFS / "planning.md", "## 6. ", "## 7. "), _passes()[1]):
         assert "so is any rule the checker sees to be undecided, even if the example does not reach it" in text
         assert "after a third check that fails, stop and put the finding to the owner" in text
+        assert ("Not findings: a heading that says it waits for a later group or for pass two, a system whose scope tier "
+                "is not open, and a point that an open-question row holds with its assumption stated.") in text
 
 
 def test_a_resumed_group_finds_the_reader_the_edits_and_the_end_of_the_passes():
@@ -775,3 +777,15 @@ def test_the_prototypes_core_rules_can_grow_without_renumbering():
 def test_a_game_means_a_project_on_the_game_profile():
     assert 'From here on, "a game" means a project on the `game` profile.' in _skill()
     assert "A project on the `game` profile is the exception" in _text(SKILL_DIR / "references" / "core" / "tiers.md")
+
+
+def test_full_planning_on_request_takes_the_places_that_say_a_game():
+    assert "For a game, or full planning on request, P1 is as" in _skill()
+    assert "So is a project with full planning on request: its tier stays" in _flat(SKILL_DIR / "references" / "core" / "tiers.md")
+    assert 'say "a game", they mean such a project too' in _flat(SKILL_DIR / "references" / "core" / "long-horizon.md")
+
+
+def test_a_small_games_workflow_file_asks_no_more_than_its_documents():
+    one = _part(GAME_TEMPLATES / "workflow-planning.md", "### 11.1 ", "### 11.2 ")
+    assert "in a game larger than `small` also the time each step of progression takes" in one
+    assert "in a game larger than `small` also one approved sample for each" in one

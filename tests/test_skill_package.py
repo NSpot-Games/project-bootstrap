@@ -785,7 +785,7 @@ def test_the_waits_of_a_prototype_read_the_same_in_every_file_of_the_build():
             "a toy, a proposal or a stopped close still moves it"
         assert "answers the needs of a close that returned `closed`" in text, "a stopped close's reply goes to `close`"
         assert "any other reply leaves" not in text
-    exits = needs[needs.index("from `owner`, by what the reply answers:"):needs.index("Where the milestone's exit is")]
+    exits = needs[needs.index("from `owner`, by what the reply answers:"):needs.index("Where the milestone's exit is the")]
     assert re.findall(r"- to `(\w+)`", exits) == ["ground", "implement", "close", "done"], "one line for each way out"
     assert "A second reopen is not run: it is reported as a need, and Next is `owner`" in sittings
     assert "sends a defect back to be fixed again" in exits and "leaves a defect" in exits
@@ -833,9 +833,17 @@ def test_a_task_an_answer_leaves_is_run_before_next_reads_done():
         "assets/templates/briefs.md"))
     reopen = sittings[sittings.index("3. **Reopen**"):sittings.index("4. **Stopped**")]
     assert "with `--fix`, which also sets Next to `implement`" in reopen
+    assert "word for word (the one thing the lead writes under a plan's Tasks), in one commit" in reopen, \
+        "no commit says `implement` without the task"
     answered = sittings[sittings.index("5. **Unrequested behaviour"):sittings.index("6. **An exit that is")]
     assert "The commit of the reply sets Next to `implement`" in answered
-    assert "`close` if a recheck is owed; otherwise `done`, or `owner` while a verdict is awaited" in answered
+    assert "Next is `close` if a recheck is owed; otherwise `owner` while any need of the close" in answered
+    for text in (answered, record, briefs):
+        assert "`owner` while any need of the close, a verdict included, is unanswered, and `done` when none is" in text
+    verdict = sittings[sittings.index("6. **An exit that is"):sittings.index("## 5. Resuming")]
+    assert "When the verdict is already recorded, a recheck leaves this paragraph out" in verdict
+    for text in (needs, record):
+        assert "Where the milestone's exit is the owner's verdict and it is not yet recorded" in text
     for text in (needs, record):
         assert "unrequested behaviour" in text and "leaves no task to run" in text
     assert "Next set to `implement` when features were reopened for the first time, otherwise to `owner`" in briefs

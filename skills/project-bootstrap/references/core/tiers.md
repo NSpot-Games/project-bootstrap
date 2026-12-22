@@ -31,7 +31,7 @@ The linter runs every standard-tier check at full, plus the phase rules (`E016`:
 
 ## 5. Promotion rules
 
-Lite promotes to standard when the roadmap passes ten features, or when a second person or agent joins the project — either one means the informal roadmap-as-milestone stops being enough to coordinate on. Standard promotes to full when a second phase is planned, or when one of the profile's optional docs becomes load-bearing rather than aspirational. A project on the `game` profile is the exception: its size fixes its tier, even when it has several phases (`references/profiles/game/planning.md §1` and its §7).
+Lite promotes to standard when the roadmap passes ten features, or when a second person or agent joins the project — either one means the informal roadmap-as-milestone stops being enough to coordinate on. Standard promotes to full when a second phase is planned, or when one of the profile's optional docs becomes load-bearing rather than aspirational. A project on the `game` profile is the exception: its size fixes its tier, even when it has several phases (`references/profiles/game/planning.md §1` and its §7). So is a project with full planning on request: its tier stays (`references/core/long-horizon.md §1a`).
 
 Promotion is one feature, not a rewrite: run the relevant templates to generate the files the new tier adds, move the existing checkboxes into their proper home (lite's roadmap checkboxes into real milestone files, for example), and run `python tools/check_docs.py --fix` to regenerate the indexes and confirm nothing the new tier expects is missing.
 

@@ -58,8 +58,9 @@ milestone (its exit is the owner's verdict): "A rival toy may depart from the co
 is not a finding. The feature that develops the kept toy corrects the core rules in the same
 commit." Tell the writers, checkers and reviewers so. Do not close the milestone. Done looks like:
 every plan `done` or `blocked` with its need written, the record's Next set to `close` or `owner`
-(after a task for behaviour nobody asked for: `close` if it changed code, otherwise `done`, or
-`owner` while a verdict is awaited), and a report with "Needs from you" first.
+(after a task for behaviour nobody asked for: `close` if it changed code, otherwise `owner` while
+any need of the close, a verdict included, is unanswered, and `done` when none is), and a report
+with "Needs from you" first.
 
 ## Close
 
