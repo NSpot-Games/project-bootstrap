@@ -1,2 +1,2 @@
 id,type,area,scope_tier,depends_on,state,cost_per_unit,notes
-EXAMPLE-delete-me,enemy,first area,slice,first-area-map;walk-animation,planned,2 owner hours;5 credits,"state is planned, made or cut; depends_on lists ids; a semicolon separates several values"
+EXAMPLE-delete-me,enemy,first area,slice,first-area-map;walk-animation,planned,2 owner hours;5 credits;0 dollars,"state is planned, made or cut; depends_on lists ids; cost_per_unit is in owner hours, credits and money; a semicolon separates several values"

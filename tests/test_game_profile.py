@@ -572,8 +572,12 @@ def test_the_contradiction_passes_look_for_rules_that_differ_and_have_one_end():
                        "every word used with two meanings", "that nobody made", "has no row in",
                        "two builders who each followed one side would build different things",
                        "A number with two values always does", "After the fourth pass they stop",
-                       "Nothing left.", "Left to the owner:"):
+                       "Nothing left.", "Left to the owner:",
+                       "changes the build is fixed too", "how it was fixed and that no pass has read the fix",
+                       "one more pass or go on", "One more pass ends by the same rule",
+                       "reads the set once for each of the four kinds", "the Verification log of"):
             assert phrase in text, phrase
+        assert "let it stand" not in text and "let stand" not in text, "no unfixed contradiction stays"
     kit = _passes()[0]
     assert "after the last group, Shape, it is every design document the project has by then" in kit
     assert "From `mid` up the first pass of a group is made by four fresh agents, one for each line of the list" in kit
@@ -583,16 +587,40 @@ def test_the_contradiction_passes_look_for_rules_that_differ_and_have_one_end():
 def test_planning_is_complete_when_the_passes_have_ended():
     for text in (_part(GAME_REFS / "planning.md", "## 6. ", "## 7. "),
                  _part(GAME_TEMPLATES / "workflow-planning.md", "### 11.5 ", "### 11.6 ")):
-        assert "have ended with nothing left, or with what the owner let stand" in text
+        assert "have ended: nothing is left, or every item is fixed and the owner has said to go on" in text
 
 
 def test_a_build_ends_the_contradiction_passes_by_the_same_rule():
     build = ROOT / "skills" / "project-build"
     ground, sittings = _flat(build / "assets" / "workflows" / "ground.js"), _flat(build / "references" / "sittings.md")
+    paragraph = sittings.replace("> ", "")
     assert "returning no item that changes the build" in ground
     assert "returning nothing but items that are open questions" not in ground
-    assert "Two send-backs make four passes" in sittings
-    assert "sends the work back when an item changes the build" in sittings.replace("> ", "")
+    for text in (ground, paragraph):
+        assert "reads the set once for each of the four kinds" in text
+    for phrase in ("Two send-backs make four passes", "fix every item before you post the need",
+                   "no pass has read the fixes", "On *go on*", "On *one more pass*", "into the plan's Verification log",
+                   "sends the work back when an item changes the build", 'Here this replaces "blocking problems only"',
+                   "its Verify is `python tools/check_docs.py --root .`, never the pass"):
+        assert phrase in paragraph, phrase
+    assert "the contradiction passes of a planning milestone" in _flat(build / "references" / "needs-and-gates.md")
+
+
+def test_a_reader_or_a_check_that_changes_nothing_leaves_a_record():
+    three = _part(GAME_REFS / "planning.md", "## 3. ", "## 4. ")
+    assert "`git commit --allow-empty`" in three and "nothing found." in three
+
+
+def test_the_glossary_of_a_game_is_seeded_by_one_rule():
+    assert "Seed the glossary with them too" not in _text(PROFILE)
+    assert "`references/profiles/game/documents.md §2.11`" in _section(_text(PROFILE), 3)
+    assert "unless pass one of a game wrote it" in _skill()
+
+
+def test_a_small_games_system_has_the_same_way_out_of_the_core_rules_in_both_texts():
+    for path in (GAME_REFS / "documents.md", GAME_TEMPLATES / "workflow-planning.md"):
+        text = _flat(path)
+        assert "about 60 lines" in text and "docs/design/systems/<system>.md`" in text, path.name
 
 
 def test_the_buildable_check_of_the_core_rules_has_a_starter_and_a_record():
@@ -612,7 +640,8 @@ def test_writers_at_work_together_edit_only_their_own_document():
     three = _part(GAME_REFS / "planning.md", "## 3. ", "## 4. ")
     assert "each agent edits and commits only its own document" in three
     assert "the page that owns the state the rule changes" in three
-    assert "the core rules first and alone" in three and "the production plan last" in three
+    assert "the core rules first and alone, read and fixed" in three and "the production plan last" in three
+    assert "each wave is written, edited by the lead, read and fixed before the next one starts" in three
     assert "the core rules before the example instance" in _skill()
 
 

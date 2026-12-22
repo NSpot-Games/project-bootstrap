@@ -354,7 +354,7 @@ Once the brainstorm, phase 1's design docs, and the roadmap are all written and 
    the rest of the old file, and record the merge as an owner decision that names every
    line dropped. `CLAUDE.md` becomes `@AGENTS.md` regardless.
    Seed the glossary's areas from the profile's vocabulary table and the design docs' section
-   headings.
+   headings, unless pass one of a game wrote it.
 3a. In docs-first and brownfield, write the pre-bootstrap document classification into
    `<project>/DOCS.md §1`: one line per file, its class, and the design doc that supersedes it.
 4. Create the milestone files for the current and next milestone, where there is one, from

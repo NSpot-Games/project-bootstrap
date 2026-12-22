@@ -37,6 +37,9 @@ Three needs of a prototype hold the build:
 - **what is proposed for a new prototype after *change***, of kind scope (`references/sittings.md §4`,
   item 6).
 
+One need of kind decision holds its own feature and no other: whether the contradiction passes of a
+planning milestone go on after the fourth (`references/sittings.md §2a`). "Accept all" covers it.
+
 A need of kind decision, scope or source is also a row in `<project>/docs/OPEN-QUESTIONS.md`,
 with the need's number in the question and the recommendation written as the row's default: that
 file stays the one home the kit gives open questions, and the generated current-state file reads

@@ -481,6 +481,13 @@ def test_feature_run_passes_when_every_stage_and_the_review_pass():
 
 
 @needs_node
+def test_feature_run_can_be_the_review_alone():
+    """sittings.md §2a reviews a contradiction feature once its passes have ended, with no stage left to run."""
+    out = _mock("feature.js", "plain", {**FEATURE_ARGS, "stages": []})
+    assert out["result"]["stoppedAt"] is None and out["calls"] == ["M0-01 review"]
+
+
+@needs_node
 def test_feature_run_never_reads_a_silent_reviewer_as_a_pass():
     out = _mock("feature.js", "silent-review", FEATURE_ARGS)
     assert out["result"]["stoppedAt"] == "review"

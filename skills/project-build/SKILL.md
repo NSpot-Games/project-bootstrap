@@ -206,7 +206,8 @@ that they open a new session and say "continue the build". The record carries ev
 - Write product code, a test or a plan in the conductor's own hand. Others write; it judges.
 - Let one context do two of ground, implement and close for the same milestone.
 - Tick a box no reported check stands behind: the writer's own run under lean checking, a
-  checker's for a marked task, the lead's own under thorough. No other agent ticks.
+  checker's for a marked task, the lead's own under thorough. No other agent ticks. The one tick
+  without a check is a contradiction pass the owner ended (`references/sittings.md §2a`).
 - Accept an ADR, or change a milestone's features, without the owner's word.
 - Push, open a pull request, write to a tracker's board, or spend money or credits, without a
   yes that names that need by its number.

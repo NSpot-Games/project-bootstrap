@@ -132,12 +132,8 @@ thorough checking alike:
 - **Ground** gets `planning: true`. Every task that writes a document comes back marked
   **Checked:** yes, whatever §3a says about marks being rare, and no reason per mark is owed.
 - **Implement** stages every such task with role `write` and `check: true`: the document has a
-  writer, and a different agent makes the buildable check. For the contradiction pass, that agent
-  runs the pass again instead. When it passes with wording items in its notes, one more stage, role
-  `write`, `check: false`, in a run of its own, fixes them before the feature is ticked. Two
-  send-backs make four passes, the most the workflow file allows: a run that stops there is a
-  stopped feature, and its need names the items left. The feature's own check at its end is
-  `python tools/check_docs.py --root .` with no errors.
+  writer, and a different agent makes the buildable check. The feature's own check at its end is
+  `python tools/check_docs.py --root .` with no errors. The contradiction passes are run as below.
 - **`rules`**, in each of its feature runs, ends with this paragraph, word for word:
 
   > This is a planning milestone: the task is to decide. Where the plan and the documents leave
@@ -146,12 +142,45 @@ thorough checking alike:
   > Where another rule of this brief sends any other open question to the owner, this paragraph
   > wins. A change to a rule of a frozen scope tier is written as an ADR with status proposed:
   > leave the frozen document as it is, write your document on the rule as it stands, and go on.
-  > A document's Verify is the buildable check, or for the contradiction pass that pass run again,
-  > and the checker makes it. The checker of that pass sends the work back when an item changes the
-  > build, with every item it found; when it found only wording it passes, with the items in its
-  > notes. The writer, and an agent that fixes the document, work it through once as a draft check
-  > and report it as that; it is not the evidence for the tick. A checker or a reviewer does not
-  > report a choice for being marked so.
+  > A document's Verify is the buildable check, and the checker makes it. The writer, and an agent that
+  > fixes the document, work it through once as a draft check and report it as that;
+  > it is not the evidence for the tick. A checker or a reviewer does not report a choice for being
+  > marked so.
+  > A contradiction pass goes by the workflow file's section on it. Its writer makes the first pass,
+  > reads the set once for each of the four kinds of item, and fixes every item. Its checker makes
+  > the next pass, in one reading for all four kinds, and sends the work back when an item changes the
+  > build. Here this replaces "blocking problems only": every item found goes under problems, each
+  > marked "changes the build" or "wording". When only wording was found, the checker passes and lists
+  > the items in notes. Whoever makes a pass gives both counts in notes: all items, and those that
+  > change the build. An agent that fixes what a pass found fixes every item, makes no pass, and runs
+  > the docs checker without `--fix`.
+
+**The contradiction passes** are a task staged like the others: its writer makes the first pass and its
+checker the next ones. Leave `review` out of its run. After each run, write the counts of every pass so
+far, from the agents' notes, into the plan's Verification log, in the line the project's workflow file
+gives, and commit it.
+
+- **A fixing stage** has role `write` and `check: false`, in a run of its own. Its task lists the items
+  to fix, and its Verify is `python tools/check_docs.py --root .`, never the pass.
+- **The checker passed.** Give the wording items of its notes, if there are any, to a fixing stage. The
+  line in the log then ends "Nothing left."
+- **The run stopped after two send-backs.** Two send-backs make four passes, the most the workflow file
+  allows. In a fixing stage, fix every item before you post the need: those of the last check's
+  `problems`, wording included. The line in the log ends "Left to the owner: <the items that change the
+  build>". The feature is `blocked`, and its need, of kind decision, names each of those items, how it
+  was fixed, and that no pass has read the fixes; it asks for *one more pass* or *go on*, and recommends
+  one. A check that stopped for any other reason is an ordinary stop (§3, item 6).
+- **On *go on***, the owner's reply, quoted in the log, stands in for the check: the task is ticked on it.
+- **On *one more pass***, run one stage, role `write`, `check: false`, whose task is: make one pass over
+  the set, fix every item, and give in notes both counts and each item with its mark and its fix. Its
+  Verify is the docs checker. If no item changes the build, the line ends "Nothing left." and the task
+  is ticked on that pass; if one does, post the need again.
+- **The review** of the feature comes when the passes have ended, in a run with `stages` empty and
+  `review` set. Its `focus` says that the passes ended as the log says, by their counts or on the owner's
+  word, and that the plan's lines on them are met.
+
+Neither answer needs a run of Ground. After either, the plan is `in progress` again until its review is
+done and the feature is ticked. The close gets the line of the log in `notes`, for the evidence file.
 
 Without the Workflow tool (§6) the same paragraph goes into each prompt or brief of Implement; the
 Ground and Close briefs already hold what differs.
