@@ -70,13 +70,14 @@ so the gate gives the estimate beside the ceiling.
 
 ## 4. Stop rules
 
-- **The ceiling.** The lead adds up run tokens after every run. A run covers at most four tasks,
-  so the check is at most four tasks late, and a feature of four tasks or fewer is one run whose
-  ceiling is read only when it has finished: four of the reference build's eight features were
-  that small, and what bounds such a feature while it runs is the agent cap. A feature with tasks
-  still to run whose runs have passed its ceiling gets no further run: it is set `blocked` and
-  reported. A feature that finishes over its ceiling is not blocked: the overrun goes under
-  Findings and to the owner at the next gate.
+- **The ceiling.** The lead adds up run tokens after every run. A run covers at most four tasks, so
+  the check is at most four tasks late, and a feature of four tasks or fewer is one run whose
+  ceiling is read only when it has finished: four of the reference build's eight features were that
+  small, and what bounds such a feature while it runs is the agent cap. A feature with tasks still
+  to run whose runs have passed its ceiling gets no further run: it is set `blocked` and reported;
+  the contradiction passes of a planning milestone are the exception (`references/sittings.md §2a`).
+  A feature that finishes over its ceiling is not blocked: the overrun goes under Findings and to
+  the owner at the next gate.
 - **The agent cap.** Each run is given a cap on its agents: six for each stage that has a checker
   (a writer, a checker, two send-backs each with its check), one for each other stage, and three
   when the run ends with a review (the review, its fixer, the second review). It is the most the

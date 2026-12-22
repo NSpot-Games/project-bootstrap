@@ -48,7 +48,7 @@ of §4. Everything else in this file stands.
 6. **An agent started by a build run** follows its brief: it claims nothing, stamps nothing, ticks
    nothing, edits no generated file by hand, and regenerates them only where its brief says to.
 7. **A planning milestone**, whose Notes carry `- **Planning milestone:** yes`, differs in two ways,
-   under lean and thorough checking alike. A hole in the design is decided in the document and marked
-   *recommended, not confirmed* or `tune in play`; only scope, money, a licence or a pillar becomes a
-   question for the owner. Every task that writes a document is marked **Checked:** yes and is
-   checked by an agent that did not write it.
+   under lean and thorough checking alike. A hole in the design is decided in the document and
+   marked *recommended, not confirmed* or `tune in play`; only scope, money, a licence or a pillar
+   becomes a question for the owner. Every task that writes a document is marked **Checked:** yes
+   and is checked by an agent that did not write it, and the lead ticks it on that agent's report.

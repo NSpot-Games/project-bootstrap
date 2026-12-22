@@ -19,7 +19,7 @@ Every question for the owner is a **need** with a number that is never reused wi
 
 | Kind | Covered by "accept all" | Meanwhile |
 |---|---|---|
-| decision, scope, source | yes | the build goes on with the recommendation |
+| decision, scope, source | yes, except opening a scope tier (below) | the build goes on with the recommendation |
 | ADR | yes, for the ADRs the list names | the ADR stays `proposed`; work goes on unless it is marked blocking |
 | external reading (a CI result, a page behind a sign-in) | no: it is a fact only the owner can give | work goes on, except for the owner's verdict on a prototype (below); the line it proves stays unticked |
 | access, money, outside (anything that leaves the repository) | **never** | nothing happens; it waits for a yes that names its number |
@@ -36,6 +36,11 @@ Three needs of a prototype hold the build:
 - **which toy to keep**, of kind decision (`references/sittings.md §3`, item 9);
 - **what is proposed for a new prototype after *change***, of kind scope (`references/sittings.md §4`,
   item 6).
+
+One more need holds the build, in a project whose workflow file has scope tiers: **whether to open
+the next scope tier**, of kind scope, asked at the close of a tier's last milestone when a later
+tier is left. Its meanwhile is "nothing; no milestone of that tier is grounded", even one already
+`planned`. It is answered by its number: "accept all" does not open a tier.
 
 One need of kind decision holds its own feature and no other: whether the contradiction passes of a
 planning milestone go on after the fourth (`references/sittings.md §2a`). "Accept all" covers it.
@@ -60,9 +65,9 @@ and took another message. So the line is never left out, and every close lists *
 covers, each with what accepting it decides; and the older ones, which are named and wait for a
 word of their own.
 
-No reply, however wide, is read as a yes to a need of kind access, money or outside. A reply that
-does not name such a need by its number leaves it unanswered, and the conductor says so in its
-next message.
+No reply, however wide, is read as a yes to a need of kind access, money or outside, or to opening a
+scope tier. A reply that does not name such a need by its number leaves it unanswered, and the
+conductor says so in its next message.
 
 ## 3. Recording a reply
 
@@ -75,26 +80,28 @@ commit, and no other, moves the record's Next line: from `gate` to `implement`; 
 what the reply answers:
 
 - to `ground`, when Ground had stopped, or when it settles what was proposed for a new prototype;
-- to `implement`, when it unblocks a feature, chooses the toy to keep, or after a second reopen
-  sends a defect back to be fixed again;
+- to `implement`, when it unblocks a feature, chooses the toy to keep, answers on unrequested
+  behaviour, or after a second reopen sends a defect back to be fixed again;
 - to `close`, when the owner says to close with a feature not done, or after a second reopen leaves
   a defect as it is, or when it settles the reason of a close that returned `stopped`;
-- to `done`, when it answers the needs of a close that returned `closed`.
+- to `done`, when it answers the needs of a close that returned `closed` and leaves no task to run.
 
 Where the milestone's exit is the owner's verdict, only the reply that gives the verdict moves Next
-to `done`; any other reply to the needs of a close that returned `closed` leaves it at `owner`. The
-reply that gives the verdict is also the one not committed by its path alone: its commit carries out what the verdict asks
-(`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs it
-answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash, and
-nobody amends.
+to `done`; any other reply to the needs of a close that returned `closed` leaves it at `owner`,
+except an answer on unrequested behaviour, which moves it to `implement`. The reply that gives the
+verdict is also the one not committed by its path alone: its commit carries out what the verdict
+asks (`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs
+it answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash,
+and nobody amends.
 
 Then the answers are carried out where the kit keeps them: an accepted ADR gets its status, its
 deciders and the date, and one that changes a frozen rule brings, in that commit, the edits to every
-document it touches; an open-questions row is deleted; a plan that rested on a recommendation
-loses its "rests on" note. If the owner chose otherwise, the plan is corrected by one more run of
-`assets/workflows/ground.js` with only that feature in `features` and the owner's answer, word for
-word, in `redo`; the conductor writes no plan, and the feature is not started before that run's
-commit.
+document it touches; an open-questions row is deleted; a scope tier the owner opened has its phase
+set `active` in the roadmap, with its exit, and the phase before it `done`; a plan that rested on a
+recommendation loses its "rests on" note. If the owner chose otherwise, the plan is corrected by one
+more run of `assets/workflows/ground.js` with only that feature in `features` and the owner's
+answer, word for word, in `redo`; the conductor writes no plan, and the feature is not started
+before that run's commit.
 
 A reply the session cannot map to a number is recorded all the same, marked "need: not clear",
 and the next message asks which.

@@ -46,13 +46,15 @@ Close's tokens are spent.
 Read `<project>/docs/CURRENT.md`, the current milestone, and `<project>/docs/evidence/runs/` if
 it exists. Then say, in the first message, which of these applies:
 
-- **A run record exists** for a milestone. With several, take the one latest in the roadmap's order
-  among those whose Next is not `done`, or among all when every one is; a milestone that a *change*
-  added has a higher number than those after it. Act on its **Next** line: `ground` → step 4, `gate`
-  or `owner` → step 5, `implement` → step 6, `close` → step 7, `done` → the next `planned` milestone
-  in the roadmap's order: repeat set-up's inspection, then step 4; with no milestone left, say so,
-  with the last verdict if there is one, and stop, since adding one is the owner's. A start line
-  with no end line is a sitting that died: `references/sittings.md §5`.
+- **A run record exists** for a milestone. With several, take the one latest in the roadmap's order,
+  since a milestone that a *change* added has a higher number than those after it. Name in the first
+  message any earlier record whose Next is not `done`, with its open needs, and do not stop on it;
+  an earlier one at `implement` or `close` still has a task to run, which comes first
+  (`references/sittings.md §4`, item 5). Act on the **Next** line of the record taken: `ground` →
+  step 4, `gate` or `owner` → step 5, `implement` → step 6, `close` → step 7, `done` → the next
+  `planned` milestone in the roadmap's order: repeat set-up's inspection, then step 4; with no
+  milestone left, say so, with the last verdict if there is one, and stop, since adding one is the
+  owner's. A start line with no end line is a sitting that died: `references/sittings.md §5`.
 - **The build record exists and the current milestone has no record**: set-up is done. Ask
   nothing again; repeat only its inspection and go to step 4.
 - **No record at all, and the current milestone is `planned`**, or `in progress`: set-up,
@@ -100,15 +102,15 @@ built, and every agent of a run reads them.
 ## 4. Ground
 
 `references/sittings.md §2`. Create the milestone's run record
-(`assets/templates/milestone-record.md`), write the start line, and run
-`assets/workflows/ground.js`: one agent on the strongest model, at high effort, writes every
-plan, an Order note (`references/order-and-parallel.md §1`) and a ceiling for each feature
-(`references/budget.md §3`); a reviewer per plan and one across them check the plans; a third
-agent corrects them and sets them `planned`. The reviewers also report what a plan builds beyond
-its milestone: a task no exit criterion and no design-doc sentence calls for, something the
-repository already provides, a dependency without its reason, a part with one use. Read the plans
-yourself when it returns. Write its needs, numbered, into the record, with what agents decided
-alone, and set Next to `gate`.
+(`assets/templates/milestone-record.md`) with Next `ground`, write the start line, and run
+`assets/workflows/ground.js`: one agent on the strongest model, at high effort, writes every plan,
+an Order note (`references/order-and-parallel.md §1`) and a ceiling for each feature
+(`references/budget.md §3`); a reviewer per plan and one across them check the plans; a third agent
+corrects them and sets them `planned`. The reviewers also report what a plan builds beyond its
+milestone: a task no exit criterion and no design-doc sentence calls for, something the repository
+already provides, a dependency without its reason, a part with one use. Read the plans yourself when
+it returns. Write its needs, numbered, into the record, with what agents decided alone, and set Next
+to `gate`.
 
 Ground plans the features the milestone lists. It proposes ADRs and edits no design doc: a hole
 in the design becomes a need and the first task of the feature that depends on it. A planning
@@ -118,6 +120,10 @@ Do not ground a milestone while the one before it exits on the owner's verdict a
 file does not record *continue*: ask for the verdict and stop, whatever the gate style. The one
 exception is the new prototype milestone that a recorded *change* added, once the owner has
 answered what was proposed for it (`references/sittings.md §4`, item 6).
+
+Do not ground a milestone of a scope tier the owner has not opened, even one already `planned`: ask
+whether to open it and stop. In a project whose workflow file has scope tiers, an open one is a phase
+that is `active` in the roadmap (`references/needs-and-gates.md §1`).
 
 ## 5. The gate
 
@@ -129,8 +135,9 @@ a need of kind decision, which "accept all" covers and without whose answer Impl
 start; said to be a guard and not a bill (`references/budget.md §2`).
 
 The list ends with the line saying exactly what "accept all" covers
-(`references/needs-and-gates.md §2`). A need of kind access, money or outside is never covered
-by it and never has a default that proceeds: it is answered by its number or it waits.
+(`references/needs-and-gates.md §2`). A need of kind access, money or outside is never covered by it
+and never has a default that proceeds: it is answered by its number or it waits. So is the question
+whether to open the next scope tier.
 
 Record the reply word for word before doing anything else (`references/needs-and-gates.md §3`).
 The commit that records it is what moves Next: from `gate`, to `implement`; from `owner`, to what
@@ -148,10 +155,11 @@ The commit that records it is what moves Next: from `gate`, to `implement`; from
    too. Under thorough checking every task is staged as a marked
    one. The feature's last run ends with a review of its whole diff by an agent that wrote none
    of it.
-3. When a run returns, tick each passed task on the check the run reports for it, write that
-   summary line into the plan's Verification log, saying who ran it, and write the run's tokens,
-   minutes, agents, send-backs and review findings into the record. Commit. Under thorough
-   checking, run each passed task's check yourself before the tick.
+3. When a run returns, tick each passed task on the check the run reports for it, write that summary
+   line into the plan's Verification log, saying who ran it, and write the run's tokens, minutes,
+   agents, send-backs and review findings into the record. Commit. Under thorough checking, run each
+   passed task's check yourself before the tick, except in a planning milestone
+   (`references/sittings.md §2a`).
 4. Apply the stop rules after every run (`references/budget.md §4`, and the clock of
    `references/budget.md §5`): the feature's ceiling, the agent cap, the clock, a task still
    failing its check after two send-backs, a stage that stopped, a proposed ADR marked blocking.
@@ -180,21 +188,22 @@ be used: a failure there is a defect like any other, and it goes back to the fea
 files it names.
 
 Then write the close's needs into the record: the ADRs, any milestone the close promoted, any
-behaviour nobody asked for, any reading no session could make, for the one commit the close
-names, and the merge. Open the pull request only on the yes recorded at set-up, or update the
-one the branch already has (`references/needs-and-gates.md §6`); otherwise give the branch and
-the prepared text. Set Next to `owner`.
+behaviour nobody asked for, whether to open the next scope tier when this milestone was the last of
+one, any reading no session could make, for the one commit the close names, and the merge. Open the
+pull request only on the yes recorded at set-up, or update the one the branch already has
+(`references/needs-and-gates.md §6`); otherwise give the branch and the prepared text. Set Next to
+`owner`.
 
 ## 8. The next milestone
 
-With **one message per milestone** chosen at set-up, do not send the close's needs alone. Run
-step 4 for the next milestone first, with the close's recommended answers handed to Ground as
-assumed, then send one message: the close's needs, then the next plans' needs, saying which
-plans rest on which recommendation. Do not run ahead when the roadmap review proposes to
-re-order or split the next milestone, when an ADR marked blocking is still proposed, when the
-next milestone is a `sketch`, when the milestone's exit is the owner's verdict and it has not been
-given (`references/sittings.md §4`), or when the time budget is spent: send the close's needs and
-stop.
+With **one message per milestone** chosen at set-up, do not send the close's needs alone. Run step 4
+for the next milestone first, with the close's recommended answers handed to Ground as assumed, then
+send one message: the close's needs, then the next plans' needs, saying which plans rest on which
+recommendation. Do not run ahead when the roadmap review proposes to re-order or split the next
+milestone, when an ADR marked blocking is still proposed, when the next milestone is a `sketch`,
+when the milestone's exit is the owner's verdict and it has not been given
+(`references/sittings.md §4`), when the next milestone belongs to a scope tier the owner has not
+opened, or when the time budget is spent: send the close's needs and stop.
 
 With **a stop after Ground and after Close**, send the close's needs and wait.
 
@@ -205,9 +214,10 @@ that they open a new session and say "continue the build". The record carries ev
 
 - Write product code, a test or a plan in the conductor's own hand. Others write; it judges.
 - Let one context do two of ground, implement and close for the same milestone.
-- Tick a box no reported check stands behind: the writer's own run under lean checking, a
-  checker's for a marked task, the lead's own under thorough. No other agent ticks. The one tick
-  without a check is a contradiction pass the owner ended (`references/sittings.md §2a`).
+- Tick a box no reported check stands behind: the writer's own run under lean checking, a checker's
+  for a marked task, the lead's own under thorough, a planning milestone aside. No other agent
+  ticks. The one tick without a check is a contradiction pass the owner ended
+  (`references/sittings.md §2a`).
 - Accept an ADR, or change a milestone's features, without the owner's word.
 - Push, open a pull request, write to a tracker's board, or spend money or credits, without a
   yes that names that need by its number.

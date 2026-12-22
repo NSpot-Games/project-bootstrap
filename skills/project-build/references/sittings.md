@@ -93,18 +93,17 @@ Done once per project, and its inspection repeated at the start of every run.
 
 ## 2. Ground
 
-1. Create `<project>/docs/evidence/runs/M<n>.md` from `assets/templates/milestone-record.md`, unless
-   a *change* already did (§4, item 6). Write the sitting's start line (the time from the clock, the
-   head commit, the models) and commit it.
-2. Run `assets/workflows/ground.js`. Besides the four common arguments: the milestone and its
-   file; `features`, the features that are unticked and have no plan with a ticked task, each
-   with the path its plan has or will have (`docs/plans/M<n>/M<n>-<nn>-<slug>.md`); `built`,
-   naming the last milestone's run record and evidence file; `estimates`, the rates of
-   `references/budget.md §3` or the last record's, as a sentence; `checking`, `lean` or
-   `thorough` as the build record has it; `planning`, `true` for a planning milestone (§2a) and
-   left out for any other; `assumed`, only when running ahead of the owner
-   (step 8 of the skill); `models`: `ground` and `reviewer`, both the
-   strongest.
+1. Create `<project>/docs/evidence/runs/M<n>.md` from `assets/templates/milestone-record.md`, with
+   Next `ground`, unless a *change* already did (§4, item 6). Write the sitting's start line (the
+   time from the clock, the head commit, the models) and commit it.
+2. Run `assets/workflows/ground.js`. Besides the four common arguments: the milestone and its file;
+   `features`, the features that are unticked and have no plan with a ticked task, each with the
+   path its plan has or will have (`docs/plans/M<n>/M<n>-<nn>-<slug>.md`); `built`, naming the last
+   milestone's run record and evidence file; `estimates`, the rates of `references/budget.md §3` or
+   the last record's, as a sentence; `checking`, `lean` or `thorough` as the build record has it;
+   `planning`, `true` for a planning milestone (§2a) and left out for any other; `rules`, which in a
+   prototype milestone ends with the words of §3, item 9; `assumed`, only when running ahead of the
+   owner (step 8 of the skill); `models`: `ground` and `reviewer`, both the strongest.
 3. When it returns, read the plans yourself. You are the judge: a plan whose tasks you could not
    check from its Verify lines goes back through one more run of the script, with what you found
    in `redo` and only that plan's feature in `features`.
@@ -133,27 +132,30 @@ thorough checking alike:
   **Checked:** yes, whatever §3a says about marks being rare, and no reason per mark is owed.
 - **Implement** stages every such task with role `write` and `check: true`: the document has a
   writer, and a different agent makes the buildable check. The feature's own check at its end is
-  `python tools/check_docs.py --root .` with no errors. The contradiction passes are run as below.
+  `python tools/check_docs.py --root .` with no errors. Under thorough checking too, the lead ticks
+  these tasks on the checker's report and does not repeat the check or the pass. The contradiction
+  passes are run as below.
 - **`rules`**, in each of its feature runs, ends with this paragraph, word for word:
 
   > This is a planning milestone: the task is to decide. Where the plan and the documents leave
   > something open, choose, and mark the choice *recommended, not confirmed*, or `tune in play` for
   > a value that only play can settle. Return stopped only for scope, money, a licence or a pillar.
   > Where another rule of this brief sends any other open question to the owner, this paragraph
-  > wins. A change to a rule of a frozen scope tier is written as an ADR with status proposed:
-  > leave the frozen document as it is, write your document on the rule as it stands, and go on.
-  > A document's Verify is the buildable check, and the checker makes it. The writer, and an agent that
-  > fixes the document, work it through once as a draft check and report it as that;
-  > it is not the evidence for the tick. A checker or a reviewer does not report a choice for being
-  > marked so.
+  > wins. A change to a rule of a frozen scope tier is written as an ADR with status proposed: leave
+  > the frozen document as it is, write your document on the rule as it stands, and go on. The docs
+  > checker then reports E004 for that ADR until the lead regenerates the index: count this as
+  > expected and say so in notes.
+  > A document's Verify is the buildable check, and the checker makes it. The writer, and an agent
+  > that fixes the document, work it through once as a draft check and report it as that; it is not
+  > the evidence for the tick. A checker or a reviewer does not report a choice for being marked so.
   > A contradiction pass goes by the workflow file's section on it. Its writer makes the first pass,
   > reads the set once for each of the four kinds of item, and fixes every item. Its checker makes
-  > the next pass, in one reading for all four kinds, and sends the work back when an item changes the
-  > build. Here this replaces "blocking problems only": every item found goes under problems, each
-  > marked "changes the build" or "wording". When only wording was found, the checker passes and lists
-  > the items in notes. Whoever makes a pass gives both counts in notes: all items, and those that
-  > change the build. An agent that fixes what a pass found fixes every item, makes no pass, and runs
-  > the docs checker without `--fix`.
+  > the next pass, in one reading for all four kinds, and sends the work back when an item changes
+  > the build. Here this replaces "blocking problems only": every item found goes under problems,
+  > each marked "changes the build" or "wording". When only wording was found, the checker passes
+  > and lists the items in notes. Whoever makes a pass gives both counts in notes: all items, and
+  > those that change the build. An agent that fixes what a pass or the review found fixes every
+  > item, makes no pass, and runs the docs checker without `--fix`.
 
 **The contradiction passes** are a task staged like the others: its writer makes the first pass and its
 checker the next ones. Leave `review` out of its run. After each run, write the counts of every pass so
@@ -164,26 +166,36 @@ gives, and commit it.
   to fix, and its Verify is `python tools/check_docs.py --root .`, never the pass.
 - **The checker passed.** Give the wording items of its notes, if there are any, to a fixing stage. The
   line in the log then ends "Nothing left."
-- **The run stopped after two send-backs.** Two send-backs make four passes, the most the workflow file
-  allows. In a fixing stage, fix every item before you post the need: those of the last check's
-  `problems`, wording included. The line in the log ends "Left to the owner: <the items that change the
-  build>". The feature is `blocked`, and its need, of kind decision, names each of those items, how it
-  was fixed, and that no pass has read the fixes; it asks for *one more pass* or *go on*, and recommends
-  one. A check that stopped for any other reason is an ordinary stop (§3, item 6).
+- **The run stopped after two send-backs.** Two send-backs make four passes, the most the workflow
+  file allows. In a fixing stage, fix every item before you post the need: those of the last check's
+  `problems`, wording included. Write the line's ending, "Left to the owner: <the items that change
+  the build>", with the counts, before that stage; a session that resumes there, with the need not
+  yet posted, runs the stage first. The feature is `blocked`, and its need, of kind decision, names
+  each of those items, how it was fixed, and that no pass has read the fixes; it asks for *one more
+  pass* or *go on*, and recommends one. A check that stopped for any other reason is an ordinary
+  stop (§3, item 6).
 - **On *go on***, the owner's reply, quoted in the log, stands in for the check: the task is ticked on it.
 - **On *one more pass***, run one stage, role `write`, `check: false`, whose task is: make one pass over
   the set, fix every item, and give in notes both counts and each item with its mark and its fix. Its
   Verify is the docs checker. If no item changes the build, the line ends "Nothing left." and the task
   is ticked on that pass; if one does, post the need again.
 - **The review** of the feature comes when the passes have ended, in a run with `stages` empty and
-  `review` set. Its `focus` says that the passes ended as the log says, by their counts or on the owner's
-  word, and that the plan's lines on them are met.
+  `review` set. Its `focus` says that the passes ended as the log says, by their counts or on the
+  owner's word, and that the plan's lines on them are met. When the review has something fixed, its
+  second reading covers the fix, and no further pass is owed.
+- **A passed ceiling** (`references/budget.md §4`) stops neither the fixing stage, nor a pass the
+  owner asked for, nor this review: the overrun goes under Findings.
+- **A later change.** When a reopened or added task changes a document the passes covered, run the
+  stage of *one more pass* before the close runs again, or, where no close follows, before Next is
+  set to `done`; and add its counts to the log.
 
 Neither answer needs a run of Ground. After either, the plan is `in progress` again until its review is
 done and the feature is ticked. The close gets the line of the log in `notes`, for the evidence file.
 
-Without the Workflow tool (§6) the same paragraph goes into each prompt or brief of Implement; the
-Ground and Close briefs already hold what differs.
+Without the Workflow tool (§6) the same paragraph goes into each prompt or brief of Implement; a
+brief opened by hand for the feature of the contradiction passes also gets the part above on them,
+from "The contradiction passes" to the two answers. The Ground and Close briefs already hold what
+differs.
 
 ## 3. Implement
 
@@ -219,18 +231,18 @@ For each feature, in the Order note's order:
      Order note, when the feature is one of a pair.
 4. **Write the run's start line** into the record (feature, tasks, base commit, the time) and
    commit it. Then run `assets/workflows/feature.js`.
-5. **When it returns**, for each entry of `results` with `passed: true`: under lean checking,
-   tick the task on the check the run reports for it, the writer's `verification` or, for a
-   marked task, its last checker's, and add that summary line to the plan's Verification log,
-   dated, with who ran it ("run by the writer, not re-run"). An entry with no reported check is
-   not ticked: it goes into the next run. Under thorough checking, run the task's Verify
-   yourself first and log your own line. A tests task, whose own check was that the tests fail,
-   is ticked when its `tests-check` stage passed and the code task's Verify is green, in the
+5. **When it returns**, for each entry of `results` with `passed: true`: under lean checking, tick
+   the task on the check the run reports for it, the writer's `verification` or, for a marked task,
+   its last checker's, and add that summary line to the plan's Verification log, dated, with who ran
+   it ("run by the writer, not re-run"). An entry with no reported check is not ticked: it goes into
+   the next run. Under thorough checking, run the task's Verify yourself first and log your own
+   line, except in a planning milestone (§2a). A tests task, whose own check was that the tests
+   fail, is ticked when its `tests-check` stage passed and the code task's Verify is green, in the
    run's report or, under thorough checking, in your own run. Add to Progress notes what the agents'
-   notes say a later session needs, and under "decided by agents" in the record what they
-   decided alone. Write the run's end line: run tokens, minutes, agents, send-backs, review
-   findings (blocking, fixed, left). Run the docs checker with `--fix` and commit as "M<n>-<nn>:
-   tasks T<a> to T<b> ticked on their evidence".
+   notes say a later session needs, and under "decided by agents" in the record what they decided
+   alone. Write the run's end line: run tokens, minutes, agents, send-backs, review findings
+   (blocking, fixed, left). Run the docs checker with `--fix` and commit as "M<n>-<nn>: tasks T<a>
+   to T<b> ticked on their evidence".
 6. **A run that stopped** (`stoppedAt` is not null): write its reason as a need
    (`references/needs-and-gates.md §1`), set the plan `blocked` with the reason in Progress
    notes, run the docs checker with `--fix`, commit, and go on with the features that do not
@@ -259,11 +271,13 @@ For each feature, in the Order note's order:
    (`references/needs-and-gates.md §3`). Only an owner who has said not to wait, at set-up or in a
    reply, gets the recommended toy without the stop, recorded as the default in
    `<project>/docs/OPEN-QUESTIONS.md`; choosing one message per milestone does not say that. The
-   other toys stay playable.
+   other toys stay playable. In a prototype milestone, `rules` in the Ground run and in every
+   feature run ends with: "A rival toy may depart from the core rules, and that is not a finding.
+   The feature that develops the kept toy corrects the core rules in the same commit."
 
 When every feature is `done`, or `blocked` with its need written: set Next to `close` if all are
-done; otherwise to `owner`, and send the gate message. Close does not start with a feature not
-done unless the owner says so.
+done (after a task for unrequested behaviour, to what §4, item 5 says); otherwise to `owner`, and
+send the gate message. Close does not start with a feature not done unless the owner says so.
 
 ## 3a. Lean and thorough checking
 
@@ -316,35 +330,37 @@ Agents of a run read the project's files, so a run never starts while they say t
    sketch; `readable`, from the build record;
    `models`: `close`, the strongest.
 2. **Closed**: read the evidence file and the diff of the close's commits yourself. Under lean
-   checking the close's whole-tree run is the first there has been, and the push that follows it
-   the only one. Write the end
-   line, the needs (the ADR lists of `references/needs-and-gates.md §2`, any milestone the close
-   promoted, any external reading for the commit the close names, the merge, and one of kind
-   scope for each behaviour the close lists as `unrequested`: built, but called for by no task
-   and no design doc) and the prepared pull request text into the record. Push and open the
-   pull request only on the yes recorded at set-up. A branch that already has an open pull
-   request gets no second one: on that same yes, set its title and body to the prepared text,
-   keeping below it whatever the body said before (`references/needs-and-gates.md §6`). Set
-   Next to `owner`.
+   checking the close's whole-tree run is the first there has been, and the push that follows it the
+   only one. Write the end line, the needs (the ADR lists of `references/needs-and-gates.md §2`, any
+   milestone the close promoted, any external reading for the commit the close names, the merge, at
+   the close of the last milestone of a scope tier whether to open the next scope tier
+   (`references/needs-and-gates.md §1`), and one of kind scope for each behaviour the close lists as
+   `unrequested`: built, but called for by no task and no design doc) and the prepared pull request
+   text into the record. Push and open the pull request only on the yes recorded at set-up. A branch
+   that already has an open pull request gets no second one: on that same yes, set its title and
+   body to the prepared text, keeping below it whatever the body said before
+   (`references/needs-and-gates.md §6`). Set Next to `owner`.
 3. **Reopen**: for each item, untick the feature and set its plan back to `in progress` in one
-   commit made after the docs checker with `--fix`; add the task the close wrote, word for word
-   (the one thing the lead writes under a plan's Tasks); and run it as a feature run with a
-   review. One reopen takes every item the close returned, whatever their number. Then run the
-   close again with `recheck`. A second reopen is not run: it is reported as a need,
-   and Next is `owner`. When the owner wants the defect fixed again, the reply sets Next to
+   commit made after the docs checker with `--fix`, which also sets Next to `implement`; add the
+   task the close wrote, word for word (the one thing the lead writes under a plan's Tasks); and run
+   it as a feature run with a review. One reopen takes every item the close returned, whatever their
+   number. Then run the close again with `recheck`. A second reopen is not run: it is reported as a
+   need, and Next is `owner`. When the owner wants the defect fixed again, the reply sets Next to
    `implement` and you do as for the first reopen; when the owner says to close without that, it
    sets Next to `close`, and the close runs again with the reply quoted in `rules`.
 4. **Stopped**: its reason is the first need, and Next is `owner`; the reply that settles it sets
    Next back to `close`. A run that returns `stoppedAt: 'close'` is not
    that: the agent answered nothing, so the close died, and it is run again from the start
    (§5).
-5. **Unrequested behaviour, once the owner has answered**: the close wrote a task for each
-   answer. Do as for a reopen: untick the feature and set its plan back to `in progress`, add the
-   task for the owner's answer word for word, and run it as a feature run with a review, before
-   the next milestone's Implement. A task that took behaviour out changed code after the
-   evidence was written, so run the close again with `recheck`; a task that only wrote it into
-   the design doc does not need one. Until the answer, it stays as built, whatever the
-   recommendation, and the next milestone's plans do not build on it.
+5. **Unrequested behaviour, once the owner has answered**: the close wrote a task for each answer.
+   The commit of the reply sets Next to `implement`. Do as for a reopen: untick the feature and set
+   its plan back to `in progress`, add the task for the owner's answer word for word, and run it as
+   a feature run with a review, before the next milestone's Implement. A task that took behaviour
+   out changed code after the evidence was written, so run the close again with `recheck`; a task
+   that only wrote it into the design doc does not need one. When the task has run, Next is `close`
+   if a recheck is owed; otherwise `done`, or `owner` while a verdict is awaited. Until the answer,
+   it stays as built, whatever the recommendation, and the next milestone's plans do not build on
+   it.
 6. **An exit that is the owner's verdict** (a prototype milestone: its exit reads "The owner's
    verdict on the question ..."). The verdict comes after the close, from people playing the build.
    - **The close.** `rules` ends with this paragraph, word for word:
@@ -360,14 +376,16 @@ Agents of a run read the project's files, so a run never starts while they say t
    - **The need.** The verdict is a need of kind external reading, never covered by "accept all".
      Unlike other external readings it holds the build: its meanwhile is "nothing; the build stops
      here", and it blocks the next milestone, where there is one. Its recommendation is *continue*
-     if the pass line is reached; otherwise the owner's own judgement decides. Send the close's
-     needs and stop, whatever the gate style. Next stays `owner` until the verdict is recorded,
-     even when every other need is answered.
-   - **The reply.** One commit records it in the run record, writes the verdict into the
-     milestone's evidence file under the heading "Verdict", with what was seen, deletes its row in
+     if the pass line is reached; otherwise the owner's own judgement decides. The need also lists
+     the gaps held in the milestone's Notes, which the owner answers with the verdict. Send the
+     close's needs and stop, whatever the gate style. Next stays `owner` until the verdict is
+     recorded, even when every other need is answered.
+   - **The reply.** One commit records it in the run record, writes the verdict into the milestone's
+     evidence file under the heading "Verdict", with what was seen, deletes its row in
      `<project>/docs/OPEN-QUESTIONS.md` where there is one, carries out what the verdict asks, and
-     sets Next to `done`. Run the docs checker with `--fix` before it. A verdict another session
-     has already written into the evidence file counts: do whatever of this is still missing.
+     sets Next to `done`, or to `implement` while a task of item 5 is still to run. Run the docs
+     checker with `--fix` before it. A verdict another session has already written into the evidence
+     file counts: do whatever of this is still missing.
    - **What it asks** is in the project's workflow file, in its section on the prototype and its
      verdict.
      - *Continue* needs no ADR: the next milestone may start. Promote the next sketch, which the

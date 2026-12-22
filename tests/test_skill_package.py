@@ -692,8 +692,11 @@ def test_a_planning_milestone_and_a_verdict_are_written_where_a_build_reads_them
 def test_the_waits_of_a_prototype_read_the_same_in_every_file_of_the_build():
     skill, sittings, needs, order = (" ".join(_text(BUILD_DIR / p).split()) for p in (
         "SKILL.md", "references/sittings.md", "references/needs-and-gates.md", "references/order-and-parallel.md"))
+    sittings = sittings.replace("> ", "")
     assert "that a recorded *change* added" in skill, "or the new prototype could never be grounded"
     assert "highest-numbered" not in skill and "latest in the roadmap's order" in skill
+    assert "among those whose Next is not" not in skill and "do not stop on it" in skill, \
+        "a need left open in an older record never holds a later milestone"
     assert "Next stays `owner` until the verdict is recorded" in sittings
     assert "only the reply that gives the verdict moves Next to `done`" in needs
     record = " ".join(_text(BUILD_DIR / "assets" / "templates" / "milestone-record.md").split())
@@ -726,3 +729,54 @@ def test_the_projects_own_section_and_the_briefs_know_planning_milestones_and_ve
         assert "every task that writes a document is marked **Checked:** yes" in text.replace("Every task", "every task")
         assert "*recommended, not confirmed* or `tune in play`" in text and "promote" in text
     assert "`owner` moves to `done` only on the verdict" in record
+
+
+def _build(path): return " ".join(_text(BUILD_DIR / path).split())
+
+
+def test_only_a_planning_milestone_gets_the_planning_argument():
+    assert "`planning`, `true` for a planning milestone (§2a) and left out for any other" in _build("references/sittings.md")
+
+
+def test_a_closed_scope_tier_is_not_grounded_and_accept_all_does_not_open_it():
+    needs, skill = _build("references/needs-and-gates.md"), _build("SKILL.md")
+    assert "whether to open the next scope tier" in needs and "whether to open the next scope tier" in _build("references/sittings.md")
+    assert 'is answered by its number: "accept all" does not open a tier' in needs
+    four, eight = skill[skill.index("## 4. Ground"):skill.index("## 5. ")], skill[skill.index("## 8. "):skill.index("## 9. ")]
+    for text in (four, eight):
+        assert "a scope tier the owner has not opened" in text
+
+
+def test_a_task_an_answer_leaves_is_run_before_next_reads_done():
+    sittings, needs, record, briefs = (_build(p) for p in (
+        "references/sittings.md", "references/needs-and-gates.md", "assets/templates/milestone-record.md",
+        "assets/templates/briefs.md"))
+    reopen = sittings[sittings.index("3. **Reopen**"):sittings.index("4. **Stopped**")]
+    assert "with `--fix`, which also sets Next to `implement`" in reopen
+    answered = sittings[sittings.index("5. **Unrequested behaviour"):sittings.index("6. **An exit that is")]
+    assert "The commit of the reply sets Next to `implement`" in answered
+    assert "`close` if a recheck is owed; otherwise `done`, or `owner` while a verdict is awaited" in answered
+    for text in (needs, record):
+        assert "unrequested behaviour" in text and "leaves no task to run" in text
+    assert "Next set to `implement` when features were reopened for the first time, otherwise to `owner`" in briefs
+    assert "at `implement` or `close`" in _build("SKILL.md"), "an older record with a task left is not passed over"
+
+
+def test_a_prototypes_runs_are_told_that_a_toy_may_depart():
+    sentence = "A rival toy may depart from the core rules, and that is not a finding."
+    sittings, briefs = _build("references/sittings.md"), _build("assets/templates/briefs.md")
+    assert sentence in sittings and "`rules` in the Ground run and in every feature run" in sittings
+    assert briefs[:briefs.index("## Implement")].count(sentence) == 1
+    assert briefs[briefs.index("## Implement"):].count(sentence) == 1
+
+
+def test_the_contradiction_passes_of_a_build_survive_an_interruption_and_a_later_change():
+    two = _build("references/sittings.md")
+    two = two[two.index("## 2a. "):two.index("## 3. ")].replace("> ", "")
+    for phrase in ("An agent that fixes what a pass or the review found fixes every item, makes no pass",
+                   "with the counts, before that stage", "no further pass is owed",
+                   "When a reopened or added task changes a document the passes covered",
+                   "the overrun goes under Findings", "does not repeat the check or the pass", "reports E004 for that ADR"):
+        assert phrase in two, phrase
+    assert "ticks it on that agent's report" in _build("assets/templates/workflow-section.md")
+    assert "with Next `ground`" in _build("references/sittings.md")
