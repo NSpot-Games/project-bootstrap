@@ -99,13 +99,12 @@ that a later session may not have. So the repository itself must be enough to re
   lists the exits and the feature lines agreed at its gate (§3(c)). Everything else the scratch
   list holds is already in a file by the time it is committed: the brainstorm's decisions in the
   primary design doc's Decisions section, the open questions in their file.
-- **Every session starts by looking.** If a `bootstrap/<codename>` branch exists and generation
-  has not run (no `<project>/docs/CURRENT.md`; at the lite tier, no
-  `<project>/docs/decisions/README.md`), the bootstrap is under way. Check the branch out, read
-  its commit bodies (`git log --format=%B <starting sha>..HEAD`) and the design docs it holds,
-  rebuild the scratch list from them, and say in one line which step is next: the profile's next
-  design doc (a game: `references/profiles/game/planning.md §3`), the roadmap, or generation. Ask
-  once, in one message, for what cannot be read back, such as an uncommitted brainstorm.
+- **Every session starts by looking.** If a `bootstrap/<codename>` branch exists and generation has not run (no
+  `<project>/docs/CURRENT.md`; at the lite tier, no `<project>/docs/decisions/README.md`), the bootstrap is
+  under way. Check the branch out, read its commit bodies (`git log --format=%B <starting sha>..HEAD`) and the
+  design docs it holds, rebuild the scratch list from them, and say in one line which step is next: the
+  profile's next design doc (on the `game` profile: `references/profiles/game/planning.md §3`), the roadmap, or
+  generation. Ask once, in one message, for what cannot be read back, such as an uncommitted brainstorm.
 
 ## 2. C0: five questions, one at a time
 
@@ -136,10 +135,11 @@ nothing to disk in the project yet.
    When the project is plainly a game, ask this question as the size
    (`references/profiles/game/planning.md §1`): recommend one and say the tier it fixes, never lite,
    since the project-build skill needs milestone files.
-5. **Profile.** Read the candidate in `references/profiles/README.md §1`, then the profile file
-   itself, and recommend it naming the design docs it writes at bootstrap and what its M0 does.
-   For a game, confirm the `game` profile and say that full planning means three gates before the
-   roadmap, one per group of docs; one per doc at `prototype` size or where no agents can be started.
+5. **Profile.** Read the candidate in `references/profiles/README.md §1`, then the profile file itself, and
+   recommend it naming the design docs it writes at bootstrap and what its M0 does. For a game, confirm the
+   `game` profile and say that full planning means three gates before the roadmap, one per group of docs; one
+   per doc at `prototype` size or where no agents can be started. From here on, "a game" means a project on the
+   `game` profile.
 
 Do not write any file until all five are answered. The technology stack, hosting and runtime
 are not setup questions; they are brainstorm decisions (§3(a)).
@@ -172,10 +172,11 @@ writes several docs back to back produces shallow docs — each later one gets l
 than the last. Write the docs the chosen profile calls for (`references/profiles/<name>.md`),
 phase 1 only, in the order the profile lists.
 
-For a game above `prototype` size, `references/profiles/game/planning.md §3` replaces this part's one-document
-rule, phase 1 limit, order (the core rules before the example instance) and gates. Its first group also creates
-the coverage map (`assets/templates/game/coverage.md`) and the glossary (`assets/templates/GLOSSARY.md`). How a
-game's instance is marked and replaced, and that at `prototype` size M0 saves it: `references/profiles/game.md §4`.
+For a game above `prototype` size, or full planning on request (`references/core/long-horizon.md §1a`),
+`references/profiles/game/planning.md §3` replaces this part's one-document rule, phase 1 limit, order (the core
+rules before the example instance) and gates. Its first group also creates the coverage map
+(`assets/templates/game/coverage.md`) and the glossary (`assets/templates/GLOSSARY.md`). How a game's instance
+is marked and replaced, and that at `prototype` size M0 saves it: `references/profiles/game.md §4`.
 
 The example instance (C4: the profile's seed fixture, golden example or worked instance) is
 written in the session of the doc it belongs with — the data-model doc for most profiles —
@@ -301,19 +302,17 @@ Once the brainstorm, phase 1's design docs, and the roadmap are all written and 
    `assets/templates/plan.md`, `assets/templates/plan-lite.md`, `assets/templates/milestone.md`,
    `assets/templates/adr.md` and `assets/templates/evidence.md` unchanged to
    `<project>/tools/templates/`; sessions copy and fill one per plan, milestone, ADR or evidence file.
-1a. For the `game` profile, also:
-   - At every size: append `assets/templates/game/workflow-planning.md` to
-     `<project>/docs/WORKFLOW.md` as its next free section, cut and renumbered as its first paragraph
-     says; add to its spikes section "A prototype milestone is planned work, not a spike."; copy
-     `assets/templates/game/asset-register.csv` to `<project>/docs/design/` without its example row;
-     put `prototypes` in `exclude` in step 2's config; write the `**Profile:**` line of
-     `<project>/AGENTS.md` as `game (<size>)`.
-   - From `small` up: copy `assets/templates/game/system.md` unchanged to
-     `<project>/tools/templates/`, and `assets/templates/game/content-manifest.csv` like the register;
-     never copy the blank templates over the glossary and coverage map of pass one; in step 4, give
-     the first planning milestone its Notes line and, unless the verdict *continue* already exists,
-     write the row "the prototype's verdict" in `<project>/docs/OPEN-QUESTIONS.md`, blocking that
-     milestone (both: `references/profiles/game/planning.md §5`).
+1a. For the `game` profile, or full planning on request (`references/core/long-horizon.md §1a`), also:
+   - At every size: append `assets/templates/game/workflow-planning.md` to `<project>/docs/WORKFLOW.md` as its
+     next free section, cut and renumbered as its first paragraph says; add to its spikes section "A prototype
+     milestone is planned work, not a spike."; put `prototypes` in `exclude` in step 2's config. Only for a game,
+     copy `assets/templates/game/asset-register.csv` to `<project>/docs/design/` without its example row, and
+     write the `**Profile:**` line of `<project>/AGENTS.md` as `game (<size>)`.
+   - From `small` up: copy `assets/templates/game/system.md` unchanged to `<project>/tools/templates/` and, only
+     for a game, `assets/templates/game/content-manifest.csv` like the register; never copy the blank templates
+     over the glossary and coverage map of pass one; in step 4, give the first planning milestone its Notes line
+     and, unless the verdict *continue* already exists, write the row "the prototype's verdict" in
+     `<project>/docs/OPEN-QUESTIONS.md`, blocking that milestone (both: `references/profiles/game/planning.md §5`).
 2. Copy `scripts/check_docs.py` to `<project>/tools/check_docs.py`, and
    `assets/templates/check_docs.toml` to `<project>/docs/.check_docs.toml` with the tier
    pinned, any history folders (docs-first, §6a) in `citation_exclude`, and any vendored

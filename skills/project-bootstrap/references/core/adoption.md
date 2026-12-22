@@ -38,7 +38,7 @@ Brownfield replaces the writing steps with recovery steps: the code and its hist
 
 **7. Generate, lint, and open.** Generate the process files from `assets/templates/` as in greenfield's C9, filling tokens from what steps 1–6 recovered rather than from a fresh conversation. Run `python tools/check_docs.py --root . --fix`. Open the first session on a feature literally named "close the gaps the inventory found" (step 1) — recovered docs are drafts by construction, and the first session's job is to firm up whichever ones the rest of the team will touch first.
 
-**A game with code** follows `references/profiles/game/planning.md §9` instead, which uses steps 1 to 4 above and replaces the rest. A repository whose only code is a prototype does not come here: that section says which path it takes.
+**A game with code, on the `game` profile,** follows `references/profiles/game/planning.md §9` instead, which uses steps 1 to 4 above and replaces the rest. A repository whose only code is a prototype does not come here: that section says which path it takes.
 
 ## 3. Which procedure
 

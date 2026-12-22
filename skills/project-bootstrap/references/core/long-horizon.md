@@ -10,7 +10,7 @@ At any time, the current milestone and the next one are `planned` or later: a me
 
 Full planning designs everything in the scope being built before it is built. It has four parts, in order: pass one at the bootstrap, which settles the core in full and gives every other system one page; a playable build, on which the owner gives a verdict; pass two, one or more milestones whose features are documents; and a freeze, after which changing a rule takes an ADR.
 
-The `game` profile turns it on. A project on any other profile uses it only when the owner asks. The procedure is `references/profiles/game/planning.md`.
+The `game` profile turns it on. A project on any other profile uses it only when the owner asks. The procedure is `references/profiles/game/planning.md`. Such a project follows it as a `mid` game does, with its own profile's documents in place of the game's, a coverage map of its own product's parts, and a first working version in place of the prototype; its profile and tier stay. At generation it also gets `assets/templates/game/system.md` and `assets/templates/game/workflow-planning.md` (`SKILL.md §4`, step 1a): with its own documents' names, and without what does not apply, which is the lines on rival toys, sizes, the asset register and the content manifest, with the completeness condition that rests on the manifest.
 
 The rolling wave of §1 is unchanged: the current milestone and the next one are `planned`, everything beyond is `sketch`, and a milestone holds three to ten features. Two things are added:
 

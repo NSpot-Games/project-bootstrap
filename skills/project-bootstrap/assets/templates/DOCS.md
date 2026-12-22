@@ -20,7 +20,7 @@ New to the project: ... Starting a session: ... Making a design change: ...
 ## 4. Where things go
 - A new rule → the design doc. If it contradicts the doc, that's a design change: update it, ADR if hard to reverse.
 - A choice between alternatives → ADR + one-line pointer from the design doc.
-- Something to build → milestone feature line. Never a design doc. One exception: under full planning the production plan holds a provisional milestone outline, which the roadmap review reads and the roadmap overrules.
+- Something to build → milestone feature line. Never a design doc. One exception: where `docs/design/` holds a production plan, that document holds a provisional milestone outline, which the roadmap review reads and the roadmap overrules.
 - How it's being built → the plan. Never a design doc or ADR.
 - A new term → GLOSSARY, same change.
 - An open question → docs/OPEN-QUESTIONS.md. When answered → ADR, and remove it.

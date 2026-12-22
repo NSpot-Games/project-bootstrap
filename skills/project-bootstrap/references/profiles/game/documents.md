@@ -70,8 +70,9 @@ the document also settles what the Larger line names.
   three worked examples with numbers, from the starting state to the result; what the rules engine
   may and may not depend on (no graphics, no clock, chance from a seed).
 - **Prototype:** the numbered rules of the one loop, its data records, the input that triggers each
-  action, and the three worked examples, one of them the playable instance. The example folder
-  chosen in C0's third question stays empty until M0 fills it.
+  action, and the three worked examples, one of them the playable instance. It uses the numbered
+  headings of the Small line; one with nothing in it reads "Not at this size." It names the example
+  folder chosen in C0's third question, which stays empty until M0 fills it.
 - **Small:** also holds the shared numbers and the systems of §3 the game has. Its numbered headings
   are fixed when the Frame group creates it, so that no later group renumbers one: 1. *Shared numbers*;
   2. *Rules of the core loop*; 3. *Data records*; 4. *Worked examples*; 5. *What the rules engine may
@@ -133,13 +134,14 @@ the document also settles what the Larger line names.
 
 ### 2.8 `<project>/docs/design/production-plan.md`
 
-- **Settles:** the scope tiers and the cut line; content counts with the cost per unit, in owner hours,
-  credits and money; the milestone outline to the end of the horizon
+- **Settles:** the scope tiers and the cut line; content counts with the cost per unit, in owner
+  hours, credits and money; the milestone outline to the end of the horizon
   (`references/profiles/game/planning.md §8`), each milestone with a goal, a provisional exit, a
   feature outline, the owner's gate, the owner's hours it needs besides content, and its weeks; the
   release steps; the legal and licence rules. The writer estimates the weeks, *recommended, not
-  confirmed*: the owner's hours the milestone needs divided by the hours a week, or the agents' working
-  days when those take longer.
+  confirmed*: the owner's hours the milestone needs divided by the hours a week, or the agents'
+  working days when those take longer, plus any wait that no work can fill, such as a closed test of
+  fixed length, a store review or the search for players.
 - **Small:** `slice` and `release` are one tier; one table of content counts; the store and the
   age rating as a paragraph.
 - **Larger:** counts by scope tier and area, their total set against each budget of the product
@@ -148,13 +150,14 @@ the document also settles what the Larger line names.
 ### 2.9 `<project>/docs/design/shared-numbers.md`
 
 - **Settles:** one home for every number of the game that two documents use: its name, value or
-  formula, unit, and the documents that use it. A value not yet known carries a starting value and the
-  mark `tune in play`, also when a measurement and not play will settle it. The owner's numbers for the
-  project stay in the product design document (§2.1), and facts about a tool or a store in the
-  architecture document or the production plan. Every other document cites the name and does not repeat
-  the value. The value may stand beside the name in four places: a worked example, the example
-  instance or an example record, the production plan's count table, and a decision that chose it. The
-  commit that changes a value corrects these too.
+  formula, unit, and the documents that use it. A value not yet known carries a starting value and
+  the mark `tune in play`, also when a measurement and not play will settle it. The owner's numbers
+  for the project stay in the product design document (§2.1); the length of a match and the counts
+  of content live here. Facts about a tool or a store stand in the architecture document or the
+  production plan. Every other document cites the name and does not repeat the value. The value may
+  stand beside the name in five places: the pitch, a worked example, the example instance or an
+  example record, the production plan's count table, and a decision that chose it. The commit that
+  changes a value corrects these too.
 - **Small:** section 1 of `<project>/docs/design/core-rules.md`.
 - **Larger:** its own file, written straight after the product design document.
 
@@ -221,9 +224,9 @@ about checks and failures included. Where an entry puts something in `###` secti
   draws and ends a match? What happens when a player leaves?
 - **Side modes:** How is each entered and left? Which core rules change in it? What does it give to
   the main game, and what is the cap on that?
-- **Localisation:** Which languages, in which scope tier? Where does every string live, and with
-  what id? How do plurals, longer text, fonts and right-to-left scripts work? Who checks a
-  translation?
+- **Localisation:** From `small` up every game that shows text has this, with one language too.
+  Which languages, in which scope tier? Where does every string live, and with what id? How do
+  plurals, longer text, fonts and right-to-left scripts work? Who checks a translation?
 - **Live generative AI:** What may it produce while the game runs, and what may it never change?
   What is checked before a player sees it? What happens when it is slow, wrong or unavailable? What
   does one player cost per hour?

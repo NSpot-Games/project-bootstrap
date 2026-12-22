@@ -47,7 +47,7 @@ week, the monthly spend, and the credits for generated assets. Record them in th
 `<project>/docs/design/<product>-design.md`; at `prototype` size, in its Decisions section.
 
 From `small` up, `<project>/docs/design/production-plan.md` says which scope tier (§7) those budgets
-reach. When the wish and the budgets disagree, the gate message says so in its place (§3), with the
+reach. When the wish and the budgets disagree, the gate message says so first (§3), with the
 numbers, and offers a smaller scope. Never shrink the scope without asking, and never plan past a
 budget without saying so.
 
@@ -70,9 +70,10 @@ From `small` up the documents are written in three groups, in this order:
    `<project>/docs/design/controls-and-interface.md`, and
    `<project>/docs/design/example-<instance>.md` with its example folder. The core rules are written
    in full. The controls are written in full for the core loop and for the screens a player passes
-   from starting the game to playing again. The example covers the core loop only: it names the other
-   systems it meets and does not resolve them. A gap it holds for M0 that the owner must decide is
-   also a row in `<project>/docs/OPEN-QUESTIONS.md`.
+   from starting the game to playing again, with the accessibility options; the settings and the
+   other known screens are named and read "Left to pass two." The example covers the core loop only:
+   it names the other systems it meets and does not resolve them. A gap it holds for M0 that the
+   owner must decide is also a row in `<project>/docs/OPEN-QUESTIONS.md`.
 3. **Shape:** one page for every system in scope; `<project>/docs/design/look-and-sound.md`, as
    direction only: the art direction with proposed references, the audio direction with its event
    list, animation and effects, and the asset classes with a first budget each, while approved
@@ -130,38 +131,43 @@ it cites. The reader checks what this section asks of the document in pass one, 
 `references/profiles/game/documents.md` for what each item means; what is left to pass two is not a
 finding. The writer fixes what the reader finds, or a fresh agent when the writer has ended. Each
 document is its own commit, whose body gives the self-check counts; the commit of the reader's fixes
-gives them again with the reader's findings added, and says "Reader, <document>: <n> found, fixed."
+gives them again with each of the reader's findings counted once, as fixed, recommended or an open
+question, wherever it was fixed, and says "Reader, <group>, <document>: <n> found, fixed."
 
 A reader, a check or a pass that changes no file still leaves its record, in an empty commit
-(`git commit --allow-empty`) whose body is its line: "Reader, <document>: nothing found.", or the line
-the check or the pass has below.
+(`git commit --allow-empty`) whose body is its line: "Reader, <group>, <document>: nothing found.",
+or the line the check or the pass has below. The lead adds a missing record in an empty commit
+before the gate.
 
 **Several writers at once.** Until all of them are done, each agent edits and commits only its own
-document. What it needs changed elsewhere it reports to the lead: a glossary entry, an open-question
-row, a shared number, a gap in the core rules, the other side of an exchange. The lead has one agent
-make these edits in one commit, with a changelog line in each design document it touches: once when
-the writers are done, before the readers start, and once when the readers' findings are fixed. Before
-the writers start, the lead tells each what the others write, and which page settles a subject two of
-them touch. A rule nobody foresaw belongs to the page that owns the state the rule changes; the other
-page cites it. Where the order makes several waves, each wave is written, edited by the lead, read and
-fixed before the next one starts. An agent that writes alone edits an earlier document itself, as
-`SKILL.md §3`(b) says.
+document. What it needs changed elsewhere it reports to the lead and lists in its commit body under
+"Needed elsewhere:": a glossary entry, an open-question row, a shared number, a gap in the core
+rules, the other side of an exchange. The lead has one agent make these edits in one commit, with a
+changelog line in each design document it touches: once when the writers are done, before the
+readers start, and once when the readers' findings are fixed. What is for a document not written
+yet, or for the gate, stays in that body, and the lead passes it on; with nothing to edit there is
+no commit. Before the writers start, the lead tells each what the others write, and which page
+settles a subject two of them touch. A rule nobody foresaw belongs to the page that owns the state
+the rule changes; the other page cites it. Where the order makes several waves, each wave is
+written, edited by the lead, read and fixed before the next one starts. An agent that writes alone
+edits an earlier document itself, as `SKILL.md §3`(b) says, and lists a need for a later one the
+same way.
 
 **The check of the core rules.** The core rules get one check more. When the documents of Core are
 written, read and fixed, and before the group's contradiction passes, the lead has a fresh agent run
 the buildable check (§6) on them, except its line on manifests, which waits for pass two. An agent
-fixes what had to be invented, and another fresh agent checks again. After a third check that fails,
-the finding is fixed and goes to the owner like an item of the fourth pass (§4). The body of the
-commit that ends the check, an empty one when nothing had to be fixed, says "Buildable check, core
-rules: passed at check <n>." or "Buildable check, core rules: left to the owner: <the findings>."
+fixes what it finds, and another fresh agent checks again. After a third check that fails, the
+finding is fixed and goes to the owner like an item of the fourth pass (§4). The body of the commit
+that ends the check, an empty one when nothing had to be fixed, says "Buildable check, core rules:
+passed at check <n>." or "Buildable check, core rules: left to the owner: <the findings>."
 
 **The gates.** The owner gets three gates, one per group and not one per document; the roadmap's
-gate comes after them. Before each gate, set the group's rows in the coverage map, run the
-contradiction passes to their end (§4), and commit the rows with the body §4 gives. The gate message
-has these parts, in this order; a part with nothing in it is left out:
+gate comes after them. Before each gate, set the group's rows in the coverage map and commit them,
+then run the contradiction passes to their end (§4). The gate message has these parts, in this
+order; a part with nothing in it is left out:
 
-1. what the passes or the check of the core rules left to the owner (§4);
-2. any budget mismatch (§2);
+1. any budget mismatch (§2);
+2. what the passes or the check of the core rules left to the owner (§4);
 3. the group's documents by path;
 4. each open question the group raised that the owner must answer, and each choice that would be
    expensive to change, with the recommendation and what is assumed until then; at the third gate
@@ -171,14 +177,18 @@ has these parts, in this order; a part with nothing in it is left out:
 7. the counts of the contradiction passes, and in Core the result of the buildable check;
 8. the review line of `SKILL.md §3`(b), naming all the paths.
 
+Before the review line the message says what "next" alone means: no further pass, each stated
+assumption stands, and the references stay `proposed`.
+
 The next group starts when the owner replies. An owner who wants a gate for each document says so and
 gets it.
 
 **A session that resumes** first finishes a part-written group: the documents still missing, the
-reader for each one that no commit body names a reader for, and in Core the buildable check when no
-commit body gives its result. Then it looks for the commit body with which the passes of the last
-finished group ended (§4). Without it, go on with the passes and post the gate. With it, and nothing
-of the next group written, post the gate again.
+edits listed as needed elsewhere that no document holds, the reader for each document that no commit
+body names a reader for in this group, and in Core the buildable check when no commit body gives its
+result. Then it looks for the commit body with which the passes of the last finished group ended
+(§4). Without it, commit any coverage row of that group still to be set, go on with the passes and
+post the gate. With it, and nothing of the next group written, post the gate again.
 
 **Without agents** the three gates do not apply: a session that cannot start agents writes one document
 a session, each behind its own gate. The buildable check of the core rules, and each contradiction
@@ -191,10 +201,11 @@ this session's work.
 order, the readers, the contradiction passes and the three gates; the next group starts in the same
 session, on the owner's reply. `SKILL.md §3a` applies only when the owner also waives the gates, or
 when no agents can be started. Then the groups keep their order, and its row for the least-reviewed
-documents is written. With agents, the readers, the buildable check and the contradiction passes still
-run, gates or none, and what they leave to the owner opens the message that ends the run. Without
-agents, the check and the passes are left to a later session, and that row says so. At `prototype`
-size `SKILL.md §3a` applies, and M0 writes the example instance.
+documents is written. With agents, the readers, the buildable check and the contradiction passes
+still run, gates or none, and what they leave to the owner goes into the message that ends the run,
+straight after any budget mismatch. Without agents, the check and the passes are left to a later
+session, and that row says so. At `prototype` size `SKILL.md §3a` applies, and M0 writes the example
+instance.
 
 After the third gate the roadmap and generation follow, as `SKILL.md §3`(c) and `SKILL.md §4` have
 them.
@@ -224,24 +235,25 @@ lists into one without repeats and marks the items. Every later pass is one agen
 kinds. Without agents, the session that makes the first pass reads the set once for each kind.
 
 **How the passes end.** After each pass one agent fixes every item in the documents, whoever wrote
-them. An item that only the owner can settle becomes a row in `<project>/docs/OPEN-QUESTIONS.md`, and
-both documents state the same assumption until it is answered. After a pass that found an item that
-changes the build, another fresh agent makes the next pass over the same set. After a pass that found
-only wording, or nothing, its items are fixed and the passes are done. After the fourth pass they stop
-whatever it found. An item of the fourth pass that changes the build is fixed too and goes to the
-owner: the gate message opens with it, says how it was fixed and that no pass has read the fix, and
-asks whether to run one more pass or go on. One more pass ends by the same rule: with only wording, or
-nothing, the passes are done; with an item that changes the build, it is fixed and the owner is asked
-again.
+them. An item that only the owner can settle becomes a row in `<project>/docs/OPEN-QUESTIONS.md`,
+and both documents state the same assumption until it is answered. After a pass that found an item
+that changes the build, another fresh agent makes the next pass over the same set. After a pass that
+found only wording, or nothing, its items are fixed and the passes are done. After the fourth pass
+they stop whatever it found. An item of the fourth pass that changes the build is fixed too and goes
+to the owner: the gate message names it, says how it was fixed and that no pass has read the fix,
+and asks whether to run one more pass or go on. One more pass ends by the same rule: with only
+wording, or nothing, the passes are done; with an item that changes the build, it is fixed and the
+owner is asked again.
 
-**The record.** The commit that fixes a pass's items gives the counts of every pass so far in its body,
-and so does the group's last commit, the one with the coverage rows:
+**The record.** The commit that fixes a pass's items, coverage rows included, gives the counts of
+every pass so far in its body:
 
 > Contradiction passes, Core: 9 items, 3 change the build; 2 items, 0 change the build. Nothing left.
 
-"Nothing left." is written only when the passes are done and every item is fixed or has its row. After
-a fourth pass that still found an item that changes the build, the last commit says "Left to the
-owner: <the items>" in its place. A session that resumes and finds neither goes on with the next pass.
+"Nothing left." is written only when the passes are done and every item is fixed or has its row.
+After a fourth pass that still found an item that changes the build, the commit that fixes them says
+"Left to the owner: <the items>" in its place. A session that resumes and finds neither goes on with
+the next pass.
 
 For a scope tier, the passes are the last feature of the tier's last planning milestone. One agent makes
 the first of them and reads the set once for each of the four kinds. The record goes into the
@@ -292,9 +304,10 @@ operations. A size with fewer milestones keeps the order and joins neighbours.
 Together the planning milestones of a tier cover, for that tier: every system document in full; the
 content manifest; the asset register; area or level plans, as sections of the levels or zones
 document; the economy tables, as sections of the economy document; the example, extended to every
-system in the `slice` tier and rewritten on the instance the prototype saved; the controls and screens
-of the tier's systems; the first session; the look and sound; the performance budgets, in the
-architecture document; from `online` up, the server plan.
+system in the `slice` tier and rewritten on the instance the prototype saved; the controls and
+screens of the tier's systems, and the settings; for the `slice` tier, the second technology check,
+before the documents that rest on its result; the first session; the look and sound; the performance
+budgets, in the architecture document; from `online` up, the server plan.
 
 **From page to document.** Pass two completes the page of §3 in place: every heading that reads
 "Left to pass two." is filled, the outline of the rules becomes numbered rules, and the data record
@@ -333,7 +346,11 @@ The checker confirms that:
 - every quantity taken from another document is defined there;
 - every count has a manifest;
 - one example can be worked through by hand without inventing a rule. Whatever had to be invented is
-  the finding.
+  a finding, and so is any rule the checker sees to be undecided, even if the example does not reach
+  it.
+
+A finding is fixed and another agent checks again; after a third check that fails, stop and put the
+finding to the owner. In pass one the check of the core rules ends as §3 says.
 
 **The freeze.** When planning is complete the open tier is frozen. Changing a frozen rule takes an
 ADR. While it is `proposed`, the frozen documents stay as they are and work goes on from the rule as
@@ -347,8 +364,9 @@ tier is open at a time.
 
 - `slice` opens on the prototype's verdict *continue*. At `online` the public test closes the `slice`
   tier, unless the owner places it elsewhere.
-- Opening the next tier is the owner's decision, taken at the close of the last milestone of the
-  tier before it. The new tier gets its own planning milestones (§5) and meets the conditions of §6
+- Opening the next tier is the owner's decision: the close of a tier's last milestone asks the owner
+  whether to open the next. Until the yes, no milestone of that tier is grounded, even one already
+  `planned`. The new tier gets its own planning milestones (§5) and meets the conditions of §6
   before anything in it is built.
 - Work tagged for a closed tier is not built.
 

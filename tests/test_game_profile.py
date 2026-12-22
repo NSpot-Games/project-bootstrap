@@ -231,6 +231,8 @@ def test_full_planning_is_opt_in_and_leaves_the_rolling_wave_alone():
     section = " ".join(text[text.index("## 1a. Full planning"):text.index("## 2.")].split())
     assert "only when the owner asks" in section
     assert "The rolling wave of §1 is unchanged" in section
+    for name in ("workflow-planning.md", "system.md"):
+        assert f"assets/templates/game/{name}" in section, "a project that asks for it gets the rules its agents read"
 
 
 def test_the_outline_exception_is_written_where_the_rule_is():
@@ -327,6 +329,7 @@ def test_a_frozen_document_changes_only_with_the_owners_acceptance():
 CAPABILITIES = ["engine", "server", "concept art", "mesh", "rig", "motion", "sound", "music", "voice", "maps",
                 "strings", "unit test", "play driver", "visual check", "simulator", "load bots",
                 "crash reports", "telemetry", "release"]
+GAPS = ["purchases", "hosting", "CI"]  # needed, and no candidate was read: technology.md §3 says so
 PRODUCTS = ("Godot", "Unity", "Unreal", "Phaser", "Three.js", "Babylon", "Svelte", "Colyseus", "Nakama",
             "SpacetimeDB", "Blender", "Tripo", "Meshy", "ElevenLabs", "Higgsfield", "Sentry", "Playwright",
             "TypeScript", "Capacitor", "PixiJS", "PlayCanvas", "MonoGame", "GDScript", "Node.js", "Redis",
@@ -352,6 +355,15 @@ def test_every_capability_says_when_it_is_needed_and_what_proves_it():
     for name in CAPABILITIES:
         assert name in body, name
         assert all(c.strip() for c in body[name].strip("|").split("|")), name
+
+
+def test_a_capability_has_a_candidate_or_is_named_as_a_gap():
+    text = _text(GAME_REFS / "technology.md")
+    named = [r[0].lower() for r in _rows(_section(text, 2), "| ") if not r[0].startswith(("Capability", "---"))]
+    assert sorted(named) == sorted(n.lower() for n in CAPABILITIES + GAPS)
+    gaps = _part(GAME_REFS / "technology.md", "**Gaps on that day.**", "## 4. ").lower()
+    for name in GAPS:
+        assert name.lower() in gaps, name
 
 
 def test_every_candidate_carries_a_source_and_the_day_it_was_checked():
@@ -458,7 +470,8 @@ def test_the_profile_contract_allows_the_passes_of_full_planning():
 def test_games_go_to_the_game_profile_and_nobody_is_moved():
     readme = _text(SKILL_DIR / "references" / "profiles" / "README.md")
     data = _text(SKILL_DIR / "references" / "profiles" / "data-driven-product.md")
-    assert "`references/profiles/game.md`" in _section(readme, 1)
+    row = [ln for ln in _section(readme, 1).splitlines() if "`references/profiles/game.md`" in ln]
+    assert len(row) == 1 and row[0].startswith("| A game:"), "only a game is sent there"
     flat = " ".join(data.split())
     assert "Anything that is played goes to `references/profiles/game.md`" in flat
     assert "A project already on this profile stays on it" in flat
@@ -503,6 +516,7 @@ def test_generation_copies_what_a_game_project_needs():
         assert f"assets/templates/game/{name}" in four, name
     assert "never over a file the bootstrap already wrote" in four[:four.index("1a.")], "the guard comes before the copying"
     step = four[four.index("1a."):four.index(" 2. Copy")]
+    assert step.startswith("1a. For the `game` profile, or full planning on request"), "no other project gets these"
     every, larger = step.split("From `small` up:")
     for held in ("workflow-planning.md", "asset-register.csv", "`prototypes` in `exclude`", "`game (<size>)`"):
         assert held in every and held not in larger, held
@@ -631,7 +645,7 @@ def test_the_buildable_check_of_the_core_rules_has_a_starter_and_a_record():
 
 def test_the_gate_message_has_a_place_for_everything_the_owner_needs():
     gate = _part(GAME_REFS / "planning.md", "**The gates.**", "**Without agents**")
-    places = ["left to the owner", "budget mismatch", "the group's documents by path", "each open question the group raised",
+    places = ["budget mismatch", "left to the owner", "the group's documents by path", "each open question the group raised",
               "documents already past their gate", "self-check counts", "the counts of the contradiction passes", "review line"]
     assert [gate.index(p) for p in places] == sorted(gate.index(p) for p in places)
 
@@ -705,3 +719,56 @@ def test_a_constructed_example_is_marked_and_the_prototype_replaces_it():
         assert "beside the constructed one" in text
     for text in (_flat(GAME_REFS / "planning.md"), _flat(GAME_TEMPLATES / "workflow-planning.md")):
         assert "rewritten on the instance the prototype saved" in text
+
+
+# --------------------------------------------------------------------------- what an interrupted or repeated check does
+
+def test_a_buildable_check_finds_undecided_rules_and_has_an_end():
+    for text in (_part(GAME_REFS / "planning.md", "## 6. ", "## 7. "), _passes()[1]):
+        assert "so is any rule the checker sees to be undecided, even if the example does not reach it" in text
+        assert "after a third check that fails, stop and put the finding to the owner" in text
+
+
+def test_a_resumed_group_finds_the_reader_the_edits_and_the_end_of_the_passes():
+    three = _part(GAME_REFS / "planning.md", "## 3. ", "## 4. ")
+    assert '"Reader, <group>, <document>: <n> found, fixed."' in three
+    assert '"Reader, <group>, <document>: nothing found."' in three
+    resume = three[three.index("**A session that resumes**"):]
+    assert "names a reader for in this group" in resume, "at small size one document is read in every group"
+    assert 'in its commit body under "Needed elsewhere:"' in three
+    assert "listed as needed elsewhere that no document holds" in resume
+    assert "set the group's rows in the coverage map and commit them, then run the contradiction passes" in three
+    assert 'the commit that fixes them says "Left to the owner:' in _passes()[0]
+    assert "every run of a build that holds several" in _passes()[1]
+
+
+def test_opening_a_scope_tier_is_asked_and_waited_for():
+    project = _part(GAME_TEMPLATES / "workflow-planning.md", "### 11.2 ", "### 11.3 ")
+    for text in (project, _part(GAME_REFS / "planning.md", "## 7. ", "## 8. ")):
+        assert "asks the owner whether to open the next" in text
+        assert "no milestone of that tier is grounded, even one already `planned`" in text
+
+
+def test_a_tiers_planning_covers_the_second_technology_check():
+    for text in (_part(GAME_REFS / "planning.md", "## 5. ", "## 6. "),
+                 _part(GAME_TEMPLATES / "workflow-planning.md", "### 11.1 ", "### 11.2 ")):
+        assert "for the `slice` tier, the second technology check, before the documents that rest on its result" in text
+
+
+def test_the_held_gaps_are_answered_with_the_verdict():
+    for text in (_flat(GAME_REFS / "prototype.md"), " ".join(_project_prototype_rules().split())):
+        assert "With the verdict the owner also answers the gaps held in the milestone's Notes" in text
+        assert "corrects what cites" in text, "the deleted instance's README is cited"
+
+
+def test_the_prototypes_core_rules_can_grow_without_renumbering():
+    text = _text(GAME_REFS / "documents.md")
+    line = text[text.index("- **Prototype:** the numbered rules"):text.index("- **Small:** also holds the shared numbers")]
+    line = " ".join(line.split())
+    assert "It uses the numbered headings of the Small line" in line
+    assert "It names the example folder" in line
+
+
+def test_a_game_means_a_project_on_the_game_profile():
+    assert 'From here on, "a game" means a project on the `game` profile.' in _skill()
+    assert "A project on the `game` profile is the exception" in _text(SKILL_DIR / "references" / "core" / "tiers.md")

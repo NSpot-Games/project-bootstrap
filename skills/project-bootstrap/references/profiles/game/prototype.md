@@ -16,7 +16,8 @@ a design experiment, and the product's own code still starts after the freeze.
 - Take the question from the riskiest assumption in the vision notes, when there is one that play
   can test. Otherwise it is: "Is the core action fun without art or goals?"
 - Write a pass line before anything is built. Propose this one (guess); the owner sets it: five
-  people who have not read the documents play for ten minutes, and three ask to play again.
+  people who have not read the documents play for ten minutes, and three ask to play again. For a
+  question other than the default, keep the people and the time, and count what answers it.
 - In `<project>/docs/milestones/M0.md` the question is the goal, and the exit is the line that
   subsection 11.3 gives. At `prototype` size the question and the pass line are also in
   `<project>/docs/design/<product>-design.md`.
@@ -43,7 +44,8 @@ the project-build skill, its features one after another and never many at once. 
   develops the kept toy corrects that document in the same commit.
 - **The example:** at every size the feature that builds the loop saves its playable instance in the
   example folder. From `small` up it stands beside the constructed one until the first planning
-  milestone rewrites the walkthrough on it and deletes the constructed one.
+  milestone rewrites the walkthrough on it, deletes the constructed one with every record marked
+  `example-`, and corrects what cites them.
 - **Technology:** whatever is quickest to run and show, usually a browser. Use the game's final
   engine only when feel, physics or looks are the question. The choice binds the prototype only.
   `references/profiles/game/technology.md §3` lists places to start.
@@ -83,7 +85,9 @@ plays the prototype can report defects; it never judges whether the game is fun.
 the verdict itself. When it is not reached, or too few people could play, the owner's own judgement
 decides. Write the verdict into the evidence file under `<project>/docs/evidence/`, under the
 heading "Verdict", with what was seen. From `small` up, also delete its row in the open questions
-(`references/profiles/game/planning.md §5`). Then act on it:
+(`references/profiles/game/planning.md §5`). With the verdict the owner also answers the gaps held
+in the milestone's Notes; the answers go into the core rules, and one left open keeps or gets a row
+in the open questions. Then act on it:
 
 - *Continue*: the next milestone may start, and the roadmap review promotes the next sketch. At
   `prototype` size, ask the owner whether to grow the project and to which size, and stop: growing is
