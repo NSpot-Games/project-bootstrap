@@ -163,7 +163,10 @@ feature run (§3).
   true, otherwise two. `before` and `maxPasses` are left out of a first run: at most four passes.
 - **When it returns**, write the counts of every pass so far into the plan's Verification log, in the
   line the project's workflow file gives, with its ending; run the docs checker with `--fix` and
-  commit. Each item under a fix's `rows` is a need at the next gate.
+  commit. Each item under a fix's `rows` is a need at the next gate. A pass the run stopped at as
+  `fix <n>` is not written into the log. Compare each reader's `read` with `set`: a pass whose reader
+  left a document out is not counted either, and when it was the last one the run is made again
+  without it in `before`. The run's end line in the record names the stop, and any pass not counted.
 - **`ended` is `nothing left`:** the line ends "Nothing left.", and the task is ticked on it.
 - **`ended` is `left to the owner`:** the line ends "Left to the owner: <the items that change the
   build>"; every item is already fixed when you post the need. The feature is `blocked`, and its
@@ -173,11 +176,14 @@ feature run (§3).
 - **On *one more pass***, run the script again with the counts so far in `before` and `maxPasses` one
   more than their number, and read `ended` the same way.
 - **A run that stopped or died** is run again with `before` filled and the same `maxPasses`. The
-  count goes by the body of the last commit with a line "Contradiction passes:", or by the log where
-  that holds more passes; where the line is newer than the run's start and has an ending, the passes
-  have ended. Leave out a pass the run stopped at as `fix <n>`: its items are not all fixed, and it
-  is made again. First commit, by path and with no counts, any edit a dead fixer left in the
-  documents. A stop with a question of the owner's, or a second stop in a row, is a need (§3, item 6).
+  count goes by the body of this feature's last commit (`git log --grep "^M<n>-<nn>:"`) with a line
+  "Contradiction passes:", or by the log where that holds more passes; with neither, no pass has
+  been made. Where the line is newer than the run's start and has an ending, the passes have ended,
+  unless the run stopped at `fix <n>`. Leave out a pass the run stopped at as `fix <n>`: its items
+  are not all fixed, and it is made again. First commit, by path and with no counts, any edit a dead
+  fixer left in the documents. A row that this feature's pass commits added to the open-questions
+  file, and that has no need in the record, is a need at the next gate too. A stop with a question
+  of the owner's, or a second stop in a row, is a need (§3, item 6).
 - **The review** of the feature comes when the passes have ended, in a run of
   `assets/workflows/feature.js` with `stages` empty and `review` set. Its `focus` says that the passes
   ended as the log says, by their counts or on the owner's word, and that the plan's lines on them
@@ -185,9 +191,10 @@ feature run (§3).
   pass is owed.
 - **A passed ceiling** (`references/budget.md §4`) stops neither the passes, nor one the owner asked
   for, nor this review: the overrun goes under Findings.
-- **A later change.** When a reopened or added task changes a document the passes covered, run one
-  more pass, as above, before the close runs again, or, where no close follows, before Next is set to
-  `done`; and add its counts to the log.
+- **A later change.** When a reopened or added task changes a document the passes covered, run
+  the script again with the counts so far in `before` and `maxPasses` at four, or at one more than
+  their number when four or more were made, before the close runs again, or, where no close follows,
+  before Next is set to `done`; and add the counts to the log.
 
 Neither answer needs a run of Ground. After either, the plan is `in progress` again until its review is
 done and the feature is ticked. The close gets the line of the log in `notes`, for the evidence file.
@@ -337,7 +344,9 @@ Agents of a run read the project's files, so a run never starts while they say t
    text into the record. Push and open the pull request only on the yes recorded at set-up. A branch
    that already has an open pull request gets no second one: on that same yes, set its title and
    body to the prepared text, keeping below it whatever the body said before
-   (`references/needs-and-gates.md §6`). Set Next to `owner`.
+   (`references/needs-and-gates.md §6`). Set Next to `owner`, or, after a recheck that leaves no need
+   open, to `done`: what the owner has answered is not asked again, except a reading of code that
+   has changed since.
 3. **Reopen**: for each item, untick the feature, set its plan back to `in progress` and add the
    task the close wrote, word for word (the one thing the lead writes under a plan's Tasks), in one
    commit made after the docs checker with `--fix`, which also sets Next to `implement`; then run it
@@ -354,11 +363,12 @@ Agents of a run read the project's files, so a run never starts while they say t
    The commit of the reply sets Next to `implement`. Do as for a reopen: untick the feature and set
    its plan back to `in progress`, add the task for the owner's answer word for word, and run it as
    a feature run with a review, before the next milestone's Implement. A task that took behaviour
-   out changed code after the evidence was written, so run the close again with `recheck`; a task
-   that only wrote it into the design doc does not need one. When the task has run, Next is `close`
-   if a recheck is owed; otherwise `owner` while any need of the close, a verdict included, is
-   unanswered, and `done` when none is. Until the answer, it stays as built, whatever the
-   recommendation, and the next milestone's plans do not build on it.
+   out changed code after the evidence was written, so run the close again with `recheck`, its
+   `rules` saying that the roadmap review promotes no further milestone; a task that only wrote it
+   into the design doc does not need one. When the task has run, Next is `close` if a recheck is
+   owed; otherwise `owner` while any need of the close, a verdict included, is unanswered, and
+   `done` when none is. Until the answer, it stays as built, whatever the recommendation, and the
+   next milestone's plans do not build on it.
 6. **An exit that is the owner's verdict** (a prototype milestone: its exit reads "The owner's
    verdict on the question ..."). The verdict comes after the close, from people playing the build.
    - **The close.** `rules` ends with this paragraph, word for word:
@@ -372,8 +382,9 @@ Agents of a run read the project's files, so a run never starts while they say t
      Without the Workflow tool the Close brief already says this; a Close prompt ends with the
      paragraph. When the verdict is already recorded, a recheck leaves this paragraph out. Its
      `rules` say instead that the verdict stands as the evidence file gives it under "Verdict", that
-     the heading is kept, and that the verdict is not asked for again; Next then moves as for any
-     other milestone.
+     the heading is kept, that the verdict is not asked for again, that the roadmap review promotes
+     nothing, since the reply to the verdict did, and that a roadmap with no later milestone is not a
+     finding; Next then moves as for any other milestone.
    - **The need.** The verdict is a need of kind external reading, never covered by "accept all".
      Unlike other external readings it holds the build: its meanwhile is "nothing; the build stops
      here", and it blocks the next milestone, where there is one. Its recommendation is *continue*
@@ -384,9 +395,11 @@ Agents of a run read the project's files, so a run never starts while they say t
    - **The reply.** One commit records it in the run record, writes the verdict into the milestone's
      evidence file under the heading "Verdict", with what was seen, deletes its row in
      `<project>/docs/OPEN-QUESTIONS.md` where there is one, carries out what the verdict asks, and
-     sets Next to `done`, or to `implement` while a task of item 5 is still to run. Run the docs
-     checker with `--fix` before it. A verdict another session has already written into the evidence
-     file counts: do whatever of this is still missing.
+     sets Next to `implement` while a task of item 5 is still to run; otherwise to `close` while a
+     recheck is owed, to `owner` while any other need of the close is unanswered, and to `done` when
+     none is. After *continue* an open need of this close does not hold the next milestone. Run the
+     docs checker with `--fix` before it. A verdict another session has already written into the
+     evidence file counts: do whatever of this is still missing.
    - **What it asks** is in the project's workflow file, in its section on the prototype and its
      verdict.
      - *Continue* needs no ADR: the next milestone may start. Promote the next sketch, which the

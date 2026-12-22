@@ -730,8 +730,12 @@ def test_a_buildable_check_finds_undecided_rules_and_has_an_end():
     for text in (_part(GAME_REFS / "planning.md", "## 6. ", "## 7. "), _passes()[1]):
         assert "so is any rule the checker sees to be undecided, even if the example does not reach it" in text
         assert "after a third check that fails, stop and put the finding to the owner" in text
-        assert ("Not findings: a heading that says it waits for a later group or for pass two, a system whose scope tier "
-                "is not open, and a point that an open-question row holds with its assumption stated.") in text
+        assert ("a system whose scope tier is not open, and a point that an open-question row holds with its assumption "
+                "stated.") in text
+    kit, project = _part(GAME_REFS / "planning.md", "## 6. ", "## 7. "), _passes()[1]
+    assert "Not findings: in pass one, a heading that says it waits for a later group or for pass two; at any time," in kit
+    left = 'In a document of the open tier a heading, or a part of one, that still reads "Left to pass two." is a finding.'
+    assert left in project and "waits for a later group" not in project, "the project's file is read in pass two only"
 
 
 def test_a_resumed_group_finds_the_reader_the_edits_and_the_end_of_the_passes():
@@ -743,7 +747,8 @@ def test_a_resumed_group_finds_the_reader_the_edits_and_the_end_of_the_passes():
     assert 'in its commit body under "Needed elsewhere:"' in three
     assert "listed as needed elsewhere that no document holds" in resume
     assert "set the group's rows in the coverage map and commit them, then run the contradiction passes" in three
-    assert 'the commit that fixes them says "Left to the owner:' in _passes()[0]
+    assert ("When the fourth pass, or one after it, found an item that changes the build, the commit that fixes them says "
+            '"Left to the owner:') in _passes()[0]
     assert "every run of a build that holds several" in _passes()[1]
 
 

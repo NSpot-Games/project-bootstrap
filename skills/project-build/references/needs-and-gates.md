@@ -85,16 +85,18 @@ what the reply answers:
   behaviour, or after a second reopen sends a defect back to be fixed again;
 - to `close`, when the owner says to close with a feature not done, or after a second reopen leaves
   a defect as it is, or when it settles the reason of a close that returned `stopped`;
-- to `done`, when it answers the needs of a close that returned `closed` and leaves no task to run.
+- to `done`, when it answers the needs of a close that returned `closed`, all of them, and leaves no
+  task to run.
 
-Where the milestone's exit is the owner's verdict and it is not yet recorded, only the reply that
-gives the verdict moves Next to `done`; any other reply to the needs of a close that returned
-`closed` leaves it at `owner`, except an answer on unrequested behaviour, which moves it to
-`implement`. The reply that gives the
-verdict is also the one not committed by its path alone: its commit carries out what the verdict
-asks (`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs
-it answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash,
-and nobody amends.
+Next moves to `done` only when no need of that close is open, the owner's verdict included where the
+milestone's exit is one; any other reply to the needs of a close that returned `closed` leaves it at
+`owner`, except an answer on unrequested behaviour, which moves it to `implement`. A reply that
+comes while Next is `implement` or `close` leaves it there, since a task or a recheck is still to
+run, unless it brings a task to run, which makes it `implement`. The reply that gives the verdict is
+also the one not committed by its path alone: its commit carries out what the verdict asks
+(`references/sittings.md §4`, item 6). The hash of a reply's commit is written beside the needs it
+answers, and on the Ceiling line, in the commit that follows: a commit cannot hold its own hash, and
+nobody amends.
 
 Then the answers are carried out where the kit keeps them: an accepted ADR gets its status, its
 deciders and the date, and one that changes a frozen rule brings, in that commit, the edits to every

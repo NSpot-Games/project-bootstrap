@@ -1,7 +1,8 @@
 // Runs one of project-build's workflow scripts against stub agents and prints what it returns.
 // Usage: node workflow_mock.js <script.js> <scenario>   (the arguments object is read from stdin)
 // For passes.js the scenario is "passes 2/1 1/0": what each pass finds, items/those that change the build. A word after
-// it makes one agent fail: silent-reader, silent-merger, stopped-fixer, short-fixer (each in the run's second pass).
+// it makes one agent fail in the run's second pass (see passAgent). A shared pass's readers list one item more than the
+// merger keeps, which it drops by its number.
 // The Workflow tool runs a script as the body of an async function with these globals; so does this.
 const fs = require('fs')
 const [, , scriptPath, scenario] = process.argv
@@ -24,12 +25,24 @@ function passAgent(label) {
   const list = Array.from({ length: items }, (_, i) => ({ what: `item ${i + 1}`, kind: 'rule', sides: [], changesBuild: i < changing, why: 'w' }))
   if (nth === 1 && fault === 'silent-reader' && / read( 3)?$/.test(label)) return null
   if (nth === 1 && fault === 'silent-merger' && what === 'merge') return null
-  if (what === 'read') return { items: / read( 1)?$/.test(label) ? list : [], read: 'all', stopped: '' }
-  if (what === 'merge') return { items: list, dropped: ['one that holds as written'], stopped: '' }
+  const hit = name => nth === 1 && fault === name
+  if (hit('unmarked-number') || hit('relabelled-number')) list[0] = { ...list[0], kind: 'number', changesBuild: false }
+  if (what === 'read') {
+    const shared = / read \d$/.test(label)
+    const extra = shared && items ? [{ ...list[0], what: 'holds as written' }] : []
+    return { items: / read( 1)?$/.test(label) ? list.concat(extra) : [], read: `${label} read all`, stopped: hit('stopped-reader') ? 'b.md is locked' : '' }
+  }
+  if (what === 'merge') {
+    const kept = list.map((item, i) => ({ ...item, from: [i + 1] }))
+    if (hit('relabelled-number')) kept[0].kind = 'word'
+    if (hit('inventing-merger')) kept[0].from = [1, 99]
+    if (hit('unsourced-merger')) kept.push({ ...kept[0], from: [] })
+    return { items: hit('forgetful-merger') ? kept.slice(1) : kept, dropped: [{ number: items + 1, passage: 'p' }], stopped: hit('stopped-merger') ? 'b.md is locked' : '' }
+  }
   const fixed = list.map((_, i) => ({ number: i + 1, how: 'h' }))
   if (nth === 1 && fault === 'stopped-fixer') return { ...work, outcome: 'stopped', fixed: [], rows: [], stopped: 'the price' }
   return { ...work, fixed: nth === 1 && fault === 'short-fixer' ? fixed.slice(1) : fixed, rows: [{ number: 1, question: 'q', assumption: 'a' }],
-    verification: [{ command: 'check_docs', summaryLine: '0 errors', asExpected: true }] }
+    verification: hit('unchecked-fixer') ? [] : [{ command: 'check_docs', summaryLine: hit('red-fixer') ? '2 errors' : '0 errors', asExpected: !hit('red-fixer') }] }
 }
 
 async function agent(prompt, opts) {

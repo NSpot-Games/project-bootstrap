@@ -32,9 +32,9 @@ of §4. Everything else in this file stands.
    claim that is not the run's stays under §3's 24-hour rule.
 3. **Close.** A fresh agent that implemented nothing runs the slow checks, reads the milestone's
    diff against the design docs, writes the exit evidence, and runs the roadmap review of §10, proposing a re-order or a split
-   to the owner and making neither. Where the milestone's exit is the owner's verdict, the close
-   leaves it not checked and promotes nothing, and no later milestone is grounded before the verdict
-   is recorded. It
+   to the owner and making neither. Where the milestone's exit is the owner's verdict and it is
+   not yet recorded, the close leaves it not checked and promotes nothing, and no later milestone is
+   grounded before the verdict is recorded. It
    corrects a false sentence in a document; a defect in code reopens the feature and goes back to
    Implement.
 4. **One tree, one branch.** A run works on one branch and keeps one linear history. Two features

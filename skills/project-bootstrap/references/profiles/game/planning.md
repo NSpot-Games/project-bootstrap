@@ -255,9 +255,9 @@ every pass so far in its body:
 > Contradiction passes, Core: 9 items, 3 change the build; 2 items, 0 change the build. Nothing left.
 
 "Nothing left." is written only when the passes are done and every item is fixed or has its row.
-After a fourth pass that still found an item that changes the build, the commit that fixes them says
-"Left to the owner: <the items>" in its place. A session that resumes and finds neither goes on with
-the next pass.
+When the fourth pass, or one after it, found an item that changes the build, the commit that fixes
+them says "Left to the owner: <the items>" in its place. A session that resumes and finds neither
+goes on with the next pass.
 
 For a scope tier, the passes are the last feature of the tier's last planning milestone, shared out
 and ended in the same way. The record goes into the Verification log of that feature's plan after
@@ -353,8 +353,9 @@ The checker confirms that:
   a finding, and so is any rule the checker sees to be undecided, even if the example does not reach
   it.
 
-Not findings: a heading that says it waits for a later group or for pass two, a system whose scope
-tier is not open, and a point that an open-question row holds with its assumption stated.
+Not findings: in pass one, a heading that says it waits for a later group or for pass two; at any
+time, a system whose scope tier is not open, and a point that an open-question row holds with its
+assumption stated.
 
 A finding is fixed and another agent checks again; after a third check that fails, stop and put the
 finding to the owner. In pass one the check of the core rules ends as §3 says.
