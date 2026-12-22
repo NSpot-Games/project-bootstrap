@@ -910,8 +910,8 @@ def test_an_open_need_that_holds_nothing_does_not_hold_the_next_milestone():
     one = _build("SKILL.md")
     one = one[one.index("## 1. "):one.index("## 2. ")]
     assert "first do what is missing of a verdict its evidence file holds (`references/sittings.md §4`, item 6)" in one
-    assert "when the owner has replied and no need still open holds the next milestone (step 8 names those that do)" in one
-    assert "go on as for `done` and name the open needs" in one and "*continue*" not in one
+    assert "when the owner has replied to the needs of that close and none still open holds the next milestone (step 8 names those that do)" in one
+    assert "go on as for `done` and name the open needs; with no reply to them yet, step 5" in one and "*continue*" not in one
     assert ("An open need that holds nothing, such as the merge or a CI reading, keeps Next at `owner` but does not hold the "
             "next milestone") in _build("references/needs-and-gates.md")
 
@@ -922,6 +922,13 @@ def test_a_close_opened_by_hand_has_the_rules_of_a_close():
     again = "except a reading of code that has changed since, and the merge when the branch has commits made after it"
     assert again in close and again in sittings
     assert "When features were already reopened once, reopen nothing" in close
+    assert "write no evidence file, promote nothing, leave the milestone's status as it is and set Next to `owner`" in close
+    assert "A defect the owner has said to close without goes into the evidence file and holds nothing" in close
+    assert "the milestone `done`, its features reopened, or the defect of a second reopen put to the owner" in close
+    for text in (implement, sittings):
+        assert "set its plan, and the milestone where it is `done`, back to `in progress`" in text, "or E007 holds the task"
+    assert "and, when such a task owes no new close, the milestone `done` again" in implement
+    assert "When the task has run and no recheck is owed, set the milestone `done` again with the feature's tick" in sittings
     assert "behaviour it adds that no task and no design doc calls for" in close
     assert "the task to add if it is kept and the task to add if it is taken out" in close
     assert "or wants a defect of a second reopen fixed, first untick the feature" in implement
@@ -943,10 +950,10 @@ def test_the_contradiction_passes_of_a_build_survive_an_interruption_and_a_later
                    "When a reopened or added task changes a document the passes covered", "`maxPasses` one more than",
                    "the overrun goes under Findings", "does not repeat the check", "reports E004 for that ADR",
                    "`shared`, `false` in a game of size `small` and `true` in any other project",
-                   "Leave out a pass the run stopped at as `fix <n>`", "Each item under a fix's `rows` is a need at the next gate",
+                   "Leave out of `before` each pass that the end line of its own run names in either way", "Each item under a fix's `rows` is a need at the next gate",
                    "and that has no need in the record, is a need at the next gate too", "is not written into the log",
-                   "unless the run stopped at `fix <n>` or the record names that pass as not counted",
-                   "and one the record names as not counted: each is made again", "with neither, no pass has been made",
+                   "unless the end line of the run that made it says that the run stopped at `fix <n>` or that its last pass is not counted",
+                   "an earlier run's end line says nothing about a later pass with the same number", "with neither, no pass has been made",
                    "Compare each reader's `read` with `set`",
                    "`maxPasses` at four, or at one more than their number when four or more were made"):
         assert phrase in two, phrase

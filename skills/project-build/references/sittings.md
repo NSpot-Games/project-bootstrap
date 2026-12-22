@@ -179,12 +179,13 @@ feature run (§3).
   count goes by the body of this feature's last commit (`git log --grep "^M<n>-<nn>:"`) with a line
   "Contradiction passes:", or by the log where that holds more passes; with neither, no pass has
   been made. Where the line is newer than the run's start and has an ending, the passes have ended,
-  unless the run stopped at `fix <n>` or the record names that pass as not counted. Leave out a pass
-  the run stopped at as `fix <n>`, whose items are not all fixed, and one the record names as not
-  counted: each is made again. First commit, by path and with no counts, any edit a dead fixer left
-  in the documents. A row that this feature's pass commits added to the open-questions file, and
-  that has no need in the record, is a need at the next gate too. A stop with a question of the
-  owner's, or a second stop in a row, is a need (§3, item 6).
+  unless the end line of the run that made it says that the run stopped at `fix <n>` or that its
+  last pass is not counted. Leave out of `before` each pass that the end line of its own run names
+  in either way; an earlier run's end line says nothing about a later pass with the same number.
+  First commit, by path and with no counts, any edit a dead fixer left in the documents. A row that
+  this feature's pass commits added to the open-questions file, and that has no need in the record,
+  is a need at the next gate too. A stop with a question of the owner's, or a second stop in a row,
+  is a need (§3, item 6).
 - **The review** of the feature comes when the passes have ended, in a run of
   `assets/workflows/feature.js` with `stages` empty and `review` set. Its `focus` says that the passes
   ended as the log says, by their counts or on the owner's word, and that the plan's lines on them
@@ -362,14 +363,16 @@ Agents of a run read the project's files, so a run never starts while they say t
    (§5).
 5. **Unrequested behaviour, once the owner has answered**: the close wrote a task for each answer.
    The commit of the reply sets Next to `implement`. Do as for a reopen: untick the feature and set
-   its plan back to `in progress`, add the task for the owner's answer word for word, and run it as
-   a feature run with a review, before the next milestone's Implement. A task that took behaviour
-   out changed code after the evidence was written, so run the close again with `recheck`, its
-   `rules` saying that the roadmap review promotes no further milestone; a task that only wrote it
-   into the design doc does not need one. When the task has run, Next is `close` if a recheck is
-   owed; otherwise `owner` while any need of the close, a verdict included, is unanswered, and
-   `done` when none is. Until the answer, it stays as built, whatever the recommendation, and the
-   next milestone's plans do not build on it.
+   its plan, and the milestone where it is `done`, back to `in progress`, add the task for the
+   owner's answer word for word, and run it as a feature run with a review, before the next
+   milestone's Implement. A task that took behaviour out changed code after the evidence was
+   written, so run the close again with `recheck`, its `rules` saying that the roadmap review
+   promotes no further milestone; a task that only wrote it into the design doc does not need one.
+   When the task has run and no recheck is owed, set the milestone `done` again with the feature's
+   tick. When the task has run, Next is `close` if a recheck is owed; otherwise `owner` while any
+   need of the close, a verdict included, is unanswered, and `done` when none is. Until the answer,
+   it stays as built, whatever the recommendation, and the next milestone's plans do not build on
+   it.
 6. **An exit that is the owner's verdict** (a prototype milestone: its exit reads "The owner's
    verdict on the question ..."). The verdict comes after the close, from people playing the build.
    - **The close.** `rules` ends with this paragraph, word for word:
