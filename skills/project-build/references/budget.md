@@ -53,12 +53,14 @@ Until the project has a run record of its own:
 | A test-first pair of plan tasks, the tests and the code that passes them: tests, their checker, code, the code's checker | 0.6M a pair (measured 0.11M to 0.24M a task on a lighter script: no checker after the code, a tests' checker in two features of four, every agent on the faster model; raised for the checkers this script adds) | 10 a pair (78 minutes of runs over 18 tasks on that lighter script; not raised, so expect more) |
 | Under lean checking, a task by its writer alone | 0.2M a task (not measured apart from the review that shares its run; in the one lean build, §9, three features estimated at this rate used 57%, 100% and 58% of their estimates) | 6 a task (that build: 34 minutes of runs over 7 tasks, reviews included) |
 | The review of a feature's diff | 0.15M a feature (one reading of 0.14M) | 5 (not measured) |
+| A contradiction pass with its fixer (`references/sittings.md §2a`) | 0.9M a pass shared by four readers and a merger, 0.3M a pass with one reader (guesses: nothing has measured one) | 25 a pass (guess) |
 | Ground, with its review | 0.3M a plan (0.94M for three plans in the trial of §8; 0.92M and 0.78M in the builds of §9) | 15 a plan (that trial: 47 minutes for three plans; as sessions without the review workflow, 33 minutes for 4 plans and 27 for 7) |
 | Close | 0.3M a milestone (0.21M and 0.18M in the builds of §9, on a milestone of three small features; before them a guess: the one close ran as a session and reported no run tokens; the trial of §8, which closed nothing, used 0.15M) | 10 |
 
 A feature's estimate is its tasks at those rates plus its review. Under lean checking an
 unmarked task takes the lean row, and a task marked **Checked:** yes the first row or the second
-(`references/sittings.md §3a`); under thorough checking no task takes the lean row. Its **ceiling is twice its
+(`references/sittings.md §3a`); under thorough checking no task takes the lean row. The
+contradiction passes are estimated at two, so that the ceiling holds the four allowed. Its **ceiling is twice its
 estimate**: a margin, not a measurement (the costliest run measured, 0.63M a task, was 1.6 times
 the 0.4M rate). From the second milestone on, Ground takes each rate from the last run record as
 the median, over its runs, of a run's tokens divided by its tasks, separately for runs of
@@ -80,8 +82,9 @@ so the gate gives the estimate beside the ceiling.
   the owner at the next gate.
 - **The agent cap.** Each run is given a cap on its agents: six for each stage that has a checker
   (a writer, a checker, two send-backs each with its check), one for each other stage, and three
-  when the run ends with a review (the review, its fixer, the second review). It is the most the
-  script can use, so it stops only a run that has gone wrong. The reference build's runs had no
+  when the run ends with a review (the review, its fixer, the second review). A shared contradiction
+  pass is five readers and a fixer, so its four passes take up to 24 agents; unshared, one reader and
+  a fixer, up to eight. The cap is the most the script can use, so it stops only a run that has gone wrong. The reference build's runs had no
   cap; its heaviest used 14 agents for three tasks.
 - **A task still failing its check after two send-backs**, **a stage that returns stopped**, and
   **a proposed ADR marked blocking** each stop the feature.
@@ -131,7 +134,7 @@ Say so wherever one of these decides something:
   security; and none has had a close whose first whole-tree run failed;
 - one message per milestone, with the next Ground run on the close's recommended answers;
 - any milestone whose features wait on the owner's judgement;
-- a planning milestone, whose tasks are all checked documents, and a milestone whose exit is the
+- a planning milestone, whose tasks are all checked documents, its contradiction passes, and a milestone whose exit is the
   owner's verdict;
 - a project with a tracker, and a project with no remote.
 

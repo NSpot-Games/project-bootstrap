@@ -3,6 +3,8 @@
 **Status:** approved by the owner, 2026-12-21. Written 2026-12-21. Ships first, as 2.22.0. The second
 half of the request, a build mode that runs many agents at once, is
 `docs/superpowers/specs/2026-12-21-wide-build-design.md` and ships after it.
+Amended 2026-12-22 on the owner's decision: from `mid` up four agents share every contradiction pass,
+the passes end when nothing found changes the build, and they have a script of their own (§7, §13).
 
 Marks used below: **(owner)** is something the owner said or chose; **(call)** is a choice made
 while writing this, open to correction; **(guess)** is a number nothing has measured.
@@ -194,9 +196,13 @@ one budgets message come before the gates and stay a conversation. Agents may wr
 inside a group only after the shared numbers and the glossary exist. Where the session cannot start
 agents, it writes the documents itself, one per session, as today.
 
-**After each group, a contradiction pass:** a fresh agent reads the group and what it cites, and
-lists every word with two meanings, number with two values, and edit one document asks of another
-that nobody made. The group's gate waits until that list is empty or its items are open questions.
+**After each group, contradiction passes:** fresh agents read the group and what it cites, and list
+four kinds of item: rules that give different behaviour; a number with two values; a word with two
+meanings or a thing with two names; an edit one document asks of another that nobody made, or a
+question with no row. From `mid` up four agents share every pass, one for each kind, and a fifth
+merges their lists; at `small` one agent makes it. Every item is fixed after each pass. There are at
+most four passes, and they end when nothing found changes the build; what the fourth still finds
+goes to the owner's gate.
 
 **M0, the prototype.** See §8.
 
@@ -204,6 +210,7 @@ that nobody made. The group's gate waits until that list is empty or its items a
 planning milestones. Their features are documents, so the kit's existing machinery carries them: a
 plan per feature, a claim, evidence, a close. project-build runs them with `feature.js` unchanged:
 a `write` stage with `check: true` is a writer, an independent checker and up to two send-backs.
+The contradiction passes have a script of their own, `passes.js`.
 Ground today never marks a task that only writes documents, so `ground.js` gains a `planning`
 argument: in a planning milestone every document task is marked **Checked:** yes, as the contract
 for all later work, and the plan reviewers accept it. The milestone's Notes say it is one. The lead
@@ -225,7 +232,8 @@ performance budgets, server plan.
 2. Every document the open tier cites passes the **buildable check** (below).
 3. The content manifest gives, for the open tier, each item's id, type, area, dependencies and
    state, and its counts times the cost per unit fit the budgets of §4.
-4. The contradiction pass over all of them returns nothing.
+4. The contradiction passes over all of them have ended: the last found nothing that changes the
+   build and its wording items are fixed, or every item is fixed and the owner has said to go on.
 5. No open question blocks the next two milestones.
 
 Then the open tier is frozen: changing a frozen rule is an ADR, and the change edits every
@@ -385,7 +393,8 @@ by an agent that did not write the profile:
 
 1. The small game ends pass one with at most ten design documents.
 2. A fresh agent works one example from each game's `core-rules.md` by hand and invents nothing.
-3. The contradiction pass over each finished set returns nothing.
+3. The last contradiction pass over each finished set finds nothing that changes the build; wording
+   items are fixed.
 4. Every omitted document has a reason in the coverage map.
 5. The owner gets at most three review gates between the end of the brainstorm and the roadmap.
 

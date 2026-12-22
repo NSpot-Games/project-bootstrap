@@ -377,8 +377,8 @@ BUILD_DIR = ROOT / "skills" / "project-build"
 WORKFLOWS = sorted((BUILD_DIR / "assets" / "workflows").glob("*.js"))
 
 
-def test_project_build_ships_its_three_workflow_scripts():
-    assert [p.name for p in WORKFLOWS] == ["close.js", "feature.js", "ground.js"]
+def test_project_build_ships_its_four_workflow_scripts():
+    assert [p.name for p in WORKFLOWS] == ["close.js", "feature.js", "ground.js", "passes.js"]
 
 
 @pytest.mark.parametrize("script", WORKFLOWS, ids=[p.name for p in WORKFLOWS])
@@ -538,6 +538,86 @@ def test_ground_run_reviews_every_plan_and_stops_when_a_reviewer_is_silent():
     assert _mock("ground.js", "plain", {"root": "/p"})["result"]["stoppedAt"] == "arguments"
 
 
+PASSES_ARGS = {"root": "/p", "branch": "build/M2", "feature": "M2-06", "plan": "docs/plans/M2/M2-06-x.md", "scratch": "/s",
+               "section": "docs/WORKFLOW.md section 11.4", "set": "docs/design/core-rules.md", "shared": True, "maxAgents": 24}
+
+
+@needs_node
+def test_passes_run_ends_at_a_pass_that_finds_only_wording():
+    out = _mock("passes.js", "passes 3/1 2/0", PASSES_ARGS)
+    result = out["result"]
+    assert (result["stoppedAt"], result["ended"]) == (None, "nothing left")
+    assert [(p["items"], p["changing"]) for p in result["passes"]] == [(3, 1), (2, 0)]
+    one = [f"M2-06 pass 1 {what}" for what in ("read 1", "read 2", "read 3", "read 4", "merge", "fix")]
+    assert out["calls"] == one + [c.replace("pass 1", "pass 2") for c in one], "every pass is shared, not only the first"
+    fixes = [p for p, c in zip(out["prompts"], out["calls"]) if c.endswith("fix")]
+    assert "Contradiction passes: 3 items, 1 changes the build.\n" in fixes[0]
+    assert "Contradiction passes: 3 items, 1 changes the build; 2 items, 0 change the build. Nothing left." in fixes[1]
+    assert result["passes"][0]["fix"]["rows"] and result["passes"][0]["dropped"]
+
+
+@needs_node
+def test_passes_run_that_finds_nothing_starts_no_fixer():
+    out = _mock("passes.js", "passes 0/0", PASSES_ARGS)
+    assert out["result"]["ended"] == "nothing left" and out["result"]["passes"][0]["fix"] is None
+    assert not any(c.endswith("fix") for c in out["calls"])
+
+
+@needs_node
+def test_passes_run_stops_after_four_and_leaves_the_rest_to_the_owner():
+    out = _mock("passes.js", "passes 2/1 2/1 2/1 2/1 2/1", PASSES_ARGS)
+    result = out["result"]
+    assert (result["stoppedAt"], result["ended"], len(result["passes"])) == (None, "left to the owner", 4)
+    assert result["agents"] == 24, "the documented cap for four shared passes"
+    assert out["calls"][-1] == "M2-06 pass 4 fix", "what the last pass found is fixed all the same"
+    assert "Left to the owner: item 1." in out["prompts"][-1]
+
+
+@needs_node
+@pytest.mark.parametrize("found, ended", [("2/0", "nothing left"), ("2/2", "left to the owner")])
+def test_one_more_pass_is_exactly_one(found, ended):
+    made = [{"items": 5, "changing": 2}] * 4
+    out = _mock("passes.js", f"passes {found}", {**PASSES_ARGS, "before": made, "maxPasses": 5, "maxAgents": 6})
+    assert out["result"]["ended"] == ended and len(out["result"]["passes"]) == 1
+    assert out["calls"][0] == "M2-06 pass 5 read 1" and out["result"]["agents"] == 6
+    assert out["prompts"][-1].count("5 items, 2 change the build") == 4, "the commit body holds every pass so far"
+
+
+@needs_node
+@pytest.mark.parametrize("fault", ["silent-reader", "silent-merger"])
+def test_a_pass_with_a_missing_share_stops_the_run_and_is_not_counted(fault):
+    out = _mock("passes.js", f"passes 2/1 2/1 {fault}", PASSES_ARGS)
+    result = out["result"]
+    assert (result["stoppedAt"], result["ended"], len(result["passes"])) == ("pass 2", None, 1)
+    assert "returned nothing" in result["reason"] and out["calls"][-1] != "M2-06 pass 2 fix"
+
+
+@needs_node
+@pytest.mark.parametrize("fault, reason", [("stopped-fixer", "the price"), ("short-fixer", "left items unfixed: 1 (item 1)")])
+def test_a_fixer_that_leaves_an_item_stops_the_passes(fault, reason):
+    result = _mock("passes.js", f"passes 2/1 2/0 {fault}", PASSES_ARGS)["result"]
+    assert (result["stoppedAt"], result["ended"]) == ("fix 2", None) and reason in result["reason"]
+
+
+@needs_node
+def test_a_small_games_pass_has_one_reader_and_no_merger():
+    out = _mock("passes.js", "passes 2/1 1/0", {**PASSES_ARGS, "shared": False, "maxAgents": 8})
+    assert out["calls"] == ["M2-06 pass 1 read", "M2-06 pass 1 fix", "M2-06 pass 2 read", "M2-06 pass 2 fix"]
+    assert "Read the set once for each of the four kinds." in out["prompts"][0]
+    assert "Read the set once, for all four kinds." in out["prompts"][2]
+
+
+@needs_node
+def test_passes_run_starts_no_pass_its_cap_would_cut_and_refuses_bad_arguments():
+    capped = _mock("passes.js", "passes 2/1 2/1", {**PASSES_ARGS, "maxAgents": 11})["result"]
+    assert (capped["stoppedAt"], capped["reason"], capped["agents"]) == ("pass 2", "agent cap reached", 6)
+    bad = [None, {**PASSES_ARGS, "shared": None}, {**PASSES_ARGS, "before": [{"items": 1, "changing": 1}] * 4},
+           {**PASSES_ARGS, "before": [{"items": 1}]}]
+    for args in bad:
+        out = _mock("passes.js", "passes 1/0", args)
+        assert out["result"]["stoppedAt"] == "arguments" and out["calls"] == []
+
+
 def test_close_lists_unrequested_behaviour_as_a_need_and_never_removes_it():
     close = _text(BUILD_DIR / "assets" / "workflows" / "close.js")
     assert "'docFixes', 'unrequested', 'proposedAdrs'" in close, "the close must answer the field"
@@ -663,7 +743,7 @@ def test_a_planning_milestones_documents_are_marked_and_reviewers_accept_it(chec
     assert "a task that needs a decision nobody has made" not in review
     assert "a planning milestone has no tests of its own" in ground
     assert "you do not edit design docs" in ground, "the documents have their own writer and checker"
-    assert "The Verify of a contradiction-pass task is that pass run again" in ground
+    assert "A contradiction-pass task is one task" in ground and "that run again" not in ground
     assert "only scope, money, a licence or a pillar needs the owner" in out["prompts"][-1]
 
 
@@ -773,10 +853,11 @@ def test_a_prototypes_runs_are_told_that_a_toy_may_depart():
 def test_the_contradiction_passes_of_a_build_survive_an_interruption_and_a_later_change():
     two = _build("references/sittings.md")
     two = two[two.index("## 2a. "):two.index("## 3. ")].replace("> ", "")
-    for phrase in ("An agent that fixes what a pass or the review found fixes every item, makes no pass",
-                   "with the counts, before that stage", "no further pass is owed",
-                   "When a reopened or added task changes a document the passes covered",
-                   "the overrun goes under Findings", "does not repeat the check or the pass", "reports E004 for that ADR"):
+    for phrase in ("`assets/workflows/passes.js`", "count goes by the body of the last commit", "no further pass is owed",
+                   "When a reopened or added task changes a document the passes covered", "`maxPasses` one more than",
+                   "the overrun goes under Findings", "does not repeat the check", "reports E004 for that ADR"):
         assert phrase in two, phrase
+    rules = two[two.index("This is a planning milestone: the task is to decide"):two.index("**The contradiction passes**")]
+    assert "contradiction" not in rules, "the script tells its own agents"
     assert "ticks it on that agent's report" in _build("assets/templates/workflow-section.md")
     assert "with Next `ground`" in _build("references/sittings.md")

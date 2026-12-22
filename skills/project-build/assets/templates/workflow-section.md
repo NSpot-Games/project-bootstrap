@@ -52,3 +52,5 @@ of §4. Everything else in this file stands.
    marked *recommended, not confirmed* or `tune in play`; only scope, money, a licence or a pillar
    becomes a question for the owner. Every task that writes a document is marked **Checked:** yes
    and is checked by an agent that did not write it, and the lead ticks it on that agent's report.
+   The contradiction passes are one task and go by this file's section on them: the lead ticks it on
+   the counts of the last pass, or on the owner's word to go on.

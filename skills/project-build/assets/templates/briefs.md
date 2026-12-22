@@ -23,14 +23,15 @@ write no product code; claim nothing. In a planning milestone (its Notes say so)
 decide: where the design has a hole, the plan picks a value and says how the document marks it,
 *recommended, not confirmed* or `tune in play`, and only scope, money, a licence or a pillar becomes
 a need; every task that writes a document is marked **Checked:** yes, with the buildable check of
-the workflow file as its check, or for the contradiction pass that pass run again; and each plan's
-last line is the docs checker at no errors. In a prototype milestone (its exit is the owner's
-verdict): "A rival toy may depart from the core rules, and that is not a finding. The feature that
-develops the kept toy corrects the core rules in the same commit." Tell the reviewers so. Then have
-the plans reviewed by an agent that did not write them, correct them, and set them `planned`. Done
-looks like: every plan `planned`, the docs checker at no errors, one commit "<M-n>: grounded", the
-run record holding your start and end lines and the numbered needs with a recommendation each, Next
-set to `gate`, and a report with "Needs from you" first.
+the workflow file as its check; the contradiction passes are one task, whose check is their line of
+counts in the plan's Verification log, with its ending; and each plan's last line is the docs
+checker at no errors. In a prototype milestone (its exit is the owner's verdict): "A rival toy may
+depart from the core rules, and that is not a finding. The feature that develops the kept toy
+corrects the core rules in the same commit." Tell the reviewers so. Then have the plans reviewed by
+an agent that did not write them, correct them, and set them `planned`. Done looks like: every plan
+`planned`, the docs checker at no errors, one commit "<M-n>: grounded", the run record holding your
+start and end lines and the numbered needs with a recommendation each, Next set to `gate`, and a
+report with "Needs from you" first.
 
 ## Implement
 
@@ -47,14 +48,18 @@ agent that did not write it, tests and code by different agents; re-run each che
 you tick, except in a planning milestone, where you tick on the checker's report; run the whole-tree
 check at the feature's end. Under both, have the feature's whole diff reviewed by an agent that
 wrote none of it, then set the plan `done`. Record each run's tokens and minutes in the run record.
-Stop a feature at its ceiling, at a check that fails three times, and at any "Stop and ask if" line.
-When a prototype's rival toys are built, stop and ask the owner which to keep, unless they have said
-not to wait. In a prototype milestone (its exit is the owner's verdict): "A rival toy may depart
-from the core rules, and that is not a finding. The feature that develops the kept toy corrects the
-core rules in the same commit." Tell the writers, checkers and reviewers so. Do not close the
-milestone. Done looks like: every plan `done` or `blocked` with its need written, the record's Next
-set to `close` or `owner` (after a task for behaviour nobody asked for: `close` if it changed code,
-otherwise `done`, or `owner` while a verdict is awaited), and a report with "Needs from you" first.
+In a planning milestone the contradiction passes go by the workflow file's section on them: fresh
+agents make each pass, another fixes every item before the next, and you write the counts into the
+plan's Verification log after each. When the fourth still finds an item that changes the build, ask
+the owner for one more pass or to go on, and tick on that word. Stop a feature at its ceiling, at a
+check that fails three times, and at any "Stop and ask if" line. When a prototype's rival toys are
+built, stop and ask the owner which to keep, unless they have said not to wait. In a prototype
+milestone (its exit is the owner's verdict): "A rival toy may depart from the core rules, and that
+is not a finding. The feature that develops the kept toy corrects the core rules in the same
+commit." Tell the writers, checkers and reviewers so. Do not close the milestone. Done looks like:
+every plan `done` or `blocked` with its need written, the record's Next set to `close` or `owner`
+(after a task for behaviour nobody asked for: `close` if it changed code, otherwise `done`, or
+`owner` while a verdict is awaited), and a report with "Needs from you" first.
 
 ## Close
 

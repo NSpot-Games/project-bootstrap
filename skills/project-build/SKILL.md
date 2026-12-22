@@ -22,7 +22,7 @@ know is committed to the repository in a run record. Follow the steps in order.
 Every file this skill names lives inside its own directory: the sittings step by step in
 `references/sittings.md`, the owner's part in `references/needs-and-gates.md`, order and parallel
 work in `references/order-and-parallel.md`, tokens and time in `references/budget.md`, the file
-shapes in `assets/templates/`, the three workflow scripts in `assets/workflows/`. Paths written
+shapes in `assets/templates/`, the four workflow scripts in `assets/workflows/`. Paths written
 `<project>/...` are in the project being built. Nothing this skill writes into a project cites a
 file of the skill: those paths resolve only where the skill is installed.
 
@@ -153,7 +153,8 @@ The commit that records it is what moves Next: from `gate`, to `implement`; from
    **Checked:** yes gets a checker; marked tests that pin a contract are written by one agent
    and checked by a second, and the code that passes them gets a checker only if it is marked
    too. Under thorough checking every task is staged as a marked
-   one. The feature's last run ends with a review of its whole diff by an agent that wrote none
+   one. The contradiction passes of a planning milestone have a script of their own,
+   `assets/workflows/passes.js` (`references/sittings.md §2a`). The feature's last run ends with a review of its whole diff by an agent that wrote none
    of it.
 3. When a run returns, tick each passed task on the check the run reports for it, write that summary
    line into the plan's Verification log, saying who ran it, and write the run's tokens, minutes,

@@ -92,7 +92,7 @@ built-in workflow, so no CI or stored token is needed. It needs the GitHub CLI l
 
 - `BOOTSTRAP.md` — the idea and the machinery, one page each, with pointers into the skills.
 - `skills/idea-to-design/` — the idea-to-design skill: `SKILL.md`, the question method and the consistency pass in `references/`, the `docs/vision/` file shapes in `assets/templates/`.
-- `skills/project-build/` — the project-build skill: `SKILL.md`, the sittings, the owner's needs, parallel work and the budget in `references/`, the run records and the project's workflow section in `assets/templates/`, the three workflow scripts in `assets/workflows/`.
+- `skills/project-build/` — the project-build skill: `SKILL.md`, the sittings, the owner's needs, parallel work and the budget in `references/`, the run records and the project's workflow section in `assets/templates/`, the four workflow scripts in `assets/workflows/`.
 - `skills/project-bootstrap/SKILL.md` — the guided procedure.
 - `skills/project-bootstrap/references/core/` — document kinds, layers, lifecycle,
   long-horizon rules, parallel agents, tiers, economy, document quality, adoption, lessons.

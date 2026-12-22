@@ -4,7 +4,7 @@ This repository is the kit itself — three Agent Skills, not a project built on
 `skills/idea-to-design/` (turns a raw idea into a design in `docs/vision/`; Markdown only),
 `skills/project-bootstrap/` (holding `references/core/`, `references/profiles/`,
 `assets/templates/` and `scripts/check_docs.py`) and `skills/project-build/` (builds a
-bootstrapped project a milestone at a time; Markdown and three workflow scripts under
+bootstrapped project a milestone at a time; Markdown and four workflow scripts under
 `assets/workflows/`). Read `BOOTSTRAP.md` first: it states the idea, names the machinery, and
 points into the skills.
 

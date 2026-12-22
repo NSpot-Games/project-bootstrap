@@ -212,11 +212,11 @@ them.
 
 ## 4. The contradiction pass
 
-A fresh agent that wrote none of the documents reads the set and everything it cites. After the Frame
-and the Core group the set is the group; after the last group, Shape, it is every design document the
-project has by then, with the glossary, the open questions and the example folder; at the end of pass
-two it is every document of the open tier (§6). The agent lists, with the path and section of both
-sides:
+The agents of a pass wrote none of the documents, and read the set and everything it cites. After
+the Frame and the Core group the set is the group; after the last group, Shape, it is every design
+document the project has by then, with the glossary, the open questions and the example folder; at
+the end of pass two it is every document of the open tier (§6). The pass lists, with the path and
+section of both sides:
 
 - every case for which two rules give different behaviour: who acts, what happens, when, or in which
   milestone;
@@ -229,21 +229,25 @@ It marks each item that **changes the build**: two builders who each followed on
 different things. A number with two values always does. Every other item is wording. What an
 open-question row already holds is not listed again.
 
-**Sharing it out.** From `mid` up the first pass of a group is made by four fresh agents, one for each
-line of the list above: each reads the whole set and lists only its own kind. A fifth merges the four
-lists into one without repeats and marks the items. Every later pass is one agent's, for all four
-kinds. Without agents, the session that makes the first pass reads the set once for each kind.
+**Sharing it out.** From `mid` up every pass is made by four fresh agents, one for each line of the
+list above: the first, the later ones, one more that the owner asks for, and those of a scope tier.
+Each reads the whole set and lists only its own kind. A fifth merges the four lists into one without
+repeats, opens both places of every item, drops an item where both sides can hold as written or where
+another passage settles it, and marks what changes the build. No agent of a pass has made an earlier
+pass or a fix. At `small` every pass is one agent's: the first pass reads the set once for each of the
+four kinds, a later one reads it once for all four. Without agents, each pass is one session's, which
+reads the set once for each kind: at `small` in the first pass only, from `mid` up in every pass.
 
 **How the passes end.** After each pass one agent fixes every item in the documents, whoever wrote
 them. An item that only the owner can settle becomes a row in `<project>/docs/OPEN-QUESTIONS.md`,
 and both documents state the same assumption until it is answered. After a pass that found an item
-that changes the build, another fresh agent makes the next pass over the same set. After a pass that
-found only wording, or nothing, its items are fixed and the passes are done. After the fourth pass
-they stop whatever it found. An item of the fourth pass that changes the build is fixed too and goes
-to the owner: the gate message names it, says how it was fixed and that no pass has read the fix,
-and asks whether to run one more pass or go on. One more pass ends by the same rule: with only
-wording, or nothing, the passes are done; with an item that changes the build, it is fixed and the
-owner is asked again.
+that changes the build, fresh agents make the next pass over the same set. After a pass that found
+only wording, or nothing, its items are fixed and the passes are done. After the fourth pass they
+stop whatever it found. An item of the fourth pass that changes the build is fixed too and goes to
+the owner: the gate message names it, says how it was fixed and that no pass has read the fix, and
+asks whether to run one more pass or go on. One more pass ends by the same rule: with only wording,
+or nothing, the passes are done; with an item that changes the build, it is fixed and the owner is
+asked again.
 
 **The record.** The commit that fixes a pass's items, coverage rows included, gives the counts of
 every pass so far in its body:
@@ -255,10 +259,9 @@ After a fourth pass that still found an item that changes the build, the commit 
 "Left to the owner: <the items>" in its place. A session that resumes and finds neither goes on with
 the next pass.
 
-For a scope tier, the passes are the last feature of the tier's last planning milestone. One agent makes
-the first of them and reads the set once for each of the four kinds. The record goes into the
-Verification log of that feature's plan after every pass, and the close copies it into the milestone's
-evidence file.
+For a scope tier, the passes are the last feature of the tier's last planning milestone, shared out
+and ended in the same way. The record goes into the Verification log of that feature's plan after
+every pass, and the close copies it into the milestone's evidence file.
 
 ## 5. Pass two
 
@@ -328,8 +331,9 @@ documents.
 2. Every document of the open tier passes the buildable check.
 3. The content manifest gives each item of the open tier its id, type, area, dependencies and state,
    and the counts times the cost per unit fit the budgets of §2.
-4. The contradiction passes (§4) over all of these documents have ended: nothing is left, or every
-   item is fixed and the owner has said to go on.
+4. The contradiction passes (§4) over all of these documents have ended: the last pass found nothing
+   that changes the build and its wording items are fixed, or every item is fixed and the owner has
+   said to go on.
 5. No open question blocks the next two milestones.
 
 The documents of the open tier are those named in its coverage rows, and the design documents those

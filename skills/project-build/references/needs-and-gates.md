@@ -43,7 +43,8 @@ tier is left. Its meanwhile is "nothing; no milestone of that tier is grounded",
 `planned`. It is answered by its number: "accept all" does not open a tier.
 
 One need of kind decision holds its own feature and no other: whether the contradiction passes of a
-planning milestone go on after the fourth (`references/sittings.md §2a`). "Accept all" covers it.
+planning milestone go on after the fourth, or after one more that still changed the build
+(`references/sittings.md §2a`). "Accept all" covers it.
 
 A need of kind decision, scope or source is also a row in `<project>/docs/OPEN-QUESTIONS.md`,
 with the need's number in the question and the recommendation written as the row's default: that

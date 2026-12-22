@@ -2,9 +2,10 @@
 
 The conductor is the session the owner invoked the skill in. It runs set-up, starts Ground and
 Close as workflow runs of fresh agents, leads Implement, and is the only session that asks the
-owner anything. It writes no product code and no plan. The three scripts are
-`assets/workflows/ground.js`, `assets/workflows/feature.js` and `assets/workflows/close.js`, each
-with its arguments and what it returns listed at its top. The Workflow tool takes a script by
+owner anything. It writes no product code and no plan. The four scripts are
+`assets/workflows/ground.js`, `assets/workflows/feature.js`, `assets/workflows/passes.js` (the
+contradiction passes of a planning milestone, §2a) and `assets/workflows/close.js`, each with its
+arguments and what it returns listed at its top. The Workflow tool takes a script by
 path only from a folder the session may already read, and an installed skill's folder is usually
 not one. So the first time a script is needed in a session, either copy the file, byte for byte, into a
 folder the session may read and that is not part of the project's tree (its scratch folder), and
@@ -133,9 +134,10 @@ thorough checking alike:
 - **Implement** stages every such task with role `write` and `check: true`: the document has a
   writer, and a different agent makes the buildable check. The feature's own check at its end is
   `python tools/check_docs.py --root .` with no errors. Under thorough checking too, the lead ticks
-  these tasks on the checker's report and does not repeat the check or the pass. The contradiction
-  passes are run as below.
-- **`rules`**, in each of its feature runs, ends with this paragraph, word for word:
+  these tasks on the checker's report and does not repeat the check. The contradiction passes are
+  run as below.
+- **`rules`**, in each of its feature runs and in the run of the passes, ends with this paragraph,
+  word for word:
 
   > This is a planning milestone: the task is to decide. Where the plan and the documents leave
   > something open, choose, and mark the choice *recommended, not confirmed*, or `tune in play` for
@@ -148,54 +150,50 @@ thorough checking alike:
   > A document's Verify is the buildable check, and the checker makes it. The writer, and an agent
   > that fixes the document, work it through once as a draft check and report it as that; it is not
   > the evidence for the tick. A checker or a reviewer does not report a choice for being marked so.
-  > A contradiction pass goes by the workflow file's section on it. Its writer makes the first pass,
-  > reads the set once for each of the four kinds of item, and fixes every item. Its checker makes
-  > the next pass, in one reading for all four kinds, and sends the work back when an item changes
-  > the build. Here this replaces "blocking problems only": every item found goes under problems,
-  > each marked "changes the build" or "wording". When only wording was found, the checker passes
-  > and lists the items in notes. Whoever makes a pass gives both counts in notes: all items, and
-  > those that change the build. An agent that fixes what a pass or the review found fixes every
-  > item, makes no pass, and runs the docs checker without `--fix`.
 
-**The contradiction passes** are a task staged like the others: its writer makes the first pass and its
-checker the next ones. Leave `review` out of its run. After each run, write the counts of every pass so
-far, from the agents' notes, into the plan's Verification log, in the line the project's workflow file
-gives, and commit it.
+**The contradiction passes** are one task, which `assets/workflows/passes.js` runs: fresh readers
+for every pass, and after each a fresh agent that fixes every item, wording included. Any other task
+of the feature is staged as usual. Claim the feature and write the start and end lines as for a
+feature run (§3).
 
-- **A fixing stage** has role `write` and `check: false`, in a run of its own. Its task lists the items
-  to fix, and its Verify is `python tools/check_docs.py --root .`, never the pass.
-- **The checker passed.** Give the wording items of its notes, if there are any, to a fixing stage. The
-  line in the log then ends "Nothing left."
-- **The run stopped after two send-backs.** Two send-backs make four passes, the most the workflow
-  file allows. In a fixing stage, fix every item before you post the need: those of the last check's
-  `problems`, wording included. Write the line's ending, "Left to the owner: <the items that change
-  the build>", with the counts, before that stage; a session that resumes there, with the need not
-  yet posted, runs the stage first. The feature is `blocked`, and its need, of kind decision, names
-  each of those items, how it was fixed, and that no pass has read the fixes; it asks for *one more
-  pass* or *go on*, and recommends one. A check that stopped for any other reason is an ordinary
-  stop (§3, item 6).
+- **The arguments.** The four common ones; `feature`, `plan`, `scratch` and `models` as in a feature
+  run; `section`, the project's workflow file with the number of its section on the contradiction
+  pass; `set`, the documents the task names, by path; `shared`, `false` in a game of size `small`
+  and `true` in any other project; `maxAgents`, six for each pass still allowed when `shared` is
+  true, otherwise two. `before` and `maxPasses` are left out of a first run: at most four passes.
+- **When it returns**, write the counts of every pass so far into the plan's Verification log, in the
+  line the project's workflow file gives, with its ending; run the docs checker with `--fix` and
+  commit. Each item under a fix's `rows` is a need at the next gate.
+- **`ended` is `nothing left`:** the line ends "Nothing left.", and the task is ticked on it.
+- **`ended` is `left to the owner`:** the line ends "Left to the owner: <the items that change the
+  build>"; every item is already fixed when you post the need. The feature is `blocked`, and its
+  need, of kind decision, names each of those items, how it was fixed, and that no pass has read the
+  fixes; it asks for *one more pass* or *go on*, and recommends one.
 - **On *go on***, the owner's reply, quoted in the log, stands in for the check: the task is ticked on it.
-- **On *one more pass***, run one stage, role `write`, `check: false`, whose task is: make one pass over
-  the set, fix every item, and give in notes both counts and each item with its mark and its fix. Its
-  Verify is the docs checker. If no item changes the build, the line ends "Nothing left." and the task
-  is ticked on that pass; if one does, post the need again.
-- **The review** of the feature comes when the passes have ended, in a run with `stages` empty and
-  `review` set. Its `focus` says that the passes ended as the log says, by their counts or on the
-  owner's word, and that the plan's lines on them are met. When the review has something fixed, its
-  second reading covers the fix, and no further pass is owed.
-- **A passed ceiling** (`references/budget.md §4`) stops neither the fixing stage, nor a pass the
-  owner asked for, nor this review: the overrun goes under Findings.
-- **A later change.** When a reopened or added task changes a document the passes covered, run the
-  stage of *one more pass* before the close runs again, or, where no close follows, before Next is
-  set to `done`; and add its counts to the log.
+- **On *one more pass***, run the script again with the counts so far in `before` and `maxPasses` one
+  more than their number, and read `ended` the same way.
+- **A run that stopped or died** is run again with `before` filled and the same `maxPasses`. The
+  count goes by the body of the last commit with a line "Contradiction passes:", or by the log where
+  that holds more passes; where the line is newer than the run's start and has an ending, the passes
+  have ended. Leave out a pass the run stopped at as `fix <n>`: its items are not all fixed, and it
+  is made again. First commit, by path and with no counts, any edit a dead fixer left in the
+  documents. A stop with a question of the owner's, or a second stop in a row, is a need (§3, item 6).
+- **The review** of the feature comes when the passes have ended, in a run of
+  `assets/workflows/feature.js` with `stages` empty and `review` set. Its `focus` says that the passes
+  ended as the log says, by their counts or on the owner's word, and that the plan's lines on them
+  are met. When the review has something fixed, its second reading covers the fix, and no further
+  pass is owed.
+- **A passed ceiling** (`references/budget.md §4`) stops neither the passes, nor one the owner asked
+  for, nor this review: the overrun goes under Findings.
+- **A later change.** When a reopened or added task changes a document the passes covered, run one
+  more pass, as above, before the close runs again, or, where no close follows, before Next is set to
+  `done`; and add its counts to the log.
 
 Neither answer needs a run of Ground. After either, the plan is `in progress` again until its review is
 done and the feature is ticked. The close gets the line of the log in `notes`, for the evidence file.
 
-Without the Workflow tool (§6) the same paragraph goes into each prompt or brief of Implement; a
-brief opened by hand for the feature of the contradiction passes also gets the part above on them,
-from "The contradiction passes" to the two answers. The Ground and Close briefs already hold what
-differs.
+Without the Workflow tool (§6) the same paragraph goes into each prompt or brief of Implement. With
+subagents, take the prompts of the passes from the script; the briefs already hold what else differs.
 
 ## 3. Implement
 

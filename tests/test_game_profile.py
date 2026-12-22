@@ -589,34 +589,37 @@ def test_the_contradiction_passes_look_for_rules_that_differ_and_have_one_end():
                        "Nothing left.", "Left to the owner:",
                        "changes the build is fixed too", "how it was fixed and that no pass has read the fix",
                        "one more pass or go on", "One more pass ends by the same rule",
+                       "No agent of a pass has made an earlier pass or a fix",
+                       "made by four fresh agents, one for each line of the list",
+                       "opens both places of every item, drops an item where both sides can hold as written",
                        "reads the set once for each of the four kinds", "the Verification log of"):
             assert phrase in text, phrase
         assert "let it stand" not in text and "let stand" not in text, "no unfixed contradiction stays"
     kit = _passes()[0]
     assert "after the last group, Shape, it is every design document the project has by then" in kit
-    assert "From `mid` up the first pass of a group is made by four fresh agents, one for each line of the list" in kit
+    assert "From `mid` up every pass is made by four fresh agents" in kit
+    assert "In a `small` game one agent makes each pass" in _passes()[1], "the project's own file says which sizes share"
     assert "A session that resumes and finds neither goes on with the next pass" in kit
 
 
 def test_planning_is_complete_when_the_passes_have_ended():
     for text in (_part(GAME_REFS / "planning.md", "## 6. ", "## 7. "),
                  _part(GAME_TEMPLATES / "workflow-planning.md", "### 11.5 ", "### 11.6 ")):
-        assert "have ended: nothing is left, or every item is fixed and the owner has said to go on" in text
+        assert ("have ended: the last pass found nothing that changes the build and its wording items are fixed, "
+                "or every item is fixed and the owner has said to go on") in text
 
 
 def test_a_build_ends_the_contradiction_passes_by_the_same_rule():
     build = ROOT / "skills" / "project-build"
     ground, sittings = _flat(build / "assets" / "workflows" / "ground.js"), _flat(build / "references" / "sittings.md")
-    paragraph = sittings.replace("> ", "")
-    assert "returning no item that changes the build" in ground
-    assert "returning nothing but items that are open questions" not in ground
-    for text in (ground, paragraph):
-        assert "reads the set once for each of the four kinds" in text
-    for phrase in ("Two send-backs make four passes", "fix every item before you post the need",
-                   "no pass has read the fixes", "On *go on*", "On *one more pass*", "into the plan's Verification log",
-                   "sends the work back when an item changes the build", 'Here this replaces "blocking problems only"',
-                   "its Verify is `python tools/check_docs.py --root .`, never the pass"):
-        assert phrase in paragraph, phrase
+    passes = _flat(build / "assets" / "workflows" / "passes.js")
+    assert "its line of counts in the plan's Verification log" in ground.replace("\\'", "'")
+    assert "that pass run again" not in ground, "the passes check themselves"
+    for phrase in ("Fix every item of the list", "Nothing left.", "Left to the owner:", "add its row to the open-questions file"):
+        assert phrase in passes, phrase
+    for phrase in ("no pass has read the fixes", "On *go on*", "On *one more pass*", "into the plan's Verification log",
+                   "every item is already fixed when you post the need"):
+        assert phrase in sittings, phrase
     assert "the contradiction passes of a planning milestone" in _flat(build / "references" / "needs-and-gates.md")
 
 
