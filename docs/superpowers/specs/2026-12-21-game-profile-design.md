@@ -5,6 +5,10 @@ half of the request, a build mode that runs many agents at once, is
 `docs/superpowers/specs/2026-12-21-wide-build-design.md` and ships after it.
 Amended 2026-12-22 on the owner's decision: from `mid` up four agents share every contradiction pass,
 the passes end when nothing found changes the build, and they have a script of their own (§7, §13).
+Amended a second time on 2026-12-22, on the owner's decision. The passes, run again with four readers
+each on a copy of the finished `online` set, still found one item that changes the build in the fourth
+pass, and four fresh readers then found two more. 2.22.0 ships with that limit stated, and §13 item 3
+asks that the rule for ending the passes was followed, not that the last pass finds nothing.
 
 Marks used below: **(owner)** is something the owner said or chose; **(call)** is a choice made
 while writing this, open to correction; **(guess)** is a number nothing has measured.
@@ -202,7 +206,8 @@ meanings or a thing with two names; an edit one document asks of another that no
 question with no row. From `mid` up four agents share every pass, one for each kind, and a fifth
 merges their lists; at `small` one agent makes it. Every item is fixed after each pass. There are at
 most four passes, and they end when nothing found changes the build; what the fourth still finds
-goes to the owner's gate.
+that changes the build is fixed too and named to the owner at the gate, who says whether to run one
+more pass or go on. The passes make contradictions fewer; they do not promise that a large set has none.
 
 **M0, the prototype.** See §8.
 
@@ -373,7 +378,8 @@ the prototype.
 - `references/core/long-horizon.md`: a new section 1a, full planning, that other profiles may use
   only when the owner asks.
 - `references/core/doc-kinds.md §4` and `assets/templates/DOCS.md`: the outline's exception (§7).
-- `skills/project-build/`: `ground.js`'s `planning` argument; `SKILL.md §8` does not run ahead when a
+- `skills/project-build/`: `ground.js`'s `planning` argument; a new script,
+  `assets/workflows/passes.js`, for the contradiction passes (§7); `SKILL.md §8` does not run ahead when a
   milestone's exit is an owner's verdict; the matching sentences in `references/sittings.md`.
 - `SKILL.md`: short pointers in C0's questions 4 and 5, §3, §4 (generation) and §7. It is 449 lines
   and must stay under 500, so the procedure lives in `planning.md`.
@@ -393,13 +399,15 @@ by an agent that did not write the profile:
 
 1. The small game ends pass one with at most ten design documents.
 2. A fresh agent works one example from each game's `core-rules.md` by hand and invents nothing.
-3. The last contradiction pass over each finished set finds nothing that changes the build; wording
-   items are fixed.
+3. The contradiction passes over each finished set end by the rule of §7, every item they found is
+   fixed or stands as an open question with its assumption, and what the last pass found that changes
+   the build is named to the owner.
 4. Every omitted document has a reason in the coverage map.
 5. The owner gets at most three review gates between the end of the brainstorm and the roadmap.
 
-Results go to `evals/` as earlier releases' did. The `mmo` size is tried privately on an existing
-large design; nothing from that design enters this public repository. The document counts, planning
+Results go to `evals/` as earlier releases' did. The `mmo` size was not tried for
+2.22.0. A trial on an existing large design needs the owner's yes, is made outside this repository, and
+brings nothing from that design into it. The document counts, planning
 milestones and time figures stay marked as guesses until a project measures them.
 
 ## 14. Left to the builder
