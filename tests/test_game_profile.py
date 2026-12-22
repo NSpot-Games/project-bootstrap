@@ -734,7 +734,8 @@ def test_a_buildable_check_finds_undecided_rules_and_has_an_end():
                 "stated.") in text
     kit, project = _part(GAME_REFS / "planning.md", "## 6. ", "## 7. "), _passes()[1]
     assert "Not findings: in pass one, a heading that says it waits for a later group or for pass two; at any time," in kit
-    left = 'In a document of the open tier a heading, or a part of one, that still reads "Left to pass two." is a finding.'
+    left = ('In a document of the open tier a heading, or a part of one, that still reads "Left to pass two." is a finding, '
+            'unless it belongs only to a scope tier that is not open.')
     assert left in project and "waits for a later group" not in project, "the project's file is read in pass two only"
 
 

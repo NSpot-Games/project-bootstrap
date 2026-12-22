@@ -39,7 +39,9 @@ You are the Implement sitting for milestone <M-n> of <project>, in <root> on the
 Read `AGENTS.md`, the section of `docs/WORKFLOW.md` on how a milestone is built, the milestone with
 its Order note, every plan, and the run record. Before anything else, find in the record the commit
 that recorded the owner's yes to the ceiling; without it, stop. You lead and judge, and write no
-product code. Checking is <lean | thorough>. For each feature that is not `done`, in the Order
+product code. Checking is <lean | thorough>. Where the owner has answered on behaviour nobody asked
+for, or wants a defect of a second reopen fixed, first untick the feature, set its plan back to `in
+progress` and add the task the close wrote for it. For each feature that is not `done`, in the Order
 note's order: claim it; in one the close reopened, only its unticked tasks are left; have its tasks
 written by other agents, at most four tasks at a time. Lean: a task's writer runs its check and you
 tick on that report; only a task marked **Checked:** yes is checked by an agent that did not write
@@ -73,17 +75,23 @@ record; without it, stop. Run the whole-tree check and every slow check once. Re
 <base commit> against the design docs: correct a false sentence in a document; report a defect in
 code as a reopened feature, and do not fix it: for each, untick the feature, set its plan back to
 `in progress` and add the fixing task, with its check, under the plan's Tasks, in the commit that
-sets Next to `implement`. Check each exit criterion and write the evidence file at <evidence path>
-from the project's evidence template, with a "Not checked" list. Run the roadmap review checklist;
-propose a re-order or a split, do not make it. Where the exit is the owner's verdict and it is not
-yet recorded, report the verdict and the pass line as not checked, in the evidence file too, promote
-nothing, and ask for the verdict under "Needs from you", with the gaps held in the milestone's
-Notes; where the evidence file already gives it under "Verdict", keep that heading and do not ask
-again. When this milestone was closed before, promote nothing more, and ask nothing the owner has
-answered. Where the milestone is the last of its scope tier, ask there whether to open the next.
-List every `proposed` ADR in two groups: this milestone's, each with what accepting it decides, and
-the older ones by number. Accept none, push nothing and open no pull request without the yes
-recorded in `docs/evidence/runs/build.md`. Done looks like: the milestone `done` or its features
-reopened, the docs checker at no errors, the record's Next set to `implement` when features were
-reopened for the first time, otherwise to `owner` (to `done` when no need is open), and a report
-with "Needs from you" first.
+sets Next to `implement`. When features were already reopened once, reopen nothing: put the defect
+and its fixing task under "Needs from you" and set Next to `owner`; the feature is reopened in this
+way only when the owner says to fix it. Read the diff the other way too: behaviour it adds that no
+task and no design doc calls for you neither remove nor write into a document. Each is a need of
+kind scope in the run record, keep or take out, with your recommendation, the task to add if it is
+kept and the task to add if it is taken out; until the answer it stays as built. Check each exit
+criterion and write the evidence file at <evidence path> from the project's evidence template, with
+a "Not checked" list. Run the roadmap review checklist; propose a re-order or a split, do not make
+it. Where the exit is the owner's verdict and it is not yet recorded, report the verdict and the
+pass line as not checked, in the evidence file too, promote nothing, and ask for the verdict under
+"Needs from you", with the gaps held in the milestone's Notes; where the evidence file already gives
+it under "Verdict", keep that heading and do not ask again. When this milestone was closed before,
+promote nothing more, and ask nothing the owner has answered, except a reading of code that has
+changed since, and the merge when the branch has commits made after it. Where the milestone is the
+last of its scope tier, ask there whether to open the next. List every `proposed` ADR in two groups:
+this milestone's, each with what accepting it decides, and the older ones by number. Accept none,
+push nothing and open no pull request without the yes recorded in `docs/evidence/runs/build.md`.
+Done looks like: the milestone `done` or its features reopened, the docs checker at no errors, the
+record's Next set to `implement` when features were reopened for the first time, otherwise to
+`owner` (to `done` when no need is open), and a report with "Needs from you" first.

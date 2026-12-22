@@ -76,7 +76,7 @@ For a scope tier the passes are the last feature of the tier's last planning mil
 - every count has a manifest;
 - one example can be worked through by hand without inventing a rule. Whatever had to be invented is a finding, and so is any rule the checker sees to be undecided, even if the example does not reach it.
 
-In a document of the open tier a heading, or a part of one, that still reads "Left to pass two." is a finding. Not findings: a system whose scope tier is not open, and a point that an open-question row holds with its assumption stated.
+In a document of the open tier a heading, or a part of one, that still reads "Left to pass two." is a finding, unless it belongs only to a scope tier that is not open. Not findings: a system whose scope tier is not open, and a point that an open-question row holds with its assumption stated.
 
 A finding is fixed and another agent checks again; after a third check that fails, stop and put the finding to the owner.
 

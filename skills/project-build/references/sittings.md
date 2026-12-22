@@ -179,11 +179,12 @@ feature run (§3).
   count goes by the body of this feature's last commit (`git log --grep "^M<n>-<nn>:"`) with a line
   "Contradiction passes:", or by the log where that holds more passes; with neither, no pass has
   been made. Where the line is newer than the run's start and has an ending, the passes have ended,
-  unless the run stopped at `fix <n>`. Leave out a pass the run stopped at as `fix <n>`: its items
-  are not all fixed, and it is made again. First commit, by path and with no counts, any edit a dead
-  fixer left in the documents. A row that this feature's pass commits added to the open-questions
-  file, and that has no need in the record, is a need at the next gate too. A stop with a question
-  of the owner's, or a second stop in a row, is a need (§3, item 6).
+  unless the run stopped at `fix <n>` or the record names that pass as not counted. Leave out a pass
+  the run stopped at as `fix <n>`, whose items are not all fixed, and one the record names as not
+  counted: each is made again. First commit, by path and with no counts, any edit a dead fixer left
+  in the documents. A row that this feature's pass commits added to the open-questions file, and
+  that has no need in the record, is a need at the next gate too. A stop with a question of the
+  owner's, or a second stop in a row, is a need (§3, item 6).
 - **The review** of the feature comes when the passes have ended, in a run of
   `assets/workflows/feature.js` with `stages` empty and `review` set. Its `focus` says that the passes
   ended as the log says, by their counts or on the owner's word, and that the plan's lines on them
@@ -344,9 +345,9 @@ Agents of a run read the project's files, so a run never starts while they say t
    text into the record. Push and open the pull request only on the yes recorded at set-up. A branch
    that already has an open pull request gets no second one: on that same yes, set its title and
    body to the prepared text, keeping below it whatever the body said before
-   (`references/needs-and-gates.md §6`). Set Next to `owner`, or, after a recheck that leaves no need
-   open, to `done`: what the owner has answered is not asked again, except a reading of code that
-   has changed since.
+   (`references/needs-and-gates.md §6`). Set Next to `owner`, or, after a recheck that leaves no
+   need open, to `done`: what the owner has answered is not asked again, except a reading of code
+   that has changed since, and the merge when the branch has commits made after it.
 3. **Reopen**: for each item, untick the feature, set its plan back to `in progress` and add the
    task the close wrote, word for word (the one thing the lead writes under a plan's Tasks), in one
    commit made after the docs checker with `--fix`, which also sets Next to `implement`; then run it
@@ -397,9 +398,8 @@ Agents of a run read the project's files, so a run never starts while they say t
      `<project>/docs/OPEN-QUESTIONS.md` where there is one, carries out what the verdict asks, and
      sets Next to `implement` while a task of item 5 is still to run; otherwise to `close` while a
      recheck is owed, to `owner` while any other need of the close is unanswered, and to `done` when
-     none is. After *continue* an open need of this close does not hold the next milestone. Run the
-     docs checker with `--fix` before it. A verdict another session has already written into the
-     evidence file counts: do whatever of this is still missing.
+     none is. Run the docs checker with `--fix` before it. A verdict another session has already
+     written into the evidence file counts: do whatever of this is still missing.
    - **What it asks** is in the project's workflow file, in its section on the prototype and its
      verdict.
      - *Continue* needs no ADR: the next milestone may start. Promote the next sketch, which the

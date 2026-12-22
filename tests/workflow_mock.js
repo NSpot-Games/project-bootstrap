@@ -35,6 +35,7 @@ function passAgent(label) {
   if (what === 'merge') {
     const kept = list.map((item, i) => ({ ...item, from: [i + 1] }))
     if (hit('relabelled-number')) kept[0].kind = 'word'
+    if (hit('echoing-merger')) kept.forEach((item, i) => { item.number = i + 2 })
     if (hit('inventing-merger')) kept[0].from = [1, 99]
     if (hit('unsourced-merger')) kept.push({ ...kept[0], from: [] })
     return { items: hit('forgetful-merger') ? kept.slice(1) : kept, dropped: [{ number: items + 1, passage: 'p' }], stopped: hit('stopped-merger') ? 'b.md is locked' : '' }

@@ -51,11 +51,13 @@ it exists. Then say, in the first message, which of these applies:
   message any earlier record whose Next is not `done`, with its open needs, and do not stop on it;
   an earlier one at `implement` or `close` still has a task to run, which comes first
   (`references/sittings.md §4`, item 5). Act on the **Next** line of the record taken: `ground` →
-  step 4, `gate` or `owner` → step 5 (at `owner`, when its close returned `closed` and its evidence
-  file records *continue*, go on as for `done` and name the needs still open), `implement` → step 6,
-  `close` → step 7, `done` → the next `planned` milestone in the roadmap's order: repeat set-up's
-  inspection, then step 4; with no milestone left, say so, with the last verdict if there is one,
-  and stop, since adding one is the owner's. A start line with no end line is a sitting that died:
+  step 4, `gate` or `owner` → step 5, `implement` → step 6, `close` → step 7, `done` → the next
+  `planned` milestone in the roadmap's order: repeat set-up's inspection, then step 4; with no
+  milestone left, say so, with the last verdict if there is one, and stop, since adding one is the
+  owner's. At `owner` after a close that returned `closed`, first do what is missing of a verdict
+  its evidence file holds (`references/sittings.md §4`, item 6); then, when the owner has replied
+  and no need still open holds the next milestone (step 8 names those that do), go on as for `done`
+  and name the open needs. A start line with no end line is a sitting that died:
   `references/sittings.md §5`.
 - **The build record exists and the current milestone has no record**: set-up is done. Ask
   nothing again; repeat only its inspection and go to step 4.
