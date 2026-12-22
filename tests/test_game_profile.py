@@ -93,7 +93,7 @@ def test_the_catalogue_has_an_entry_for_every_document_and_system():
 COVERAGE = {
     1: ["core loop", "controls and camera", "HUD and menus", "first session", "progression", "content",
         "difficulty and failure", "balance", "art", "animation", "effects", "audio", "story and text",
-        "accessibility", "saves", "settings", "performance", "telemetry", "localisation", "testing",
+        "accessibility", "saves", "settings", "performance", "telemetry", "crash reports", "localisation", "testing",
         "store and launch"],
     2: ["economy", "shop", "advertising", "abuse"],
     3: ["network model", "matchmaking", "disconnects", "accounts", "cheating", "moderation", "privacy",
@@ -552,3 +552,127 @@ def test_an_existing_game_design_is_read_against_the_coverage_map():
     flat = " ".join(adoption[adoption.index("## 4. Docs-first"):].split())
     for cited in ("planning.md §2", "technology.md §4", "planning.md §9", "planning.md §3"):
         assert f"`references/profiles/game/{cited}`" in flat, cited
+
+
+# --------------------------------------------------------------------------- how a group is written, checked and handed over
+
+def _part(path, start, end):
+    text = _text(path)
+    return " ".join(text[text.index(start):text.index(end, text.index(start))].split())
+
+
+def _passes():
+    return (_part(GAME_REFS / "planning.md", "## 4. ", "## 5. "),
+            _part(GAME_TEMPLATES / "workflow-planning.md", "### 11.4 ", "### 11.5 "))
+
+
+def test_the_contradiction_passes_look_for_rules_that_differ_and_have_one_end():
+    for text in _passes():
+        for phrase in ("two rules give different behaviour", "every number with two values",
+                       "every word used with two meanings", "that nobody made", "has no row in",
+                       "two builders who each followed one side would build different things",
+                       "A number with two values always does", "After the fourth pass they stop",
+                       "Nothing left.", "Left to the owner:"):
+            assert phrase in text, phrase
+    kit = _passes()[0]
+    assert "after the last group, Shape, it is every design document the project has by then" in kit
+    assert "From `mid` up the first pass of a group is made by four fresh agents, one for each line of the list" in kit
+    assert "A session that resumes and finds neither goes on with the next pass" in kit
+
+
+def test_planning_is_complete_when_the_passes_have_ended():
+    for text in (_part(GAME_REFS / "planning.md", "## 6. ", "## 7. "),
+                 _part(GAME_TEMPLATES / "workflow-planning.md", "### 11.5 ", "### 11.6 ")):
+        assert "have ended with nothing left, or with what the owner let stand" in text
+
+
+def test_a_build_ends_the_contradiction_passes_by_the_same_rule():
+    build = ROOT / "skills" / "project-build"
+    ground, sittings = _flat(build / "assets" / "workflows" / "ground.js"), _flat(build / "references" / "sittings.md")
+    assert "returning no item that changes the build" in ground
+    assert "returning nothing but items that are open questions" not in ground
+    assert "Two send-backs make four passes" in sittings
+    assert "sends the work back when an item changes the build" in sittings.replace("> ", "")
+
+
+def test_the_buildable_check_of_the_core_rules_has_a_starter_and_a_record():
+    three = _part(GAME_REFS / "planning.md", "## 3. ", "## 4. ")
+    assert "the lead has a fresh agent run the buildable check (§6) on them" in three
+    assert "Buildable check, core rules: passed" in three
+
+
+def test_the_gate_message_has_a_place_for_everything_the_owner_needs():
+    gate = _part(GAME_REFS / "planning.md", "**The gates.**", "**Without agents**")
+    places = ["left to the owner", "budget mismatch", "the group's documents by path", "each open question the group raised",
+              "documents already past their gate", "self-check counts", "the counts of the contradiction passes", "review line"]
+    assert [gate.index(p) for p in places] == sorted(gate.index(p) for p in places)
+
+
+def test_writers_at_work_together_edit_only_their_own_document():
+    three = _part(GAME_REFS / "planning.md", "## 3. ", "## 4. ")
+    assert "each agent edits and commits only its own document" in three
+    assert "the page that owns the state the rule changes" in three
+    assert "the core rules first and alone" in three and "the production plan last" in three
+    assert "the core rules before the example instance" in _skill()
+
+
+def test_the_catalogue_covers_the_glossary_and_gives_each_number_one_home():
+    text = _text(GAME_REFS / "documents.md")
+    assert "### 2.11 `<project>/docs/GLOSSARY.md`" in text
+    numbers = " ".join(text[text.index("### 2.9 "):text.index("### 2.10 ")].split())
+    settles = numbers[numbers.index("**Settles:**"):numbers.index("**Small:**")]
+    assert "`tune in play`" in settles, "at every size, not only the larger ones"
+    for place in ("a worked example", "count table", "a decision"):
+        assert place in settles, place
+
+
+def test_the_small_core_rules_have_fixed_headings_with_decisions_last():
+    text = _text(GAME_REFS / "documents.md")
+    small = " ".join(text[text.index("### 2.2 "):text.index("### 2.3 ")].split())
+    assert re.findall(r"(\d)\. \*([^*]+)\*", small) == [
+        ("1", "Shared numbers"), ("2", "Rules of the core loop"), ("3", "Data records"), ("4", "Worked examples"),
+        ("5", "What the rules engine may depend on"), ("6", "Systems"), ("7", "Decisions")]
+
+
+def test_the_page_for_a_system_says_which_heading_takes_each_point():
+    page = _part(GAME_REFS / "planning.md", "**The page for a system** holds", "**Who writes.**")
+    assert re.findall(r"\(heading (\d+)\)", page) == ["1", "2", "3", "4", "5", "6", "9", "10"]
+    assert "not how long it is" in page
+
+
+def test_the_coverage_map_says_what_an_out_row_and_an_unwritten_document_carry():
+    head = _part(GAME_TEMPLATES / "coverage.md", "Before the first use", "## 1. ")
+    for phrase in ("`–`", "move its `privacy` row", "a row of its own", "when it will be written",
+                   "the section that holds its content"):
+        assert phrase in head, phrase
+
+
+def test_the_core_loop_and_the_loops_around_it_are_two_things():
+    three = " ".join(_section(_text(PROFILE), 3).split())
+    assert "| core loop | what the player does again and again inside one" in three
+    assert "the core loop and the loops around it" in _flat(GAME_REFS / "documents.md")
+
+
+def test_the_technology_check_has_a_score_and_the_missing_capabilities():
+    text = _text(GAME_REFS / "technology.md")
+    rows = {r[0] for r in _rows(_section(text, 2), "| ")}
+    assert {"purchases", "hosting", "CI"} <= rows
+    assert "**Purchases, hosting and CI:**" in _section(text, 3), "no candidate was read, and the text says so"
+    four = " ".join(_section(text, 4).split())
+    assert "its score on the seven points of §1" in four and "never the kit" in four
+
+
+def test_the_production_plan_names_its_units_and_its_horizon():
+    plan = _part(GAME_REFS / "documents.md", "### 2.8 ", "### 2.9 ")
+    assert "owner hours, credits and money" in plan and "weeks" in plan
+    assert "The horizon ends with" in _part(GAME_REFS / "planning.md", "## 8. ", "## 9. ")
+    assert "the public test closes the `slice` tier" in _part(GAME_REFS / "planning.md", "## 7. ", "## 8. ")
+
+
+def test_a_constructed_example_is_marked_and_the_prototype_replaces_it():
+    four = " ".join(_section(_text(PROFILE), 4).split())
+    assert "constructed stand-in" in four and "`example-<instance>`" in four
+    for text in (_flat(GAME_REFS / "prototype.md"), " ".join(_project_prototype_rules().split())):
+        assert "beside the constructed one" in text
+    for text in (_flat(GAME_REFS / "planning.md"), _flat(GAME_TEMPLATES / "workflow-planning.md")):
+        assert "rewritten on the instance the prototype saved" in text

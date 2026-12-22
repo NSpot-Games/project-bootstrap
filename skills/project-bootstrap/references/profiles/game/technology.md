@@ -10,7 +10,7 @@ dated table of starting candidates, and the only place in the game profile that 
   impossible is out.
 - **Name the capability first, then the product.** §2 lists the capabilities. Decide which ones this
   game needs, then look for a tool for each.
-- **Score every option on the same seven points:**
+- **Score every option on the same seven points,** each met, partly met or not met:
   1. text files an agent can read, write and compare;
   2. running, testing and exporting from a command line, without a screen;
   3. a tool server or documentation made for agents;
@@ -52,6 +52,9 @@ maker's demonstration is not proof.
 | load bots | From `online` up, before the first public test. | It speaks the game's real protocol, runs on another machine than the server, and writes errors and delays to a file. | The planned number of players stays within the allowed delay, and a server made too small fails the run. |
 | crash reports | People outside the team play a build after the prototype. | It catches script errors and engine crashes on every platform of the game, and the owner accepts what it stores about players. | A crash caused on purpose in an exported build arrives with readable names of functions. |
 | telemetry | A success criterion needs numbers from play: always from `online` up. | An agent can read the answers back, players can refuse, and one player's data can be deleted. | One session of an exported build sends the listed events, and a query answers one of their questions. |
+| purchases | A player pays for something, the game itself included when it is unlocked from inside. | Every store the game names allows it, and its fee, its refund rules and what it asks of the seller are known. | In the store's test mode a purchase unlocks what was bought, a cancelled one does not, and a new installation gets it back. |
+| hosting | The game runs on a server or is opened from a web address. | One command puts a build there, the cost per month at the expected number of players is known, and spending has a limit. | A build put there by that command is played from another network, and the build before it can be put back. |
+| CI | From `small` up. | Its steps are text in the repository, it can build for every platform of the game, and its cost fits the CI budget. | A change with a broken test fails, and the same change repaired passes. |
 | release | A build goes to anyone outside the team. | A script uploads it, an earlier build can be put back, and the steps only a person can do are listed. | A build uploaded to a closed channel installs and starts on a device that never had the game. |
 
 ## 3. Starting candidates, with their dates
@@ -104,9 +107,10 @@ those found, and the check of §4 reads its terms before it is used.
 unit test tool, its play driver and every plugin it needs list 4.8, or a trial (§4) proves them on it.
 The Godot pages linked above describe 4.8: read the same page for 4.7.
 
-**Gaps on that day.** Every capability of §2 has a row, but these parts of one had no tool or were not
-read. Search for them before relying on an answer:
+**Gaps on that day.** Three capabilities of §2 have no row, and these parts of the others had no tool or
+were not read. Search for them before relying on an answer:
 
+- **Purchases, hosting and CI:** no candidate was compared.
 - **Playing an exported Godot build, or any build on a phone:** no tool was found. Drive the project or
   the web build, check separately that each exported build starts, and have a person play the example
   on the phone before each release.
@@ -131,13 +135,17 @@ the engine, what every later tier will need from it, the server first. The later
 the game uses and what the next tier adds; before release, read again the terms and the price of
 everything in the build and every service it calls. For each capability:
 
-1. Take the candidate of §3 and what its *Leave it when* names as leads.
+1. Take the candidate of §3 and what its *Leave it when* names as leads. Where that gives one lead or
+   none, step 2 looks for another.
 2. Search current sources, and read the maker's own page for the version, licence, price, territory
    and age limits. When it cannot be read, say so and mark the fact as press.
-3. Keep two or three options and score them on §1.
+3. Keep two or three options and score them on §1. One is enough when the search found no other; the
+   table says so.
 
-**What it writes.** One short table, a row for each option: the capability, the option, its sources
-with the day each was read, its licence and limits, the fallback, and the recommendation.
+**What it writes.** One short table, a row for each option: the capability, the option, its score on
+the seven points of §1, its sources with the day each was read, its licence and limits, the fallback,
+and the recommendation. A fact taken from §3 and not read again names the page §3 links for it and the
+day in *Checked*, never the kit.
 
 - During the bootstrap the table waits in the scratch list. The commit that adds the product design
   document carries it in its body, so that a later session finds it.

@@ -15,12 +15,12 @@ The central artefact is something a person plays. A question about whether a gam
 
 ## 2. Design docs
 
-The rows are in the order the docs are written. *Written at* names a group of pass one, which is the bootstrap, or pass two, which is the planning milestones after the prototype's verdict (`references/profiles/game/planning.md §3` and its §5). Pass two also completes what pass one left open. *Sections* is a summary: the full outline of each doc is in `references/profiles/game/documents.md`.
+The rows are in the order the docs are written; which of them may be written at the same time is in `references/profiles/game/planning.md §3`. *Written at* names a group of pass one, which is the bootstrap, or pass two, which is the planning milestones after the prototype's verdict (`references/profiles/game/planning.md §3` and its §5). Pass two also completes what pass one left open. *Sections* is a summary: the full outline of each doc is in `references/profiles/game/documents.md`.
 
 | File | Sections | Sizes | Written at |
 |---|---|---|---|
-| `<project>/docs/design/<product>-design.md` | pitch and player; pillars; core loop by timescale; session length; business model; budgets; non-goals; cap on concepts and currencies; success criteria | all; at `prototype` one page, with the question, the pass line and the technology choice | Frame |
-| `<project>/docs/design/shared-numbers.md` | every number two docs use, with its value or formula and unit | `mid` up; at `small` the opening section of the core rules | Frame |
+| `<project>/docs/design/<product>-design.md` | pitch and player; pillars; the core loop and the loops around it; session length; business model; budgets; non-goals; cap on concepts and currencies; success criteria | all; at `prototype` one page, with the question, the pass line and the technology choice | Frame |
+| `<project>/docs/design/shared-numbers.md` | every number of the game two docs use, with its value or formula and unit | `mid` up; at `small` the opening section of the core rules | Frame |
 | `<project>/docs/design/coverage.md` | each part a shipped game of this size needs, and whether it is designed, partial, missing or left out with a reason | `small` up | Frame |
 | `<project>/docs/design/system-map.md` | what each system owns, takes and gives | `mmo` | Frame |
 | `<project>/docs/design/core-rules.md` | the numbered rules of the core loop; data records with ids; three worked examples with numbers; what the rules engine may depend on | all; at `prototype` one page, which also holds the playable instance | Core |
@@ -60,6 +60,7 @@ These words have a fixed meaning here. Seed the glossary with them too:
 
 | Word | Meaning |
 |---|---|
+| core loop | what the player does again and again inside one level, match or run; the core rules cover it. What brings a player back over a session or a week is a loop around it |
 | scope tier | `slice`, `release` or `later`: the part of the game a thing is first needed in. One is open at a time. Not the project's tier |
 | slice | the first scope tier: a small part of the game at the quality meant for the whole. At `small` size it is the whole first release, since `slice` and `release` are one tier |
 | content manifest | the register with one row for each item of content |
@@ -68,7 +69,7 @@ These words have a fixed meaning here. Seed the glossary with them too:
 
 ## 4. Example instance and evidence
 
-Example instance: one complete playable unit (a level, a fight, a run) in the game's real data format, under the C0 example location with its README, and walked through in `<project>/docs/design/example-<instance>.md`. From `small` up it is written in the Core group. At `prototype` size the walkthrough is a worked example in the core rules, and M0 saves the instance. Evidence is linked from its milestone, under `<project>/docs/evidence/`. For something played it is a run, a clip or a screenshot of the feature; a simulation over many seeds; a bot that plays the example to an end; a watched playtest, with its numbers; the owner's yes on an art or sound sheet; or a performance reading on a named device. For a planning milestone it is the result of the checks in `references/profiles/game/planning.md §6`.
+Example instance: one complete playable unit (a level, a fight, a run) in the game's real data format, under the C0 example location with its README, and walked through in `<project>/docs/design/example-<instance>.md`. From `small` up it is written in the Core group. A new game has no real instance yet, so this one is the constructed stand-in of `SKILL.md §3`(b): its README says so, and its id in the data is `example-<instance>`, the only mark its invented values need. The prototype saves a played one, and the first planning milestone replaces the stand-in with it (`references/profiles/game/prototype.md §2`); the replacement is not a feature of M0. Where a playable prototype already exists, take the instance from it. At `prototype` size the walkthrough is a worked example in the core rules, and M0 saves the instance. Evidence is linked from its milestone, under `<project>/docs/evidence/`. For something played it is a run, a clip or a screenshot of the feature; a simulation over many seeds; a bot that plays the example to an end; a watched playtest, with its numbers; the owner's yes on an art or sound sheet; or a performance reading on a named device. For a planning milestone it is the result of the checks in `references/profiles/game/planning.md §6`.
 
 An agent that plays the game finds defects. It never judges whether the game is fun.
 

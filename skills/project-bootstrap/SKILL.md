@@ -172,10 +172,10 @@ writes several docs back to back produces shallow docs — each later one gets l
 than the last. Write the docs the chosen profile calls for (`references/profiles/<name>.md`),
 phase 1 only, in the order the profile lists.
 
-For a game above `prototype` size, `references/profiles/game/planning.md §3` replaces this part's
-one-document rule, phase 1 limit, order and gates. Its first group also creates the coverage map
-(`assets/templates/game/coverage.md`) and the glossary (`assets/templates/GLOSSARY.md`). At
-`prototype` size only the instance differs: M0 saves it (`references/profiles/game.md §4`).
+For a game above `prototype` size, `references/profiles/game/planning.md §3` replaces this part's one-document
+rule, phase 1 limit, order (the core rules before the example instance) and gates. Its first group also creates
+the coverage map (`assets/templates/game/coverage.md`) and the glossary (`assets/templates/GLOSSARY.md`). How a
+game's instance is marked and replaced, and that at `prototype` size M0 saves it: `references/profiles/game.md §4`.
 
 The example instance (C4: the profile's seed fixture, golden example or worked instance) is
 written in the session of the doc it belongs with — the data-model doc for most profiles —

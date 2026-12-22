@@ -53,14 +53,15 @@ the document also settles what the Larger line names.
 ### 2.1 `<project>/docs/design/<product>-design.md`
 
 - **Settles:** the pitch in one sentence; the player it is for; three to five pillars, used to
-  break ties; the core loop by timescale (a moment, a session, a week); session length; business
-  model; the budgets of time, owner hours, monthly spend and asset credits; non-goals; the cap on
-  concepts and currencies a player must learn; success criteria by phase.
+  break ties; the core loop and the loops around it, by timescale (a moment, a session, a week); what
+  the first release holds; session length; business model; the budgets of time, owner hours, monthly
+  spend and asset credits; non-goals; the cap on concepts and currencies a player must learn; success
+  criteria by phase. It is the one home of the numbers the owner sets for the project: session length,
+  prices, budgets, the cap, the criteria.
 - **Prototype:** the pitch and the player in one sentence, the one question the prototype answers and
   its pass line, the loop, and the technology choice in three lines.
-- **Small:** the loop at two timescales, a moment and a session; success criteria for the first
-  release only.
-- **Larger:** the loop at every timescale the game asks players to return on, and success criteria
+- **Small:** two timescales, a moment and a session; success criteria for the first release only.
+- **Larger:** a loop at every timescale the game asks players to return on, and success criteria
   for each scope tier.
 
 ### 2.2 `<project>/docs/design/core-rules.md`
@@ -71,8 +72,12 @@ the document also settles what the Larger line names.
 - **Prototype:** the numbered rules of the one loop, its data records, the input that triggers each
   action, and the three worked examples, one of them the playable instance. The example folder
   chosen in C0's third question stays empty until M0 fills it.
-- **Small:** also holds the shared numbers as its opening section, and one section for each system
-  of §3 the game has.
+- **Small:** also holds the shared numbers and the systems of §3 the game has. Its numbered headings
+  are fixed when the Frame group creates it, so that no later group renumbers one: 1. *Shared numbers*;
+  2. *Rules of the core loop*; 3. *Data records*; 4. *Worked examples*; 5. *What the rules engine may
+  depend on*; 6. *Systems*, with a subsection `### 6.<n>` for each system; 7. *Decisions*, those of the
+  systems included. A heading whose group has not come reads "Written in the Core group." or "Written
+  in the Shape group."
 - **Larger:** the core loop only. Each system has its own document, and this one says in which
   order the systems act when several apply to the same event.
 
@@ -104,9 +109,10 @@ the document also settles what the Larger line names.
 
 ### 2.6 `<project>/docs/design/look-and-sound.md`
 
-- **Settles:** the art direction with references the owner approved; the audio direction with a
-  list of events that make a sound; animation and effects; each asset class with its budget (size,
-  triangles, length) and an acceptance test.
+- **Settles:** the art direction with references, each marked `proposed` until the owner approves it
+  and then `approved` with the day; the audio direction with a list of events that make a sound;
+  animation and effects; each asset class with its budget (size, triangles, length) and an acceptance
+  test.
 - **Small:** one paragraph and the references for the art, one event list for the audio, one table
   of asset classes.
 - **Larger:** the direction for each area or faction that differs, the rule for which sound wins
@@ -119,7 +125,7 @@ the document also settles what the Larger line names.
   the performance budget for each device class; the test harness; the CI budget
   (`references/core/economy.md §3`); the telemetry events, while telemetry has no document of its
   own; at `small` and `mid`, in a section of its own, what the game stores or sends about its
-  players: which data, why, where, for how long, and how it is deleted.
+  players, crash reports included: which data, why, where, for how long, and how it is deleted.
 - **Small:** one line per module, one save record, one reference device with its frame time, memory
   and download size, and the player-data section, or one sentence that nothing is stored or sent.
 - **Larger:** the interfaces between modules; save versions and how an old save is migrated; a
@@ -127,9 +133,13 @@ the document also settles what the Larger line names.
 
 ### 2.8 `<project>/docs/design/production-plan.md`
 
-- **Settles:** the scope tiers and the cut line; content counts with the cost per unit; the
-  milestone outline to the end of the horizon, each milestone with a goal, a provisional exit, a
-  feature outline and the owner's gate; the release steps; the legal and licence rules.
+- **Settles:** the scope tiers and the cut line; content counts with the cost per unit, in owner hours,
+  credits and money; the milestone outline to the end of the horizon
+  (`references/profiles/game/planning.md §8`), each milestone with a goal, a provisional exit, a
+  feature outline, the owner's gate, the owner's hours it needs besides content, and its weeks; the
+  release steps; the legal and licence rules. The writer estimates the weeks, *recommended, not
+  confirmed*: the owner's hours the milestone needs divided by the hours a week, or the agents' working
+  days when those take longer.
 - **Small:** `slice` and `release` are one tier; one table of content counts; the store and the
   age rating as a paragraph.
 - **Larger:** counts by scope tier and area, their total set against each budget of the product
@@ -137,11 +147,16 @@ the document also settles what the Larger line names.
 
 ### 2.9 `<project>/docs/design/shared-numbers.md`
 
-- **Settles:** one home for every number that two documents use: its name, value or formula, unit,
-  and the documents that use it. Every other document links to it and does not repeat the value.
-- **Small:** the opening section of `<project>/docs/design/core-rules.md`.
-- **Larger:** its own file, written before any document that uses the numbers. A value not yet
-  known carries a starting value and the mark `tune in play`.
+- **Settles:** one home for every number of the game that two documents use: its name, value or
+  formula, unit, and the documents that use it. A value not yet known carries a starting value and the
+  mark `tune in play`, also when a measurement and not play will settle it. The owner's numbers for the
+  project stay in the product design document (§2.1), and facts about a tool or a store in the
+  architecture document or the production plan. Every other document cites the name and does not repeat
+  the value. The value may stand beside the name in four places: a worked example, the example
+  instance or an example record, the production plan's count table, and a decision that chose it. The
+  commit that changes a value corrects these too.
+- **Small:** section 1 of `<project>/docs/design/core-rules.md`.
+- **Larger:** its own file, written straight after the product design document.
 
 ### 2.10 `<project>/docs/design/coverage.md`
 
@@ -150,14 +165,28 @@ the document also settles what the Larger line names.
 - **Small:** the rows for every game, plus those for money or trading when the game has either.
 - **Larger:** also the online rows from `online` up and the persistent-world rows at `mmo`.
 
+### 2.11 `<project>/docs/GLOSSARY.md`
+
+Not a design document: it is made from `assets/templates/GLOSSARY.md` and has that file's shape, with no
+Decisions section, pointer or changelog. From `small` up the Frame group writes it; at `prototype` size
+generation does.
+
+- **Settles:** one name and one meaning for each thing of the game that two documents speak of; the
+  words of the second table of `references/profiles/game.md §3`, with the meanings given there; and
+  from its first table only the words this game's documents use, each with its meaning in this game. The
+  centrepiece moment is the moment the pitch promises; when the product design names none, it gets no
+  entry.
+- **Prefixes:** the document that creates a collection of records adds its row.
+
 ## 3. By system
 
 A system is written only when the game has it. From `mid` up it is
-`<project>/docs/design/systems/<system>.md`, on the outline of §6. At `small` it is a section of
-`<project>/docs/design/core-rules.md`, and moves to that same path, on the same outline, when it
-outgrows a page. At `prototype` it is only the rules the one loop needs, in the core rules. Each entry
-lists the questions the Rules section must answer. Where an entry puts something in `###` sections
-under its Rules, at `small` they are `###` sections of the system's own section.
+`<project>/docs/design/systems/<system>.md`, on the outline of §6. At `small` it is a subsection of the
+*Systems* section of `<project>/docs/design/core-rules.md` (§2.2), and moves to that same path, on the
+same outline, when it outgrows a page: about 60 lines (guess). At `prototype` it is only the rules the
+one loop needs, in the core rules. Each entry lists the questions the Rules section must answer, those
+about checks and failures included. Where an entry puts something in `###` sections under its Rules, at
+`small` they are `####` sections of the system's own subsection.
 
 - **Enemies and AI:** What does each enemy sense, and how far? How does it choose its next action,
   and what does it do when no action is possible? How does it warn the player before it acts? How
@@ -173,6 +202,8 @@ under its Rules, at `small` they are `###` sections of the system's own section.
   `###` sections under its Rules.
 - **Shop and monetisation:** What is sold, at what price, and what does it change in play? What is
   never sold? Which odds are shown? How do refunds, spending limits, minors and advertising work?
+  Below `online`, also: What could be gained by cheating or abuse, what is checked, and what is the
+  response? (A game with trading and no shop answers this under its economy.)
 - **Levels or zones:** What is one made of, and how large is it? What opens it and what completes
   it? What does it hold, by count? What returns after the player leaves, and when? The plan of each
   area or level is a `###` section under its Rules.

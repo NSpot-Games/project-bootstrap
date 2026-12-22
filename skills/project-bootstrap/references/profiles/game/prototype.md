@@ -41,8 +41,9 @@ the project-build skill, its features one after another and never many at once. 
   other toys stay playable.
 - **The core rules:** a toy may depart from `<project>/docs/design/core-rules.md`. The feature that
   develops the kept toy corrects that document in the same commit.
-- **The example:** at `prototype` size the feature that builds the loop saves its playable instance
-  in the example folder.
+- **The example:** at every size the feature that builds the loop saves its playable instance in the
+  example folder. From `small` up it stands beside the constructed one until the first planning
+  milestone rewrites the walkthrough on it and deletes the constructed one.
 - **Technology:** whatever is quickest to run and show, usually a browser. Use the game's final
   engine only when feel, physics or looks are the question. The choice binds the prototype only.
   `references/profiles/game/technology.md §3` lists places to start.

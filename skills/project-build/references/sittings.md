@@ -133,7 +133,10 @@ thorough checking alike:
   **Checked:** yes, whatever §3a says about marks being rare, and no reason per mark is owed.
 - **Implement** stages every such task with role `write` and `check: true`: the document has a
   writer, and a different agent makes the buildable check. For the contradiction pass, that agent
-  runs the pass again instead. The feature's own check at its end is
+  runs the pass again instead. When it passes with wording items in its notes, one more stage, role
+  `write`, `check: false`, in a run of its own, fixes them before the feature is ticked. Two
+  send-backs make four passes, the most the workflow file allows: a run that stops there is a
+  stopped feature, and its need names the items left. The feature's own check at its end is
   `python tools/check_docs.py --root .` with no errors.
 - **`rules`**, in each of its feature runs, ends with this paragraph, word for word:
 
@@ -144,9 +147,11 @@ thorough checking alike:
   > wins. A change to a rule of a frozen scope tier is written as an ADR with status proposed:
   > leave the frozen document as it is, write your document on the rule as it stands, and go on.
   > A document's Verify is the buildable check, or for the contradiction pass that pass run again,
-  > and the checker makes it. The writer, and an agent that fixes the document, work it through
-  > once as a draft check and report it as that; it is not the evidence for the tick. A checker or
-  > a reviewer does not report a choice for being marked so.
+  > and the checker makes it. The checker of that pass sends the work back when an item changes the
+  > build, with every item it found; when it found only wording it passes, with the items in its
+  > notes. The writer, and an agent that fixes the document, work it through once as a draft check
+  > and report it as that; it is not the evidence for the tick. A checker or a reviewer does not
+  > report a choice for being marked so.
 
 Without the Workflow tool (§6) the same paragraph goes into each prompt or brief of Implement; the
 Ground and Close briefs already hold what differs.

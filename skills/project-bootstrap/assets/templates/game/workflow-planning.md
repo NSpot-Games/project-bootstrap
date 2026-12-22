@@ -11,7 +11,7 @@ A planning milestone has plans, claims, evidence and a close like any other. Its
 - Complete a system's page where it stands: fill every heading that reads "Left to pass two.", number the rules, and keep the heading numbers. A system that needs a new file starts from `tools/templates/system.md`.
 - Each document has a writer, and a different agent that runs the buildable check (§11.4) on it.
 - The task is to decide. Choose, and mark the choice *recommended, not confirmed* or `tune in play`. Stop only for scope, money, a licence or a pillar.
-- Together the planning milestones of a tier cover, for that tier: every system document in full; the content manifest; the asset register; area or level plans, as sections of the levels or zones document; the economy tables, as sections of the economy document; the example, extended to every system in the `slice` tier; the controls and screens of the tier's systems; the first session; the look and sound; the performance budgets, in the architecture document; and, for an online game, the server plan.
+- Together the planning milestones of a tier cover, for that tier: every system document in full; the content manifest; the asset register; area or level plans, as sections of the levels or zones document; the economy tables, as sections of the economy document; the example, extended to every system in the `slice` tier and rewritten on the instance the prototype saved; the controls and screens of the tier's systems; the first session; the look and sound; the performance budgets, in the architecture document; and, for an online game, the server plan.
 - Their order is: systems; content and world; look, sound and assets; servers and operations. Join neighbours when there are fewer milestones. The outline in `docs/design/production-plan.md` names them.
 - When a document is finished, set its rows in `docs/design/coverage.md`.
 
@@ -31,7 +31,7 @@ A prototype answers one question, against a pass line written before it is built
 - **When the days run short,** drop the goal first; the loop then joins the kept toy's feature, and three features remain. Never cut the pack.
 - **The toy to keep** is the owner's choice, and the work stops for it. Ask when the toys feature closes: say how to open each toy and which one you recommend. Only when the owner has said not to wait, keep the recommended toy and record that default in `docs/OPEN-QUESTIONS.md`. The other toys stay playable.
 - **The core rules:** a toy may depart from them. The feature that develops the kept toy corrects their document in the same commit.
-- **The example:** where the prototype is the whole project, the feature that builds the loop saves its playable instance in the example folder.
+- **The example:** the feature that builds the loop saves its playable instance in the example folder. Where a constructed instance is there already, the played one stands beside the constructed one until the first planning milestone rewrites the walkthrough on it and deletes the constructed one.
 - **Technology:** whatever is quickest to run and show. Use the game's final engine only when feel, physics or looks are the question. The choice binds the prototype only.
 - **Assets:** placeholder or free, each free one with its row in the register (§11.8). No credits are spent before the verdict *continue*.
 - **Code:** each prototype has its own folder, a later one for the same question too. Its code is throwaway, and product code never imports from it. A part enters the product only when a review approves that part by name; a planned feature then moves it into the product's source. Its rules and data may be kept.
@@ -54,7 +54,18 @@ The verdict is always the owner's. A reached pass line is the recommendation to 
 A planning milestone is not grounded until the verdict is *continue*, even when it is already `planned`. No large amount of content is planned before then.
 
 ### 11.4 The contradiction pass and the buildable check
-**The contradiction pass** covers a set of documents. An agent that wrote none of them reads the set and everything it cites, and lists every word with two meanings, every number with two values, and every edit one document asks of another that nobody made. Fix each item in the documents. One that only the owner can settle becomes a row in `docs/OPEN-QUESTIONS.md`, and both documents state the same assumption until it is answered. Then run the pass again. For a scope tier it is the last feature of the tier's last planning milestone, and covers every document of the open tier (§11.5).
+**The contradiction pass** covers a set of documents. An agent that wrote none of them reads the set and everything it cites, and lists, with the path and section of both sides:
+- every case for which two rules give different behaviour: who acts, what happens, when, or in which milestone;
+- every number with two values;
+- every word used with two meanings, and every thing with two names;
+- every edit one document asks of another that nobody made, and every question a document leaves open that has no row in `docs/OPEN-QUESTIONS.md`.
+
+It marks each item that **changes the build**: two builders who each followed one side would build different things. A number with two values always does. Every other item is wording. What an open-question row already holds is not listed again.
+
+Every item is fixed in the documents. One that only the owner can settle becomes a row in `docs/OPEN-QUESTIONS.md`, and both documents state the same assumption until it is answered. After a pass that found an item that changes the build, another agent makes the next pass over the same set. After a pass that found only wording, or nothing, its items are fixed and the passes are done. After the fourth pass they stop whatever it found: an item of it that changes the build goes to the owner, named, who says whether to run one more pass or let it stand.
+
+For a scope tier the passes are the last feature of the tier's last planning milestone, and cover every document of the open tier (§11.5). The milestone's evidence file gives the counts, as in "Contradiction passes: 9 items, 3 change the build; 2 items, 0 change the build. Nothing left." It says "Nothing left." only when the passes are done and every item is fixed or has its row; otherwise it says "Left to the owner:" and names the items. A session that finds neither goes on with the next pass.
+
 **The buildable check** covers one document. An agent that did not write it confirms that:
 - every actor has decision rules;
 - every number has a value, a formula or the mark `tune in play`;
@@ -69,7 +80,7 @@ All five hold for the open tier. The number of documents is never the measure.
 1. No row of `docs/design/coverage.md` needed by the open tier is `missing` or `partial`.
 2. Every document of the open tier passes the buildable check.
 3. The content manifest, `docs/design/content-manifest.csv`, gives each item of the open tier its id, type, area, dependencies and state, and the counts times the cost per unit fit the budgets in the product design document.
-4. The contradiction pass over all of these documents returns nothing.
+4. The contradiction passes over all of these documents (§11.4) have ended with nothing left, or with what the owner let stand.
 5. No open question blocks the next two milestones.
 
 The documents of the open tier are those named in its rows of the coverage map, and the design documents those cite. A cited page of a system whose scope tier is not open is not one of them: the contradiction pass reads it, and it does not take the buildable check.
@@ -79,7 +90,7 @@ When planning is complete the open tier is frozen, `docs/design/core-rules.md` i
 
 ### 11.7 Technology
 The engine, the tools and the services were chosen from dated sources, and the choice is an ADR. Check it again before the first milestone that builds the `slice` tier, and again before release. A project that is only a prototype does not check it again.
-Search current sources and compare the options in a short table in the architecture document: the source and its date, the licence and limits, a fallback, a recommendation. Before release, read again the terms and the price of everything in the build and every service it calls. A source older than 60 days is a lead to check, not an answer. When two options remain, propose a time-boxed trial. The owner accepts the result as an ADR. New evidence against an accepted choice is reported as a finding, a row in `docs/OPEN-QUESTIONS.md` for the owner; the choice is never reopened silently.
+Search current sources and add to the comparison table in the architecture document, in the columns it has: among them the score, the source and its date, the licence and limits, a fallback, a recommendation. Before release, read again the terms and the price of everything in the build and every service it calls. A source older than 60 days is a lead to check, not an answer. When two options remain, propose a time-boxed trial. The owner accepts the result as an ADR. New evidence against an accepted choice is reported as a finding, a row in `docs/OPEN-QUESTIONS.md` for the owner; the choice is never reopened silently.
 A person opens every account, accepts every licence or terms, signs in for the first time and pays. An agent never does: it says what is needed, what it costs and what the terms limit, then waits.
 
 ### 11.8 Assets and release
